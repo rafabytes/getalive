@@ -55,6 +55,7 @@ add_action( 'init', function () {
 			'all_items'     => 'Solicitações',
 			'menu_name'     => 'Solicitações',
 			'not_found'     => 'Nenhuma solicitação ainda',
+			'search_items'  => 'Buscar solicitações',
 		],
 		'public'          => false,
 		'show_ui'         => true,

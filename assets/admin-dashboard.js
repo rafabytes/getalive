@@ -8,13 +8,19 @@
 
   function boxes() { return document.querySelectorAll('[data-ga-box]'); }
 
+  /* Os quadros do WordPress e os do Google (que podem demorar) chegam em pedidos separados. */
   function load(period, refresh) {
-    var list = boxes();
-    if (!list.length) return;
+    var groups = {};
+    boxes().forEach(function (b) { var g = b.getAttribute('data-ga-grupo') || 'wp'; (groups[g] = groups[g] || []).push(b); });
+    Object.keys(groups).forEach(function (g) { loadGroup(g, groups[g], period, refresh); });
+  }
+
+  function loadGroup(group, list, period, refresh) {
     list.forEach(function (b) { b.setAttribute('aria-busy', 'true'); b.classList.add('ga-q-ocupado'); });
     var data = new FormData();
     data.append('action', cfg.acao);
     data.append('nonce', cfg.nonce);
+    data.append('grupo', group);
     if (period) data.append('periodo', period);
     if (refresh) data.append('renovar', '1');
     if (cfg.demo) data.append('demo', '1');

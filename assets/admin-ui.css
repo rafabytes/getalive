@@ -231,6 +231,9 @@ html[data-ga-theme=light] .wrap .page-title-action:hover,html[data-ga-theme=ligh
 .wp-core-ui select,:where(#wpbody,.media-modal) textarea{border:1px solid var(--ga-borda-forte);border-radius:10px;background-color:var(--ga-campo);color:var(--ga-texto);box-shadow:none}
 :where(#wpbody) :is(input[type=text],input[type=password],input[type=email],input[type=url],input[type=tel],input[type=number],input[type=search],input[type=date],input[type=datetime-local],input[type=time]){min-height:40px;padding:0 12px}
 :where(#wpbody) textarea{padding:10px 12px}
+/* a biblioteca de mídia (media-views.css) pinta os campos de branco com seletor mais forte */
+.media-frame :is(input[type=text],input[type=password],input[type=email],input[type=url],input[type=tel],input[type=number],input[type=search],input[type=date],input[type=datetime-local],input[type=time]),.media-frame textarea{border-color:var(--ga-borda-forte);border-radius:10px;background-color:var(--ga-campo);color:var(--ga-texto)}
+.media-frame :is(input,textarea):is(:disabled,[readonly]){background-color:var(--ga-suave);color:var(--ga-mudo)}
 :where(#wpbody) textarea.code{font-family:var(--ga-mono);font-size:12.5px}
 .wp-core-ui select{min-height:40px;padding:0 34px 0 12px;background-image:var(--ga-seta);background-size:18px 18px;background-position:right 10px center;background-repeat:no-repeat}
 .wp-core-ui select:hover{color:var(--ga-texto);border-color:var(--ga-acc)}
@@ -287,6 +290,35 @@ input:disabled,select:disabled,textarea:disabled,input[readonly],textarea[readon
 .html-active .switch-html,.tmce-active .switch-tmce{background:var(--ga-card);color:var(--ga-texto)}
 .quicktags-toolbar{background:var(--ga-card-2);border-color:var(--ga-borda)}
 .wp-editor-area{background:var(--ga-campo)!important;color:var(--ga-texto)!important}
+.wp-editor-container div.mce-panel,.wp-editor-container div.mce-toolbar-grp,.wp-editor-container .mce-statusbar,.wp-editor-container .mce-menubar{background:var(--ga-card-2)!important;border-color:var(--ga-borda)!important;color:var(--ga-texto-2)}
+.wp-editor-container div.mce-toolbar-grp{border-bottom:1px solid var(--ga-borda)!important}
+.wp-editor-container .mce-edit-area{background:var(--ga-campo)}
+.mce-toolbar .mce-btn-group .mce-btn{background:transparent;border-color:transparent;box-shadow:none}
+.mce-toolbar .mce-btn-group .mce-btn :is(i,.mce-ico,.mce-txt),.mce-toolbar .mce-btn-group .mce-btn button{color:var(--ga-texto-2)!important;text-shadow:none}
+.mce-toolbar .mce-btn-group .mce-btn:is(:hover,:focus,.mce-active),.mce-toolbar .mce-btn-group .mce-btn.mce-active:hover{background:var(--ga-hover);border-color:var(--ga-borda-forte);box-shadow:none;color:var(--ga-texto)}
+.mce-toolbar .mce-btn-group .mce-btn:is(:hover,:focus,.mce-active) :is(i,.mce-ico,.mce-txt){color:var(--ga-texto)!important}
+.mce-toolbar .mce-btn-group .mce-btn.mce-listbox{background:var(--ga-campo)!important;border-color:var(--ga-borda)!important;border-radius:8px;box-shadow:none!important}
+.mce-toolbar .mce-btn-group .mce-btn.mce-listbox .mce-caret{border-top-color:var(--ga-texto-2)}
+.mce-toolbar .mce-btn-group .mce-btn.mce-listbox:hover{border-color:var(--ga-borda-forte)}
+.mce-toolbar .mce-btn-group .mce-btn.mce-disabled :is(i,.mce-ico){opacity:.4}
+.wp-editor-container .mce-statusbar .mce-path-item,.wp-editor-container .mce-statusbar .mce-path-divider,.mce-statusbar .mce-ico{color:var(--ga-mudo)}
+.mce-menu,div.mce-floatpanel.mce-menu{background:var(--ga-card)!important;border:1px solid var(--ga-borda)!important;border-radius:10px;box-shadow:var(--ga-sombra-2)!important}
+.mce-menu .mce-menu-item :is(.mce-text,.mce-ico,i){color:var(--ga-texto-2)!important}
+.mce-menu .mce-menu-item:is(:hover,:focus,.mce-selected,.mce-active){background:var(--ga-acc-fundo)!important}
+.mce-menu .mce-menu-item:is(:hover,:focus,.mce-selected,.mce-active) :is(.mce-text,.mce-ico,i){color:var(--ga-acc-texto)!important}
+div.mce-inline-toolbar-grp,.mce-tooltip-inner{background:var(--ga-card)!important;border-color:var(--ga-borda)!important;color:var(--ga-texto)!important}
+.mce-tooltip-arrow{border-top-color:var(--ga-card)!important;border-bottom-color:var(--ga-card)!important}
+.quicktags-toolbar input.button.button-small{min-height:28px;padding:0 10px;font-size:12px}
+/* listas de termos (Estilos etc.) e campos de arquivo */
+.categorydiv div.tabs-panel,.customlinkdiv div.tabs-panel,.posttypediv div.tabs-panel,.taxonomydiv div.tabs-panel,.wp-tab-panel{border-color:var(--ga-borda);border-radius:0 10px 10px 10px;background:var(--ga-campo);color:var(--ga-texto-2)}
+.categorydiv ul.categorychecklist li,.categorychecklist label{color:var(--ga-texto-2)}
+ul.category-tabs li,.wp-tab-bar li{border-radius:8px 8px 0 0}
+ul.category-tabs li.tabs,ul.add-menu-item-tabs li.tabs,.wp-tab-active{border-color:var(--ga-borda);border-bottom-color:var(--ga-campo);background:var(--ga-campo)}
+.category-tabs a,.wp-tab-bar a{color:var(--ga-mudo);text-decoration:none}
+.category-tabs .tabs a,.wp-tab-active a{color:var(--ga-texto)}
+#wpbody input[type=file]{box-sizing:border-box;max-width:100%;color:var(--ga-texto-2);font:400 13px var(--ga-fonte)}
+#wpbody input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border:1px solid var(--ga-borda-forte);border-radius:999px;background:var(--ga-suave);color:var(--ga-texto);font:600 13px var(--ga-fonte);cursor:pointer;transition:background .15s,border-color .15s}
+#wpbody input[type=file]:hover::file-selector-button{border-color:var(--ga-acc);background:var(--ga-acc-fundo)}
 #post-status-info{border-color:var(--ga-borda);border-radius:0 0 12px 12px}
 /* avisos */
 .notice,div.updated,div.error{margin:14px 0 6px;padding:10px 14px;border:1px solid var(--ga-borda);border-left-width:4px;border-radius:12px;background:var(--ga-card);box-shadow:var(--ga-sombra);color:var(--ga-texto)}
@@ -332,6 +364,14 @@ table.widefat,.widefat{border:0;border-radius:16px;background:var(--ga-card);box
 .wrap table.widefat thead :is(th,td),.wrap table.widefat tfoot :is(th,td){color:var(--ga-mudo)}
 .widefat p,.widefat ol,.widefat ul{color:var(--ga-texto-2)}
 .widefat .check-column{vertical-align:middle}
+/* nas linhas a caixa acompanha a primeira linha de texto, como as outras células (que ficam no topo) */
+.wp-list-table tbody .check-column{vertical-align:top;padding-top:15px!important}
+/* cabeçalho ordenável: rótulo e setas na mesma linha, sem quebrar em colunas estreitas */
+.wp-list-table :is(thead,tfoot) th:is(.sortable,.sorted) a{display:inline-flex;align-items:center;gap:4px;max-width:100%;white-space:nowrap}
+.wp-list-table :is(thead,tfoot) th:is(.sortable,.sorted) a>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.wp-list-table :is(thead,tfoot) th .sorting-indicators{flex:none}
+.wp-list-table :is(thead,tfoot) th{white-space:nowrap}
+.wp-list-table th.column-posts,.wp-list-table th.column-links{width:132px}
 .striped>tbody>:nth-child(odd),ul.striped>:nth-child(odd),.alternate{background:var(--ga-card)}
 .wp-list-table{overflow:hidden}
 .wp-list-table thead th a,.wp-list-table tfoot th a,.wp-list-table thead th span,.sorting-indicator:before{color:var(--ga-mudo)}
@@ -364,7 +404,7 @@ table.widefat,.widefat{border:0;border-radius:16px;background:var(--ga-card);box
 .wrap .subsubsub a:hover{border-color:var(--ga-acc);color:var(--ga-acc-texto)}
 .wrap .subsubsub a.current{background:var(--ga-acc);border-color:var(--ga-acc);color:#fff}
 .wrap .subsubsub a .count{color:inherit;font-weight:500;opacity:.75}
-.wrap .subsubsub li.ga-st-received a:not(.current){border-color:var(--ga-at-borda);background:var(--ga-at-fundo);color:var(--ga-at)}
+.wrap .subsubsub li.ga-st-received a.ga-tem:not(.current){border-color:var(--ga-at-borda);background:var(--ga-at-fundo);color:var(--ga-at)}
 /* plugins (em "Mais") */
 .plugins tr,.plugins .inactive td,.plugins .inactive th{background:var(--ga-card)}
 .plugins .active td,.plugins .active th{background:var(--ga-acc-fundo)}
@@ -432,7 +472,6 @@ table.widefat,.widefat{border:0;border-radius:16px;background:var(--ga-card);box
 .index-php #dashboard-widgets #postbox-container-2,.index-php #dashboard-widgets #postbox-container-3,.index-php #dashboard-widgets #postbox-container-4{display:none}
 .index-php #dashboard-widgets #normal-sortables{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:stretch;min-height:0}
 .index-php #dashboard-widgets #normal-sortables>*{grid-column:span 4;min-width:0}
-.index-php #dashboard-widgets #ga_visao,.index-php #dashboard-widgets #ga_templates{grid-column:span 6}
 .index-php #dashboard-widgets #ga_saude{grid-column:1/-1}
 .index-php #dashboard-widgets .postbox{display:flex;flex-direction:column;margin:0}
 .index-php #dashboard-widgets .postbox .inside{flex:1;display:flex;flex-direction:column}
@@ -443,13 +482,11 @@ table.widefat,.widefat{border:0;border-radius:16px;background:var(--ga-card);box
 .index-php #dashboard-widgets .ga-q>:has(+.ga-q-rodape){margin-bottom:14px}
 .index-php #dashboard-widgets .sortable-placeholder{grid-column:span 4;min-height:200px;margin:0}
 /* ações recentes: rolam por dentro, para não esticar a linha */
-#ga_acoes .ga-feed{max-height:520px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--ga-borda-forte) transparent}
-/* saúde do site na largura toda: 2 colunas */
-@media (min-width:1200px){#ga_saude .ga-saude{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}#ga_saude .ga-saude li:nth-last-child(2):nth-child(odd){border-bottom:0}}
-@media (max-width:1199px){
- .index-php #dashboard-widgets #normal-sortables>*,.index-php #dashboard-widgets #ga_templates{grid-column:span 6}
- .index-php #dashboard-widgets #ga_visao{grid-column:1/-1}
-}
+/* a lista acompanha a altura dos vizinhos da linha (flex-basis 0) e rola por dentro */
+#ga_acoes .ga-feed{flex:1 1 0;min-height:260px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--ga-borda-forte) transparent}
+/* saúde do site na largura toda: 3 colunas */
+@media (min-width:1200px){#ga_saude .ga-saude{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}}
+@media (max-width:1199px){.index-php #dashboard-widgets #normal-sortables>*:not(#ga_saude){grid-column:span 6}}
 @media (max-width:799px){.index-php #dashboard-widgets #normal-sortables>*{grid-column:1/-1!important}}
 .index-php .postbox .postbox-header .hndle{justify-content:flex-start;font:600 17px/1.2 var(--ga-display);font-variation-settings:'wdth' 90;letter-spacing:-.015em}
 .index-php .postbox .postbox-header .hndle::before{content:"";flex:none;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--ga-acc)}
@@ -643,7 +680,7 @@ html[data-ga-theme=light] .ga-feed-download .ga-feed-ico{background:#f2ffc2;colo
 /* ---------- listas do tema: Templates, Solicitações e Usuários (inc/admin-lists.php) ---------- */
 .wp-list-table .column-ga_thumb{width:108px}
 .wp-list-table .column-ga_thumb img{display:block;border-radius:8px!important;background:var(--ga-suave)}
-.wp-list-table .column-ga_downloads,.wp-list-table .column-ga_favs{width:100px}
+.wp-list-table .column-ga_downloads,.wp-list-table .column-ga_favs{width:128px}
 .wp-list-table .column-ga_file{width:120px}
 .wp-list-table .column-ga_status{width:150px}
 .wp-list-table .column-ga_author{width:220px}
@@ -657,7 +694,9 @@ a.ga-num-col:hover{color:var(--ga-acc-texto)}
 .ga-pessoa-col a:hover{color:var(--ga-acc-texto)}
 .users-php .wp-list-table .column-username img{border-radius:50%}
 .users-php .wp-list-table .column-role{font-weight:600}
-.users-php .wp-list-table .column-ga_downloads{width:96px}
+.users-php .wp-list-table .column-ga_downloads{width:128px}
+/* e-mail sem quebrar no meio: corta com reticências (o endereço inteiro fica no title/link) */
+.users-php .wp-list-table td.column-email{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .users-php .wp-list-table .column-ga_via{width:120px}
 .users-php .wp-list-table .column-ga_registered,.users-php .wp-list-table .column-ga_last{width:150px}
 .ga-quando{display:block;color:var(--ga-texto-2)}
@@ -776,3 +815,21 @@ a.ga-num-col:hover{color:var(--ga-acc-texto)}
  .postbox .inside{padding:14px}
  .ga-cfg-grade{grid-template-columns:1fr}
 }
+
+/* ---------- Rank Math dentro das telas do tema ---------- */
+#misc-publishing-actions .rank-math-seo-score{margin:6px 0;padding:8px 10px!important;border:1px solid var(--ga-borda);border-radius:10px;background:var(--ga-suave)!important;color:var(--ga-texto-2)}
+#misc-publishing-actions .rank-math-seo-score.bad-fk{border-color:rgb(255 59 78/.35);background:var(--ga-erro-fundo)!important;color:var(--ga-erro)}
+#misc-publishing-actions .rank-math-seo-score:is(.ok-fk,.average-fk){border-color:var(--ga-at-borda);background:var(--ga-at-fundo)!important;color:var(--ga-at)}
+#misc-publishing-actions .rank-math-seo-score.good-fk{border-color:rgb(34 197 94/.35);background:var(--ga-ok-fundo)!important;color:var(--ga-ok)}
+#misc-publishing-actions .rank-math-seo-score :is(strong,.score-text,i){color:inherit!important}
+/* As caixas do Rank Math têm cores fixas de tema claro (fundo branco): ficam como uma "ilha" clara
+   dentro do painel escuro, com as variáveis do modo claro, em vez de texto claro sobre branco. */
+:is(#rank_math_metabox,#rank_math_metabox_content_ai,#rank_math_metabox_link_suggestions) .inside{
+--ga-acc-texto:#6420e8;--ga-acc-texto-hover:#4f12c4;--ga-acc-fundo:#f0e9ff;--ga-acc-anel:rgb(124 58 255/.22);
+--ga-bg:#f5f5f8;--ga-card:#ffffff;--ga-card-2:#fafafc;--ga-suave:#f1f1f5;--ga-campo:#ffffff;
+--ga-borda:#e7e7ee;--ga-borda-forte:#d4d4de;--ga-hover:#f7f7fa;
+--ga-texto:#0e0e12;--ga-texto-2:#34343f;--ga-mudo:#5a5a66;
+--ga-ok:#15803d;--ga-ok-fundo:#dcfce7;--ga-at:#a75400;--ga-at-fundo:#fff4e5;--ga-at-borda:#fbbf72;
+--ga-info:#1d4ed8;--ga-info-fundo:#dbeafe;--ga-erro:#c8102e;--ga-erro-fundo:#ffe4e7;
+--ga-seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7.5 5 5 5-5' fill='none' stroke='%235a5a66' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+color-scheme:light;margin:0!important;padding:14px 16px 16px!important;border-radius:0 0 16px 16px;background:#fff;color:#34343f}

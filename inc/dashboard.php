@@ -4,13 +4,17 @@
  * Mapa da Moda. Os quadros chegam por AJAX depois que a página abre; os números vêm de inc/stats.php.
  *
  *   Visão geral          downloads, cadastros, usuários ativos e solicitações, com o gráfico por dia
- *   Templates            os mais baixados no período (e desde o início), com os estilos mais baixados
+ *   Acessos              visitantes, visualizações e sessões do site, por dia (Google Analytics, inc/analytics.php)
+ *   Templates            os mais baixados no período (e desde o início)
+ *   De onde vêm          países, dispositivos e origem das visitas (Google Analytics)
+ *   Páginas mais vistas  as páginas e templates mais abertos, somando os idiomas (Google Analytics)
+ *   No Google            cliques, impressões, posição e as buscas que trouxeram gente (Search Console)
  *   Quem mais baixou     os usuários que mais baixaram no período
  *   Novos usuários       os últimos cadastros: como entraram, idioma e se já baixaram algo
  *   Ações recentes       o que os usuários fizeram (downloads, contas, solicitações, favoritos)
  *   Solicitações         por status e as que esperam resposta
  *   Catálogo             publicados, rascunhos, sem arquivo e os mais favoritados
- *   Público              quem já baixou, Google x e-mail e idioma da conta
+ *   Público              quem já baixou, Google x e-mail, idioma da conta e os estilos que mais baixam
  *   Saúde do site        e-mail, Google, cadastro, pasta protegida, buscadores, atualizações
  *
  * Demonstração com números inventados: wp-admin/?ga-demo=1.
@@ -23,27 +27,35 @@ const GA_DASH_ACTION = 'ga_dashboard';
 const GA_DASH_PERIOD = 'ga_dash_period';
 
 /**
- * Quadros: id => [título, coluna]. Todos ficam numa grade só (admin-ui.css), em linhas, nesta ordem:
- *   Visão geral | Templates mais baixados
- *   Quem mais baixou | Novos usuários | Ações recentes
+ * Quadros: id => [título, coluna]. Todos ficam numa grade só de 3 colunas (admin-ui.css), nesta ordem:
+ *   Visão geral | Acessos | Templates mais baixados
+ *   De onde vêm | Páginas mais vistas | No Google
+ *   Ações recentes | Quem mais baixou | Novos usuários
  *   Solicitações | Catálogo | Público
- *   Saúde do site
+ *   Saúde do site (a linha toda)
  * Os quadros de uma linha têm a mesma altura. Em telas menores ficam 2 por linha e, no celular, 1.
  */
 const GA_DASH_BOXES = [
 	'visao'     => [ 'Visão geral', 'normal' ],
+	'acessos'   => [ 'Acessos ao site', 'normal' ],
 	'templates' => [ 'Templates mais baixados', 'normal' ],
+	'origem'    => [ 'De onde vêm', 'normal' ],
+	'paginas'   => [ 'Páginas mais vistas', 'normal' ],
+	'google'    => [ 'No Google', 'normal' ],
+	'acoes'     => [ 'Ações recentes', 'normal' ],
 	'usuarios'  => [ 'Quem mais baixou', 'normal' ],
 	'novos'     => [ 'Novos usuários', 'normal' ],
-	'acoes'     => [ 'Ações recentes', 'normal' ],
 	'pedidos'   => [ 'Solicitações', 'normal' ],
 	'catalogo'  => [ 'Catálogo', 'normal' ],
 	'publico'   => [ 'Público', 'normal' ],
 	'saude'     => [ 'Saúde do site', 'normal' ],
 ];
 
+/** Quadros com dados do Google: chegam num pedido separado (a consulta ao Google pode demorar uns segundos). */
+const GA_DASH_GOOGLE = [ 'acessos', 'origem', 'paginas', 'google' ];
+
 /** Versão da arrumação padrão: quem tem uma ordem salva de antes volta ao padrão uma vez. */
-const GA_DASH_LAYOUT = 2;
+const GA_DASH_LAYOUT = 3;
 
 // Por último, depois do WordPress e dos plugins: só os quadros do get a live.
 add_action( 'wp_dashboard_setup', function () {
@@ -63,7 +75,7 @@ add_action( 'wp_dashboard_setup', function () {
 			'ga_' . $id,
 			$title,
 			function () use ( $id ) {
-				echo '<div class="ga-q" data-ga-box="' . esc_attr( $id ) . '" aria-busy="true"><p class="ga-q-carregando">Carregando…</p></div>';
+				echo '<div class="ga-q" data-ga-box="' . esc_attr( $id ) . '" data-ga-grupo="' . ( in_array( $id, GA_DASH_GOOGLE, true ) ? 'google' : 'wp' ) . '" aria-busy="true"><p class="ga-q-carregando">Carregando…</p></div>';
 			},
 			null,
 			null,
@@ -161,10 +173,15 @@ add_action( 'wp_ajax_' . GA_DASH_ACTION, function () {
 	} else {
 		$period = (int) get_user_meta( get_current_user_id(), GA_DASH_PERIOD, true );
 	}
-	$p    = ga_stats( $period, ! empty( $_POST['renovar'] ), $admin && ! empty( $_POST['demo'] ) );
-	$html = [];
+	$google = 'google' === ( $_POST['grupo'] ?? '' );
+	$fresh  = ! empty( $_POST['renovar'] );
+	$demo   = $admin && ! empty( $_POST['demo'] );
+	$p      = $google ? ga_ana( $period, $fresh, $demo ) : ga_stats( $period, $fresh, $demo );
+	$html   = [];
 	foreach ( array_keys( GA_DASH_BOXES ) as $id ) {
-		$html[ $id ] = call_user_func( 'ga_dash_' . $id, $p );
+		if ( in_array( $id, GA_DASH_GOOGLE, true ) === $google ) {
+			$html[ $id ] = call_user_func( 'ga_dash_' . $id, $p );
+		}
 	}
 	wp_send_json_success( [ 'periodo' => $p['dias'], 'html' => $html ] );
 } );
@@ -183,7 +200,7 @@ function ga_dash_ago( int $time ): string {
 }
 
 /** Variação em relação ao período anterior: seta, sinal e texto (nunca só a cor). */
-function ga_dash_change( $now, $before ): string {
+function ga_dash_change( $now, $before, bool $lower_is_better = false ): string {
 	if ( $before <= 0 ) {
 		return $now > 0 ? '<span class="ga-var ga-var-boa">novo</span>' : '';
 	}
@@ -192,7 +209,7 @@ function ga_dash_change( $now, $before ): string {
 		return '<span class="ga-var">estável</span>';
 	}
 	$up = $pct > 0;
-	return '<span class="ga-var ga-var-' . ( $up ? 'boa' : 'ruim' ) . '"><span aria-hidden="true">' . ( $up ? '↑' : '↓' ) . '</span> ' . ( $up ? '+' : '−' ) . esc_html( ga_dash_num( abs( $pct ) ) ) . '%<span class="screen-reader-text"> em relação ao período anterior</span></span>';
+	return '<span class="ga-var ga-var-' . ( $up !== $lower_is_better ? 'boa' : 'ruim' ) . '"><span aria-hidden="true">' . ( $up ? '↑' : '↓' ) . '</span> ' . ( $up ? '+' : '−' ) . esc_html( ga_dash_num( abs( $pct ) ) ) . '%<span class="screen-reader-text"> em relação ao período anterior</span></span>';
 }
 
 /** Indicador: rótulo, número grande e uma nota (variação ou texto já escapado). $url deixa o número clicável. */
@@ -263,43 +280,64 @@ function ga_dash_person_name( array $p ): string {
 	return $p['url'] ? '<a href="' . esc_url( $p['url'] ) . '" title="Ver a atividade">' . $name . '</a>' : $name;
 }
 
-/** Downloads e cadastros por dia: duas linhas em SVG, com a data e os números ao passar o mouse. */
-function ga_dash_chart( array $series ): string {
+/**
+ * Gráfico por dia: uma ou duas linhas em SVG, com a data e os números ao passar o mouse.
+ * $lines: [chave, legenda, singular, plural] para cada linha (a primeira ganha a área preenchida).
+ * $series: [ ['date' => 'Y-m-d', chave => número, ...], ... ]. $last: rótulo do último dia.
+ */
+function ga_dash_chart( array $series, array $lines = [ [ 'downloads', 'Downloads', 'download', 'downloads' ], [ 'signups', 'Cadastros', 'cadastro', 'cadastros' ] ], string $last = 'hoje' ): string {
 	if ( count( $series ) < 2 ) {
 		return '';
 	}
 	$w    = 640;
 	$h    = 120;
 	$m    = 6;
-	$down = array_map( fn( $s ) => (int) $s['downloads'], $series );
-	$sign = array_map( fn( $s ) => (int) $s['signups'], $series );
-	$max  = max( 1, max( $down ), max( $sign ) );
+	$vals = [];
+	foreach ( $lines as $i => $l ) {
+		$vals[ $i ] = array_map( fn( $s ) => (int) ( $s[ $l[0] ] ?? 0 ), $series );
+	}
+	$max  = max( 1, ...array_map( 'max', $vals ) );
 	$step = ( $w - 2 * $m ) / ( count( $series ) - 1 );
 	$y    = fn( $v ) => round( $h - $m - $v / $max * ( $h - 2 * $m - 4 ), 1 );
-	$pd   = [];
-	$ps   = [];
-	foreach ( $series as $i => $s ) {
-		$x    = round( $m + $i * $step, 1 );
-		$pd[] = [ $x, $y( $down[ $i ] ) ];
-		$ps[] = [ $x, $y( $sign[ $i ] ) ];
+	$pts  = [];
+	foreach ( $vals as $i => $v ) {
+		foreach ( $v as $k => $n ) {
+			$pts[ $i ][] = [ round( $m + $k * $step, 1 ), $y( $n ) ];
+		}
 	}
-	$line    = fn( $pts ) => implode( ' ', array_map( fn( $p ) => $p[0] . ',' . $p[1], $pts ) );
+	$line    = fn( $p ) => implode( ' ', array_map( fn( $q ) => $q[0] . ',' . $q[1], $p ) );
+	$day     = fn( $s ) => wp_date( 'd/m', strtotime( $s['date'] . ' 12:00' ) );
 	$targets = '';
-	foreach ( $series as $i => $s ) {
-		$date     = wp_date( 'd/m', strtotime( $s['date'] . ' 12:00' ) );
-		$targets .= '<g class="ga-linha-alvo"><rect x="' . ( $pd[ $i ][0] - $step / 2 ) . '" y="0" width="' . round( $step, 1 ) . '" height="' . $h . '"><title>' . esc_html( $date . ': ' . ga_plural( $down[ $i ], 'download', 'downloads' ) . ', ' . ga_plural( $sign[ $i ], 'cadastro', 'cadastros' ) ) . '</title></rect>'
-			. '<line x1="' . $pd[ $i ][0] . '" x2="' . $pd[ $i ][0] . '" y1="' . $m . '" y2="' . ( $h - $m ) . '"/><circle cx="' . $pd[ $i ][0] . '" cy="' . $pd[ $i ][1] . '" r="4"/></g>';
+	foreach ( $series as $k => $s ) {
+		$txt      = implode( ', ', array_map( fn( $i, $l ) => ga_plural( $vals[ $i ][ $k ], $l[2], $l[3] ), array_keys( $lines ), $lines ) );
+		$targets .= '<g class="ga-linha-alvo"><rect x="' . ( $pts[0][ $k ][0] - $step / 2 ) . '" y="0" width="' . round( $step, 1 ) . '" height="' . $h . '"><title>' . esc_html( $day( $s ) . ': ' . $txt ) . '</title></rect>'
+			. '<line x1="' . $pts[0][ $k ][0] . '" x2="' . $pts[0][ $k ][0] . '" y1="' . $m . '" y2="' . ( $h - $m ) . '"/><circle cx="' . $pts[0][ $k ][0] . '" cy="' . $pts[0][ $k ][1] . '" r="4"/></g>';
 	}
-	$summary = sprintf( 'Downloads por dia nos últimos %d dias: de %s a %s. Cadastros por dia: de %s a %s.', count( $series ), ga_dash_num( min( $down ) ), ga_dash_num( max( $down ) ), ga_dash_num( min( $sign ) ), ga_dash_num( max( $sign ) ) );
-	$first   = wp_date( 'd/m', strtotime( $series[0]['date'] . ' 12:00' ) );
-	$mid     = wp_date( 'd/m', strtotime( $series[ intdiv( count( $series ), 2 ) ]['date'] . ' 12:00' ) );
-	return '<figure class="ga-linha"><figcaption class="ga-q-sub"><span>Por dia</span><span class="ga-legenda"><span><i aria-hidden="true"></i>Downloads</span><span><i class="ga-l2" aria-hidden="true"></i>Cadastros</span></span></figcaption>'
+	$summary = implode( ' ', array_map( fn( $i, $l ) => sprintf( '%s por dia nos últimos %d dias: de %s a %s.', $l[1], count( $series ), ga_dash_num( min( $vals[ $i ] ) ), ga_dash_num( max( $vals[ $i ] ) ) ), array_keys( $lines ), $lines ) );
+	$legend  = '';
+	$paths   = '';
+	foreach ( $lines as $i => $l ) {
+		$legend .= '<span><i' . ( $i ? ' class="ga-l2"' : '' ) . ' aria-hidden="true"></i>' . esc_html( $l[1] ) . '</span>';
+		$paths   = '<polyline class="ga-linha-traco' . ( $i ? '-2' : '' ) . '" points="' . $line( $pts[ $i ] ) . '"/>' . $paths;
+	}
+	return '<figure class="ga-linha"><figcaption class="ga-q-sub"><span>Por dia</span><span class="ga-legenda">' . $legend . '</span></figcaption>'
 		. '<svg viewBox="0 0 ' . $w . ' ' . $h . '" preserveAspectRatio="none" role="img" aria-label="' . esc_attr( $summary ) . '">'
 		. '<line class="ga-linha-base" x1="0" x2="' . $w . '" y1="' . ( $h - $m ) . '" y2="' . ( $h - $m ) . '"/>'
-		. '<polygon class="ga-linha-area" points="' . $m . ',' . ( $h - $m ) . ' ' . $line( $pd ) . ' ' . ( $w - $m ) . ',' . ( $h - $m ) . '"/>'
-		. '<polyline class="ga-linha-traco-2" points="' . $line( $ps ) . '"/>'
-		. '<polyline class="ga-linha-traco" points="' . $line( $pd ) . '"/>' . $targets . '</svg>'
-		. '<div class="ga-linha-eixo" aria-hidden="true"><span>' . esc_html( $first ) . '</span><span>' . esc_html( $mid ) . '</span><span>hoje</span></div></figure>';
+		. '<polygon class="ga-linha-area" points="' . $m . ',' . ( $h - $m ) . ' ' . $line( $pts[0] ) . ' ' . ( $w - $m ) . ',' . ( $h - $m ) . '"/>'
+		. $paths . $targets . '</svg>'
+		. '<div class="ga-linha-eixo" aria-hidden="true"><span>' . esc_html( $day( $series[0] ) ) . '</span><span>' . esc_html( $day( $series[ intdiv( count( $series ), 2 ) ] ) ) . '</span><span>' . esc_html( $last ) . '</span></div></figure>';
+}
+
+/** Barra dividida em partes, com a legenda em %: [ [rótulo, número, cor], ... ]. */
+function ga_dash_split( array $parts ): string {
+	$total = max( 1, array_sum( array_column( $parts, 1 ) ) );
+	$bar   = '<div class="ga-divide" role="img" aria-label="' . esc_attr( implode( ', ', array_map( fn( $x ) => $x[0] . ': ' . ga_dash_num( $x[1] ), $parts ) ) ) . '">';
+	$leg   = '<ul class="ga-divide-leg">';
+	foreach ( $parts as [ $label, $n, $color ] ) {
+		$bar .= $n ? '<span style="width:' . esc_attr( (string) round( $n / $total * 100, 2 ) ) . '%;background:' . esc_attr( $color ) . '"></span>' : '';
+		$leg .= '<li><i style="background:' . esc_attr( $color ) . '" aria-hidden="true"></i>' . esc_html( $label ) . ' <b>' . esc_html( ga_dash_num( $n / $total * 100 ) ) . '%</b></li>';
+	}
+	return $bar . '</div>' . $leg . '</ul>';
 }
 
 /** Ranking de templates com a miniatura 16:9. */
@@ -351,7 +389,7 @@ function ga_dash_visao( array $p ): string {
 		ga_dash_ind( 'Novos usuários', ga_dash_num( $k['signups'][0] ), ga_dash_change( ...$k['signups'] ), admin_url( 'users.php?orderby=registered&order=desc' ) ),
 		ga_dash_ind( 'Usuários ativos', ga_dash_num( $k['active'][0] ), ga_dash_change( ...$k['active'] ) ),
 		ga_dash_ind( 'Solicitações', ga_dash_num( $k['requests'][0] ), ga_dash_change( ...$k['requests'] ), admin_url( 'edit.php?post_type=ga_request' ) ),
-	], 4 );
+	] );
 	$h .= ga_dash_chart( $p['serie'] );
 	$h .= '<div class="ga-q-rodape">' . ga_dash_source( 'Do WordPress, sem contar a equipe · comparado com os ' . (int) $p['dias'] . ' dias anteriores · atualizado às ' . wp_date( get_option( 'time_format' ), (int) $p['atualizado'] ) )
 		. '<button type="button" class="button-link" data-ga-refresh>Atualizar agora</button></div>';
@@ -360,14 +398,11 @@ function ga_dash_visao( array $p ): string {
 
 function ga_dash_templates( array $p ): string {
 	if ( $p['templates'] ) {
-		$h = ga_dash_rank( $p['templates'] );
+		$h = ga_dash_rank( array_slice( $p['templates'], 0, 5 ) );
 	} elseif ( $p['templates_all'] ) {
-		$h = ga_dash_empty( 'Nenhum download ' . ga_dash_period_note( $p ) . '. Desde o início:' ) . ga_dash_rank( $p['templates_all'], false );
+		$h = ga_dash_empty( 'Nenhum download ' . ga_dash_period_note( $p ) . '. Desde o início:' ) . ga_dash_rank( array_slice( $p['templates_all'], 0, 5 ), false );
 	} else {
 		return ga_dash_empty( 'Nenhum template foi baixado ainda.' );
-	}
-	if ( $p['estilos'] ) {
-		$h .= ga_dash_sub( 'Estilos mais baixados' ) . ga_dash_bars( $p['estilos'], 'downloads' );
 	}
 	return $h . ga_dash_foot( 'Downloads ' . ga_dash_period_note( $p ) . ', sem contar a equipe · o número leva a quem baixou', 'Todos os templates', admin_url( 'edit.php?post_type=ga_template' ) );
 }
@@ -500,26 +535,19 @@ function ga_dash_publico( array $p ): string {
 		ga_dash_ind( 'Pediram template', ga_dash_num( $a['pediram'] ), 'pessoas diferentes' ),
 	] );
 
-	$split = function ( array $parts ) {
-		$total = max( 1, array_sum( array_column( $parts, 1 ) ) );
-		$bar   = '<div class="ga-divide" role="img" aria-label="' . esc_attr( implode( ', ', array_map( fn( $x ) => $x[0] . ': ' . ga_dash_num( $x[1] ), $parts ) ) ) . '">';
-		$leg   = '<ul class="ga-divide-leg">';
-		foreach ( $parts as [ $label, $n, $color ] ) {
-			$bar .= $n ? '<span style="width:' . esc_attr( (string) round( $n / $total * 100, 2 ) ) . '%;background:' . esc_attr( $color ) . '"></span>' : '';
-			$leg .= '<li><i style="background:' . esc_attr( $color ) . '" aria-hidden="true"></i>' . esc_html( $label ) . ' <b>' . esc_html( ga_dash_num( $n / $total * 100 ) ) . '%</b></li>';
-		}
-		return $bar . '</div>' . $leg . '</ul>';
-	};
-	$h .= ga_dash_sub( 'Como entram' ) . $split( [
+	$h .= ga_dash_sub( 'Como entram' ) . ga_dash_split( [
 		[ 'Google', $a['google'], 'var(--ga-info-forte)' ],
 		[ 'E-mail e senha', max( 0, $a['total'] - $a['google'] ), 'var(--ga-acc)' ],
 	] );
-	$h .= ga_dash_sub( 'Idioma da conta' ) . $split( [
+	$h .= ga_dash_sub( 'Idioma da conta' ) . ga_dash_split( [
 		[ 'Português', $a['idiomas']['pt'] ?? 0, 'var(--ga-acc)' ],
 		[ 'English', $a['idiomas']['en'] ?? 0, 'var(--ga-serie-2)' ],
 		[ 'Español', $a['idiomas']['es'] ?? 0, 'var(--ga-live)' ],
 	] );
-	return $h . ga_dash_foot( 'Todos os usuários desde o início, sem a equipe' );
+	if ( $p['estilos'] ) {
+		$h .= ga_dash_sub( 'Estilos que mais baixam' ) . ga_dash_bars( array_slice( $p['estilos'], 0, 4 ), 'downloads' );
+	}
+	return $h . ga_dash_foot( 'Usuários desde o início e estilos ' . ga_dash_period_note( $p ) . ', sem a equipe' );
 }
 
 function ga_dash_saude( array $p ): string {
@@ -576,4 +604,106 @@ function ga_dash_saude( array $p ): string {
 		$h .= '<li><span class="ga-saude-st ga-saude-' . esc_attr( $i['status'] ) . '">' . esc_html( $labels[ $i['status'] ] ) . '</span><span><strong>' . $t . '</strong> ' . esc_html( $i['text'] ) . '</span></li>';
 	}
 	return $h . '</ul>' . ga_dash_source( 'Verificações do tema e do próprio WordPress, agora' );
+}
+
+/* ---------------------------------------------------------------------------
+ * Quadros do Google (inc/analytics.php)
+ * ------------------------------------------------------------------------- */
+
+/** Aviso quando o Google não está disponível; '' se os dados vieram. $part: 'analytics' ou 'busca'. */
+function ga_dash_google_off( array $g, string $part = 'analytics' ): string {
+	$admin = current_user_can( 'manage_options' );
+	if ( 'ausente' === $g['situacao'] ) {
+		return ga_dash_empty( 'Os acessos vêm do Google Analytics pelo plugin Site Kit, que não está instalado aqui (na produção ele está).' );
+	}
+	if ( 'analytics' === $part && 'sem_analytics' === $g['situacao'] ) {
+		return ga_dash_empty( 'Conecte o Google Analytics no Site Kit para ver os acessos.' ) . ( $admin ? ga_dash_foot( '', 'Abrir o Site Kit', admin_url( 'admin.php?page=googlesitekit-settings' ) ) : '' );
+	}
+	if ( empty( $g[ $part ] ) ) {
+		return ga_dash_empty( 'O Search Console não está conectado no Site Kit.' );
+	}
+	if ( ! empty( $g[ $part ]['erro'] ) ) {
+		return ga_dash_empty( $g[ $part ]['erro'] ) . ( $admin ? ga_dash_foot( '', 'Abrir o Site Kit', admin_url( 'admin.php?page=googlesitekit-settings' ) ) : '' );
+	}
+	return '';
+}
+
+/** Rodapé dos quadros do Google. */
+function ga_dash_google_foot( array $g, string $what = 'Google Analytics' ): string {
+	$src = $what . ' · ' . (int) $g['dias'] . ' dias até ontem, com a equipe junto · atualizado às ' . wp_date( get_option( 'time_format' ), (int) $g['atualizado'] );
+	return ga_dash_foot( $src, 'Site Kit', current_user_can( 'manage_options' ) && empty( $g['demo'] ) ? admin_url( 'admin.php?page=googlesitekit-dashboard' ) : '' );
+}
+
+function ga_dash_acessos( array $g ): string {
+	$off = ga_dash_google_off( $g );
+	if ( '' !== $off ) {
+		return $off;
+	}
+	$a  = $g['analytics'];
+	$h  = ga_dash_inds( [
+		ga_dash_ind( 'Visitantes', ga_dash_num( $a['visitantes'][0] ), ga_dash_change( ...$a['visitantes'] ) ),
+		ga_dash_ind( 'Visualizações', ga_dash_num( $a['visualizacoes'][0] ), ga_dash_change( ...$a['visualizacoes'] ) ),
+		ga_dash_ind( 'Visitas', ga_dash_num( $a['sessoes'][0] ), ga_dash_change( ...$a['sessoes'] ) ),
+		ga_dash_ind( 'Primeira vez', ga_dash_num( $a['novos'][0] ), $a['visitantes'][0] ? esc_html( ga_dash_num( $a['novos'][0] / $a['visitantes'][0] * 100 ) . '% dos visitantes' ) : '' ),
+	] );
+	$series = array_map( fn( $d ) => [ 'date' => substr( $d['data'], 0, 4 ) . '-' . substr( $d['data'], 4, 2 ) . '-' . substr( $d['data'], 6, 2 ), 'visitantes' => $d['valor'] ], $a['diario'] );
+	$h     .= ga_dash_chart( $series, [ [ 'visitantes', 'Visitantes', 'visitante', 'visitantes' ] ], 'ontem' );
+	if ( $a['dispositivos'] ) {
+		$colors = [ 'Computador' => 'var(--ga-acc)', 'Celular' => 'var(--ga-serie-2)', 'Tablet' => 'var(--ga-live)', 'TV' => 'var(--ga-info-forte)' ];
+		$h     .= ga_dash_sub( 'Dispositivos' ) . ga_dash_split( array_map( fn( $d ) => [ $d['rotulo'], $d['valor'], $colors[ $d['rotulo'] ] ?? 'var(--ga-mudo)' ], $a['dispositivos'] ) );
+	}
+	return $h . ga_dash_google_foot( $g );
+}
+
+function ga_dash_origem( array $g ): string {
+	$off = ga_dash_google_off( $g );
+	if ( '' !== $off ) {
+		return $off;
+	}
+	$a = $g['analytics'];
+	if ( ! $a['paises'] && ! $a['origens'] ) {
+		return ga_dash_empty();
+	}
+	$h = '';
+	if ( $a['paises'] ) {
+		$total = max( 1, $a['visitantes'][0] );
+		$h    .= ga_dash_sub( 'Países' ) . ga_dash_bars( array_slice( $a['paises'], 0, 5 ), 'visitantes', fn( $i ) => ga_dash_num( $i['valor'] / $total * 100 ) . '%' );
+	}
+	if ( $a['origens'] ) {
+		$h .= ga_dash_sub( 'Como chegaram' ) . ga_dash_bars( array_slice( $a['origens'], 0, 4 ), 'visitas' );
+	}
+	return $h . ga_dash_google_foot( $g );
+}
+
+function ga_dash_paginas( array $g ): string {
+	$off = ga_dash_google_off( $g );
+	if ( '' !== $off ) {
+		return $off;
+	}
+	$pages = $g['analytics']['paginas'];
+	if ( ! $pages ) {
+		return ga_dash_empty();
+	}
+	return ga_dash_bars( $pages, 'visualizações' ) . ga_dash_google_foot( $g, 'Google Analytics, somando os 3 idiomas' );
+}
+
+function ga_dash_google( array $g ): string {
+	$off = ga_dash_google_off( $g, 'busca' );
+	if ( '' !== $off ) {
+		return $off;
+	}
+	$b   = $g['busca'];
+	$ctr = fn( $x ) => $x['impressoes'] ? $x['cliques'] / $x['impressoes'] * 100 : 0;
+	$h   = ga_dash_inds( [
+		ga_dash_ind( 'Cliques', ga_dash_num( $b['atual']['cliques'] ), ga_dash_change( $b['atual']['cliques'], $b['anterior']['cliques'] ) ),
+		ga_dash_ind( 'Apareceu', ga_dash_num( $b['atual']['impressoes'] ), ga_dash_change( $b['atual']['impressoes'], $b['anterior']['impressoes'] ) ),
+		ga_dash_ind( 'Posição média', $b['atual']['posicao'] ? ga_dash_num( $b['atual']['posicao'], 1 ) : '—', $b['atual']['posicao'] ? ga_dash_change( $b['atual']['posicao'], $b['anterior']['posicao'], true ) : '' ),
+		ga_dash_ind( 'Taxa de clique', ga_dash_num( $ctr( $b['atual'] ), 1 ) . '%', $b['anterior']['impressoes'] ? ga_dash_change( $ctr( $b['atual'] ), $ctr( $b['anterior'] ) ) : '' ),
+	] );
+	if ( $b['consultas'] ) {
+		$h .= ga_dash_sub( 'Buscas que trouxeram gente' ) . ga_dash_bars( array_slice( $b['consultas'], 0, 6 ), 'cliques', fn( $i ) => 'pos. ' . ga_dash_num( $i['posicao'], 1 ) );
+	} else {
+		$h .= ga_dash_empty( 'Nenhuma busca com clique neste período ainda.' );
+	}
+	return $h . ga_dash_google_foot( $g, 'Search Console' );
 }

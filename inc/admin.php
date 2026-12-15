@@ -128,6 +128,29 @@ add_action( 'admin_enqueue_scripts', function () {
 	wp_add_inline_style( 'ga-admin-ui', ga_admin_fonts_css() );
 } );
 
+// Editor clássico: o texto aparece com a fonte do tema e acompanha o claro/escuro do painel.
+add_filter( 'mce_css', function ( $css ) {
+	if ( ! is_admin() ) {
+		return $css;
+	}
+	$own = GA_URI . '/assets/editor-content.css?ver=' . ga_admin_ver( 'assets/editor-content.css' );
+	return $css ? $css . ',' . $own : $own;
+} );
+
+add_action( 'admin_print_footer_scripts', function () {
+	if ( ! wp_script_is( 'wp-tinymce', 'done' ) && ! wp_script_is( 'editor', 'done' ) ) {
+		return;
+	}
+	?>
+<script>(function(){if(!window.tinymce){return;}var d=document.documentElement;
+function tema(){return d.getAttribute('data-ga-theme')==='light'?'light':'dark';}
+function aplicar(ed){var b=ed&&ed.getBody&&ed.getBody();if(b){b.setAttribute('data-ga-theme',tema());}}
+function todos(){(tinymce.get()||[]).forEach(aplicar);}
+tinymce.on('AddEditor',function(e){e.editor.on('init',function(){aplicar(e.editor);});});todos();
+new MutationObserver(todos).observe(d,{attributes:true,attributeFilter:['data-ga-theme']});})();</script>
+	<?php
+}, 100 );
+
 // A barra de administração com as mesmas cores no painel e no site.
 function ga_admin_bar_css(): void {
 	if ( is_admin_bar_showing() ) {

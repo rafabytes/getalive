@@ -39,6 +39,7 @@ foreach ( [
 	'email',
 	'communication',
 	'stats',
+	'analytics',
 	'dashboard',
 	'admin-lists',
 ] as $ga_file ) {

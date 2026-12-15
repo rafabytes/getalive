@@ -76,7 +76,9 @@ add_filter( 'views_edit-ga_request', function ( $views ) {
 	$base    = admin_url( 'edit.php?post_type=ga_request' );
 	$out     = [ 'all' => '<a href="' . esc_url( $base ) . '"' . ( $current ? '' : ' class="current" aria-current="page"' ) . '>Todas <span class="count">(' . array_sum( $counts ) . ')</span></a>' ];
 	foreach ( ga_request_statuses() as $key => $label ) {
-		$out[ 'ga-st-' . $key ] = '<a href="' . esc_url( add_query_arg( 'ga_status', $key, $base ) ) . '"' . ( $current === $key ? ' class="current" aria-current="page"' : '' ) . '><i class="ga-cor-' . esc_attr( $key ) . '" aria-hidden="true"></i>' . esc_html( $label ) . ' <span class="count">(' . (int) ( $counts[ $key ] ?? 0 ) . ')</span></a>';
+		$n       = (int) ( $counts[ $key ] ?? 0 );
+		$classes = trim( ( $current === $key ? 'current' : '' ) . ( 'received' === $key && $n ? ' ga-tem' : '' ) );
+		$out[ 'ga-st-' . $key ] = '<a href="' . esc_url( add_query_arg( 'ga_status', $key, $base ) ) . '"' . ( $classes ? ' class="' . $classes . '"' : '' ) . ( $current === $key ? ' aria-current="page"' : '' ) . '><i class="ga-cor-' . esc_attr( $key ) . '" aria-hidden="true"></i>' . esc_html( $label ) . ' <span class="count">(' . $n . ')</span></a>';
 	}
 	if ( isset( $views['trash'] ) ) {
 		$out['trash'] = $views['trash'];
@@ -216,4 +218,35 @@ add_action( 'pre_get_posts', function ( WP_Query $q ) {
 		$q->set( 'meta_key', '_ga_downloads' );
 		$q->set( 'orderby', 'meta_value_num' );
 	}
+} );
+
+/* ---------------------------------------------------------------------------
+ * Coluna "Detalhes de SEO" do Rank Math: escondida por padrão nas listas
+ * (deixa cada linha enorme). Quem quiser liga de volta em "Opções de tela".
+ * ------------------------------------------------------------------------- */
+
+const GA_LIST_SCREENS_SEO = [ 'edit-ga_template', 'edit-page', 'edit-post', 'edit-ga_request' ];
+
+add_filter( 'default_hidden_columns', function ( $hidden, $screen ) {
+	if ( $screen && in_array( $screen->id, GA_LIST_SCREENS_SEO, true ) ) {
+		$hidden[] = 'rank_math_seo_details';
+	}
+	return $hidden;
+}, 10, 2 );
+
+// Quem já tinha salvo as colunas antes: esconde uma vez só e marca, para não brigar com a escolha depois.
+add_action( 'admin_init', function () {
+	$user_id = get_current_user_id();
+	if ( ! $user_id || get_user_meta( $user_id, 'ga_cols_v1', true ) ) {
+		return;
+	}
+	foreach ( GA_LIST_SCREENS_SEO as $screen ) {
+		$key    = "manage{$screen}columnshidden";
+		$hidden = get_user_meta( $user_id, $key, true );
+		if ( is_array( $hidden ) && ! in_array( 'rank_math_seo_details', $hidden, true ) ) {
+			$hidden[] = 'rank_math_seo_details';
+			update_user_meta( $user_id, $key, $hidden );
+		}
+	}
+	update_user_meta( $user_id, 'ga_cols_v1', 1 );
 } );

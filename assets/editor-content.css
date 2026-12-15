@@ -1,0 +1,14 @@
+/*
+ * Texto dentro do editor clássico (TinyMCE). O tema claro/escuro vem do atributo data-ga-theme
+ * que inc/admin.php copia do painel para o <body> do editor.
+ */
+body#tinymce{margin:14px 18px;font:15px/1.65 'Inter Variable',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#fff;color:#0e0e12}
+body#tinymce :is(h1,h2,h3,h4,h5,h6){font-family:'Bricolage Grotesque Variable','Inter Variable',system-ui,sans-serif;line-height:1.2}
+body#tinymce a{color:#6420e8}
+body#tinymce[data-ga-theme=dark]{background:#0e0e12;color:#e6e6ec;color-scheme:dark}
+body#tinymce[data-ga-theme=dark] a{color:#b597ff}
+body#tinymce[data-ga-theme=dark] :is(code,pre){background:#1f1f28;color:#f1f1f4}
+body#tinymce[data-ga-theme=dark] blockquote{border-left-color:#34343f;color:#d9d9e0}
+body#tinymce[data-ga-theme=dark] hr{border-color:#34343f}
+body#tinymce[data-ga-theme=dark] .mce-content-body *[data-mce-selected]{outline-color:#7c3aff}
+body#tinymce::selection,body#tinymce ::selection{background:#d7ff3a;color:#08080a}
