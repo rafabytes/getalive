@@ -1,0 +1,61 @@
+/*
+ * Barra de administração com a cara do get a live. Vale no painel e no site (inc/admin.php).
+ * Escura por padrão, como o site; clara quando o painel está no modo claro (data-ga-theme="light" no <html>).
+ * No painel ela vira a barra de cima de 64px (admin-ui.css).
+ */
+#wpadminbar{
+--ab-fundo:#131318;--ab-sub:#131318;--ab-texto:#f1f1f4;--ab-mudo:#8a8a96;--ab-borda:#24242e;
+--ab-hover:#1f1f28;--ab-acc:#7c3aff;--ab-acc-texto:#b597ff;--ab-acc-fundo:rgb(124 58 255/.16);--ab-live:#ff3b4e;
+--ab-sombra:0 18px 40px rgb(0 0 0/.55);
+--ab-fonte:'Inter Variable',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+html[data-ga-theme=light] #wpadminbar{
+--ab-fundo:#ffffff;--ab-sub:#ffffff;--ab-texto:#0e0e12;--ab-mudo:#5a5a66;--ab-borda:#e7e7ee;
+--ab-hover:#f1f1f5;--ab-acc-texto:#6420e8;--ab-acc-fundo:#f0e9ff;
+--ab-sombra:0 12px 32px rgb(14 14 18/.14)}
+
+#wpadminbar{background:var(--ab-fundo);color:var(--ab-texto);border-bottom:1px solid var(--ab-borda);box-sizing:border-box}
+#wpadminbar *{font-family:var(--ab-fonte)}
+#wpadminbar .ab-icon,#wpadminbar .ab-icon:before,#wpadminbar .ab-item:before,#wpadminbar .ab-item:after,#wpadminbar #adminbarsearch:before,#wpadminbar .dashicons{font-family:dashicons}
+#wpadminbar .ab-item,#wpadminbar a.ab-item,#wpadminbar>#wp-toolbar span.ab-label,#wpadminbar>#wp-toolbar span.noticon{color:var(--ab-texto)}
+#wpadminbar .ab-icon,#wpadminbar .ab-icon:before,#wpadminbar .ab-item:before,#wpadminbar .ab-item:after{color:var(--ab-mudo)}
+#wpadminbar:not(.mobile) .ab-top-menu>li:hover>.ab-item,#wpadminbar:not(.mobile) .ab-top-menu>li>.ab-item:focus,#wpadminbar.nojq .quicklinks .ab-top-menu>li>.ab-item:focus,#wpadminbar.nojs .ab-top-menu>li.menupop:hover>.ab-item,#wpadminbar .ab-top-menu>li.menupop.hover>.ab-item{background:var(--ab-hover);color:var(--ab-acc-texto)}
+/* o WordPress pinta o <li> de cinza-escuro no hover: aparecia atrás da marca, que não tem fundo no hover */
+html #wpadminbar .ab-top-menu>li.hover,html #wpadminbar:not(.mobile) .ab-top-menu>li:hover{background:transparent}
+#wpadminbar:not(.mobile)>#wp-toolbar li:hover span.ab-label,#wpadminbar:not(.mobile)>#wp-toolbar li.hover span.ab-label,#wpadminbar:not(.mobile)>#wp-toolbar a:focus span.ab-label{color:var(--ab-acc-texto)}
+#wpadminbar:not(.mobile) li:hover .ab-icon:before,#wpadminbar:not(.mobile) li:hover .ab-item:before,#wpadminbar:not(.mobile) li:hover .ab-item:after,#wpadminbar:not(.mobile) li:hover #adminbarsearch:before{color:var(--ab-acc-texto)}
+/* menus que abrem */
+#wpadminbar .menupop .ab-sub-wrapper,#wpadminbar .shortlink-input{background:var(--ab-sub);border:1px solid var(--ab-borda);border-radius:12px;box-shadow:var(--ab-sombra);overflow:hidden}
+#wpadminbar .quicklinks .menupop ul.ab-sub-secondary,#wpadminbar .quicklinks .menupop ul.ab-sub-secondary .ab-submenu{background:var(--ab-hover)}
+#wpadminbar .ab-submenu{padding:6px 0}
+#wpadminbar .ab-submenu .ab-item,#wpadminbar .quicklinks .menupop ul li a,#wpadminbar .quicklinks .menupop.hover ul li a{color:var(--ab-texto)}
+#wpadminbar .quicklinks .menupop ul li a:hover,#wpadminbar .quicklinks .menupop ul li a:focus,#wpadminbar .quicklinks .menupop.hover ul li a:hover,#wpadminbar .quicklinks .menupop.hover ul li a:focus,#wpadminbar .quicklinks .menupop.hover .ab-sub-secondary li a:hover,#wpadminbar .quicklinks .menupop.hover .ab-sub-secondary li a:focus{color:var(--ab-acc-texto);background:var(--ab-acc-fundo)}
+#wpadminbar .quicklinks li a:hover .blavatar,#wpadminbar .quicklinks li a:focus .blavatar{color:var(--ab-acc-texto)}
+#wpadminbar #adminbarsearch:before{color:var(--ab-mudo)}
+#wpadminbar .quicklinks li#wp-admin-bar-my-account.with-avatar>a img{border-radius:50%;border:0}
+#wpadminbar #wp-admin-bar-user-info .display-name{color:var(--ab-texto)}
+#wpadminbar #wp-admin-bar-user-info .username{color:var(--ab-mudo)}
+#wpadminbar .ab-label .update-count,#wpadminbar .update-plugins .update-count{background:var(--ab-live);color:#fff}
+/* marca: o anel roxo com o ponto vermelho do logo do site */
+#wpadminbar .ga-mark{position:relative;display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin:-2px 0 0;border:2px solid var(--ab-acc);border-radius:50%;box-sizing:border-box;vertical-align:middle}
+#wpadminbar .ga-mark::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ab-live);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+#wpadminbar #wp-admin-bar-ga-brand:hover .ga-mark::after{transform:scale(1.5)}
+#wpadminbar .ga-brand-name{display:none}
+#wpadminbar #wp-admin-bar-ga-search{display:none}
+/* botão de tema (só no painel; o site é sempre escuro) */
+#wpadminbar #wp-admin-bar-ga-theme>.ab-item{padding:0 4px}
+#wpadminbar .ga-theme-btn{display:inline-grid;place-items:center;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ab-texto);cursor:pointer;vertical-align:middle;line-height:1}
+#wpadminbar .ga-theme-btn:hover{background:var(--ab-hover);color:var(--ab-acc-texto)}
+#wpadminbar .ga-theme-btn:focus-visible{outline:2px solid var(--ab-acc);outline-offset:1px}
+#wpadminbar .ga-theme-btn svg{display:block;width:18px;height:18px}
+.ga-theme-btn .ga-theme-moon{display:none!important}
+html[data-ga-theme=light] .ga-theme-btn .ga-theme-moon{display:block!important}
+html[data-ga-theme=light] .ga-theme-btn .ga-theme-sun{display:none!important}
+@media screen and (max-width:782px){
+ #wpadminbar li#wp-admin-bar-ga-brand,#wpadminbar li#wp-admin-bar-ga-theme{display:block}
+ #wpadminbar li#wp-admin-bar-ga-brand>.ab-item{width:46px;padding:0;text-align:center}
+ #wpadminbar .ga-mark{width:26px;height:26px;margin:0;border-width:3px}
+ #wpadminbar .ga-mark::after{width:9px;height:9px}
+ #wpadminbar #wp-admin-bar-ga-theme>.ab-item{width:46px;padding:0;text-align:center}
+ #wpadminbar .ga-theme-btn{width:40px;height:40px;margin-top:3px}
+ #wpadminbar .ga-theme-btn svg{width:22px;height:22px}
+}

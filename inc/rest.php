@@ -257,6 +257,10 @@ function ga_rest_profile( WP_REST_Request $req ) {
 	if ( is_wp_error( $result ) ) {
 		return ga_rest_error( $result );
 	}
+	// Aviso de template novo por e-mail (só quando o formulário mostrou a opção).
+	if ( $req->get_param( 'news_field' ) ) {
+		update_user_meta( $user->ID, 'ga_news_optout', $req->get_param( 'news' ) ? '' : '1' );
+	}
 	$response = [ 'ok' => true, 'message' => __( 'Perfil atualizado.', 'getalive' ), 'name' => $name ];
 	if ( isset( $update['user_pass'] ) ) {
 		delete_user_meta( $user->ID, 'ga_password_unset' );

@@ -34,6 +34,13 @@ foreach ( [
 	'install',
 	'home',
 	'seo',
+	// Painel: visual, Início com quadros, e-mails e listas.
+	'admin',
+	'email',
+	'communication',
+	'stats',
+	'dashboard',
+	'admin-lists',
 ] as $ga_file ) {
 	require GA_DIR . "/inc/{$ga_file}.php";
 }

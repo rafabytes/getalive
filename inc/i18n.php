@@ -260,22 +260,29 @@ add_filter( 'the_content', function ( $content ) {
 }, 1 );
 
 /**
- * Tradução dos textos de um template (languages/templates/<slug>.json, por idioma).
+ * Tradução dos textos de um template, por idioma (padrão: o da página).
  * Campos: tagline, excerpt, content, features, requirements, install, scenes [{title, desc}].
+ *
+ * Vem do metadado _ga_i18n, gravado pelo tools/import-template.php e levado no pacote de Exportar / Importar
+ * (assim um template novo chega à produção já traduzido, sem esperar o deploy do tema). Sem ele, do arquivo
+ * languages/templates/<slug>.json.
  */
-function ga_template_i18n( $post ): array {
+function ga_template_i18n( $post, ?string $lang = null ): array {
 	static $cache = [];
 	$post = get_post( $post );
-	if ( ga_lang_is_default() || ! $post ) {
+	$lang = $lang ?? ga_lang();
+	if ( GA_LANG_DEFAULT === $lang || ! $post ) {
 		return [];
 	}
-	if ( ! isset( $cache[ $post->post_name ] ) ) {
-		$file = GA_DIR . '/languages/templates/' . sanitize_file_name( $post->post_name ) . '.json';
-		$data = is_file( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : [];
-
-		$cache[ $post->post_name ] = is_array( $data ) ? $data : [];
+	if ( ! isset( $cache[ $post->ID ] ) ) {
+		$data = get_post_meta( $post->ID, '_ga_i18n', true );
+		if ( ! is_array( $data ) || ! $data ) {
+			$file = GA_DIR . '/languages/templates/' . sanitize_file_name( $post->post_name ) . '.json';
+			$data = is_file( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : [];
+		}
+		$cache[ $post->ID ] = is_array( $data ) ? $data : [];
 	}
-	return $cache[ $post->post_name ][ ga_lang() ] ?? [];
+	return $cache[ $post->ID ][ $lang ] ?? [];
 }
 
 add_filter( 'get_the_excerpt', function ( $excerpt, $post ) {

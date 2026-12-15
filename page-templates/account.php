@@ -157,6 +157,17 @@ $ga_reqs = ga_user_requests();
 					</label>
 				</fieldset>
 
+				<fieldset class="grid gap-4">
+					<legend class="mb-2 font-display text-2xl font-semibold tracking-tight text-white"><?php esc_html_e( 'E-mails', 'getalive' ); ?></legend>
+					<input type="hidden" name="news_field" value="1">
+					<label class="checkbox">
+						<input type="checkbox" name="news" value="1" <?php checked( '1' !== get_user_meta( $ga_user->ID, 'ga_news_optout', true ) ); ?>>
+						<span class="checkbox__box"><?php echo ga_icon( 'check', 'size-3.5' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+						<span><?php esc_html_e( 'Quero receber um e-mail quando sair template novo.', 'getalive' ); ?></span>
+					</label>
+					<p class="text-sm text-ink-500"><?php esc_html_e( 'Os e-mails da sua conta (senha e andamento dos pedidos) chegam sempre.', 'getalive' ); ?></p>
+				</fieldset>
+
 				<div class="flex items-center gap-4">
 					<button type="submit" class="btn btn--primary"><span><?php esc_html_e( 'Salvar alterações', 'getalive' ); ?></span></button>
 					<p class="text-sm" data-form-status role="status"></p>

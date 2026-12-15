@@ -3,3 +3,6 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# Credenciais do publicador (tools/publish-template.php)
+tools/.remote.json

@@ -21,6 +21,7 @@ const GA_TRANSFER_FORMAT = 'getalive-templates';
 const GA_TRANSFER_META = [
 	'_ga_tagline', '_ga_version', '_ga_resolution', '_ga_obs_version', '_ga_accent',
 	'_ga_features', '_ga_requirements', '_ga_install', '_ga_platforms', '_ga_featured', '_ga_premium', '_ga_price',
+	'_ga_i18n', // traduções (en, es): o template chega à produção já traduzido
 ];
 
 /** Pasta protegida onde ficam os pacotes enviados (ou colocados por FTP/Gerenciador de Arquivos) até a importação. */
@@ -624,4 +625,130 @@ function ga_transfer_review( string $path ): void {
 		</p>
 	</form>
 	<?php
+}
+
+/* -------------------------------------------------------------------------- */
+/* Pela API (tools/publish-template.php)                                      */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * O publicador (tools/publish-template.php) leva um template do site local para a produção sem abrir o painel:
+ * manda o pacote em pedaços para a pasta de importação e pede a importação. Entra com uma senha de aplicativo
+ * de um administrador (Usuários › Perfil › Senhas de aplicativo), guardada fora do Git em tools/.remote.json.
+ *
+ *   POST getalive/v1/transfer/ping                         confere a conta
+ *   POST getalive/v1/transfer/chunk?name=…&offset=…        um pedaço do pacote (corpo binário)
+ *   POST getalive/v1/transfer/import {name, md5, dry}      revisa (dry) ou importa e apaga o pacote ({name, cancel}: só apaga)
+ */
+
+// Alguns servidores (PHP em CGI/FPM) não repassam o cabeçalho Authorization: o publicador manda as mesmas
+// credenciais também em X-GA-Auth, e elas passam pela mesma conferência de senha de aplicativo do WordPress.
+add_filter( 'determine_current_user', function ( $user_id ) {
+	if ( $user_id || empty( $_SERVER['HTTP_X_GA_AUTH'] ) || ! empty( $_SERVER['PHP_AUTH_USER'] ) ) {
+		return $user_id;
+	}
+	$raw = base64_decode( (string) preg_replace( '/^Basic\s+/i', '', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_GA_AUTH'] ) ) ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+	if ( $raw && str_contains( $raw, ':' ) ) {
+		[ $_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW'] ] = explode( ':', $raw, 2 );
+	}
+	return $user_id;
+}, 15 );
+
+add_action( 'rest_api_init', function () {
+	$admin = fn() => current_user_can( 'manage_options' );
+	register_rest_route( 'getalive/v1', '/transfer/ping', [
+		'methods'             => 'POST',
+		'permission_callback' => $admin,
+		'callback'            => fn() => [
+			'ok'      => true,
+			'site'    => home_url( '/' ),
+			'user'    => wp_get_current_user()->user_login,
+			'news'    => function_exists( 'ga_email_auto' ) && ga_email_auto( 'new_template' ),
+			'max'     => wp_max_upload_size(),
+		],
+	] );
+	register_rest_route( 'getalive/v1', '/transfer/chunk', [
+		'methods'             => 'POST',
+		'permission_callback' => $admin,
+		'callback'            => 'ga_transfer_rest_chunk',
+	] );
+	register_rest_route( 'getalive/v1', '/transfer/import', [
+		'methods'             => 'POST',
+		'permission_callback' => $admin,
+		'callback'            => 'ga_transfer_rest_import',
+	] );
+} );
+
+/** Nome seguro de pacote enviado pela API. */
+function ga_transfer_rest_name( $name ): string {
+	$name = basename( (string) $name );
+	return preg_match( '/^remote-[A-Za-z0-9._-]+\.zip$/', $name ) ? $name : '';
+}
+
+function ga_transfer_rest_chunk( WP_REST_Request $req ) {
+	$name   = ga_transfer_rest_name( $req->get_param( 'name' ) );
+	$offset = (int) $req->get_param( 'offset' );
+	if ( ! $name ) {
+		return new WP_Error( 'name', 'Nome de pacote inválido.', [ 'status' => 400 ] );
+	}
+	$path = ga_transfer_dir() . "/$name";
+	$size = is_file( $path ) ? filesize( $path ) : 0;
+	if ( $offset !== ( 0 === $offset ? 0 : $size ) ) {
+		return new WP_Error( 'offset', "Pedaço fora de ordem: o servidor tem {$size} bytes.", [ 'status' => 409, 'size' => $size ] );
+	}
+	$body = $req->get_body();
+	if ( '' === $body ) {
+		return new WP_Error( 'empty', 'Pedaço vazio.', [ 'status' => 400 ] );
+	}
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+	if ( false === file_put_contents( $path, $body, 0 === $offset ? 0 : FILE_APPEND ) ) {
+		return new WP_Error( 'write', 'Não foi possível gravar o pacote no servidor.', [ 'status' => 500 ] );
+	}
+	clearstatcache( true, $path );
+	return [ 'size' => filesize( $path ) ];
+}
+
+function ga_transfer_rest_import( WP_REST_Request $req ) {
+	$name = ga_transfer_rest_name( $req->get_param( 'name' ) );
+	$path = $name ? ga_transfer_package_path( $name ) : '';
+	if ( ! $path ) {
+		return new WP_Error( 'missing', 'Pacote não encontrado. Envie de novo.', [ 'status' => 404 ] );
+	}
+	if ( $req->get_param( 'cancel' ) ) {
+		wp_delete_file( $path );
+		return [ 'ok' => true ];
+	}
+	if ( md5_file( $path ) !== (string) $req->get_param( 'md5' ) ) {
+		wp_delete_file( $path );
+		return new WP_Error( 'md5', 'O pacote chegou diferente do enviado. Envie de novo.', [ 'status' => 422 ] );
+	}
+	$opened = ga_transfer_open( $path );
+	if ( is_wp_error( $opened ) ) {
+		wp_delete_file( $path );
+		return $opened;
+	}
+	[ $zip, $data ] = $opened;
+	$zip->close();
+	$preview = ga_transfer_preview( $data );
+	if ( $req->get_param( 'dry' ) ) {
+		return [ 'preview' => $preview ];
+	}
+	$log = ga_transfer_import( $path );
+	wp_delete_file( $path );
+	if ( is_wp_error( $log ) ) {
+		return $log;
+	}
+	$done = [];
+	foreach ( $preview as $r ) {
+		$post   = get_page_by_path( $r['slug'], OBJECT, 'ga_template' );
+		$done[] = [
+			'slug'   => $r['slug'],
+			'title'  => $r['title'],
+			'status' => $post ? $post->post_status : '',
+			'url'    => $post ? get_permalink( $post ) : '',
+			'edit'   => $post ? admin_url( 'post.php?post=' . $post->ID . '&action=edit' ) : '',
+			'news'   => $post && wp_next_scheduled( 'ga_news_auto', [ $post->ID ] ) ? wp_date( 'd/m H:i', wp_next_scheduled( 'ga_news_auto', [ $post->ID ] ) ) : '',
+		];
+	}
+	return [ 'log' => $log, 'templates' => $done ];
 }

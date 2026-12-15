@@ -106,6 +106,20 @@ foreach ( [ 'features', 'requirements', 'install' ] as $key ) {
 	update_post_meta( $post_id, "_ga_{$key}", wp_slash( implode( "\n", $m[ $key ] ?? [] ) ) );
 }
 update_post_meta( $post_id, '_ga_platforms', $m['platforms'] ?? [] );
+
+// Traduções (languages/templates/<slug>.json): gravadas no template para irem junto no pacote da produção.
+$i18n_file = dirname( __DIR__ ) . '/languages/templates/' . $m['slug'] . '.json';
+if ( is_file( $i18n_file ) ) {
+	$i18n = json_decode( file_get_contents( $i18n_file ), true );
+	if ( is_array( $i18n ) ) {
+		update_post_meta( $post_id, '_ga_i18n', wp_slash( $i18n ) );
+		echo '  traduções: ' . implode( ', ', array_keys( $i18n ) ) . "\n";
+	} else {
+		fwrite( STDERR, "  ERRO: JSON inválido em {$i18n_file}: " . json_last_error_msg() . "\n" );
+	}
+} else {
+	echo "  traduções: nenhuma (crie languages/templates/{$m['slug']}.json)\n";
+}
 update_post_meta( $post_id, '_ga_featured', empty( $m['featured'] ) ? '' : '1' );
 update_post_meta( $post_id, '_ga_premium', empty( $m['premium'] ) ? '' : '1' );
 if ( ! empty( $m['price'] ) ) {
