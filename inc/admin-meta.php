@@ -153,9 +153,9 @@ function ga_metabox_sale( WP_Post $post ): void {
 	<?php endif; ?>
 	<p class="description">
 		<?php if ( ! $wc ) : ?>
-			Templates pagos ficam <strong>ocultos no site</strong> até o WooCommerce estar ativo e a venda ligada em Configurações → get a live.
+			Templates pagos ficam <strong>ocultos no site</strong> até o WooCommerce estar ativo e a venda ligada em Configurações → getAlive.
 		<?php elseif ( ! ga_premium_enabled() ) : ?>
-			WooCommerce ativo. Ligue a venda em Configurações → get a live para publicar templates pagos.
+			WooCommerce ativo. Ligue a venda em Configurações → getAlive para publicar templates pagos.
 		<?php else : ?>
 			Ao salvar, um produto virtual é criado ou atualizado no WooCommerce com este preço.
 		<?php endif; ?>

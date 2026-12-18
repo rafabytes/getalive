@@ -1,9 +1,9 @@
 ---
 name: subir-template
-description: Sobe um template de live (OBS) novo ou atualizado para o site get a live, da pasta em B:/obs-templates até a produção. Use quando pedirem "sobe o template X", "publica o X", "atualiza o X no site" ou "coloca o X no ar".
+description: Sobe um template de live (OBS) novo ou atualizado para o site getAlive, da pasta em B:/obs-templates até a produção. Use quando pedirem "sobe o template X", "publica o X", "atualiza o X no site" ou "coloca o X no ar".
 ---
 
-# Subir um template para o get a live
+# Subir um template para o getAlive
 
 Quem pede só diz o nome do template. Faça tudo, do começo ao fim, e no fim mostre os links.
 

@@ -103,6 +103,14 @@ export default function Icon({ name, className = 'size-5', ...rest }) {
   );
 }
 
+export function TwitchLogo({ className = 'size-5' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M11.6 11.4h1.7V6.2h-1.7v5.2Zm4.7 0H18V6.2h-1.7v5.2ZM7 0 2.7 4.3v15.4h5.1V24l4.3-4.3h3.5L23.4 12V0H7Zm14.6 11.1-3.4 3.4h-3.5l-3 3v-3H7.8V1.7h13.8v9.4Z" />
+    </svg>
+  );
+}
+
 export function GoogleLogo({ className = 'size-5' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">

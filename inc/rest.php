@@ -245,7 +245,7 @@ function ga_rest_profile( WP_REST_Request $req ) {
 		if ( strlen( $new ) < 8 ) {
 			return ga_rest_fail( 'new_password', __( 'A nova senha precisa ter pelo menos 8 caracteres.', 'getalive' ), 400, 'new_password' );
 		}
-		// Contas criadas pelo Google podem definir senha sem informar a atual.
+		// Contas criadas pelo Google ou pela Twitch podem definir senha sem informar a atual.
 		$no_password = (bool) get_user_meta( $user->ID, 'ga_password_unset', true );
 		if ( ! $no_password && ! wp_check_password( (string) $req->get_param( 'current_password' ), $user->user_pass, $user->ID ) ) {
 			return ga_rest_fail( 'current_password', __( 'A senha atual não confere.', 'getalive' ), 400, 'current_password' );

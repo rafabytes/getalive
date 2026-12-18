@@ -153,6 +153,7 @@ add_action( 'wp_login', function ( $login, $user ) {
 	}
 	$method = match ( true ) {
 		str_contains( $route, '/auth/google' )   => 'google',
+		str_contains( $route, '/auth/twitch' )   => 'twitch',
 		str_contains( $route, '/auth/register' ) => 'register',
 		str_contains( $route, '/auth/login' )    => 'password',
 		default                                  => 'wp-login',
@@ -360,6 +361,7 @@ function ga_activity_describe( object $row ): array {
 	$methods = [
 		'form'     => 'com e-mail e senha',
 		'google'   => 'com o Google',
+		'twitch'   => 'com a Twitch',
 		'password' => 'com e-mail e senha',
 		'register' => 'logo após criar a conta',
 		'wp-login' => 'pelo wp-login.php',

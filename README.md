@@ -1,4 +1,4 @@
-# get a live: tema WordPress
+# getAlive: tema WordPress
 
 Catálogo de layouts de live para o OBS Studio. Stack: **WordPress + Parcel + TailwindCSS + JS + React + Swup**.
 
@@ -14,7 +14,7 @@ npm run build   # build de produção em dist/ (limpa dist e cache antes)
 
 | Pasta | O que tem |
 |---|---|
-| `inc/` | PHP do tema: tipos de post, REST, auth, Google, downloads, LGPD, premium, painel e e-mails |
+| `inc/` | PHP do tema: tipos de post, REST, auth, Google, Twitch, downloads, LGPD, premium, painel e e-mails |
 | `page-templates/` | Entrar/Criar conta, Minha conta, Solicitar, Sobre, Texto legal |
 | `src/js/main.js` | Swup + módulos por página (`src/js/modules/`) |
 | `src/js/react/` | Ilhas React: `TemplateExplorer`, `AuthApp`, `RequestForm` (`<div data-react="Nome">`) |
@@ -44,7 +44,7 @@ php tools/i18n-check.php
 
 ## Painel (wp-admin)
 
-O painel tem a cara do site: fontes do get a live, escuro por padrão (botão de sol/lua na barra de cima para o claro, guardado no navegador), menu enxuto em grupos (Catálogo, Comunidade, Site, Sistema) e o resto do WordPress na página **Mais**. Código em `inc/admin.php`, `assets/admin-ui.css` e `assets/admin-bar.css`.
+O painel tem a cara do site: fontes do getAlive, escuro por padrão (botão de sol/lua na barra de cima para o claro, guardado no navegador), menu enxuto em grupos (Catálogo, Comunidade, Site, Sistema) e o resto do WordPress na página **Mais**. Código em `inc/admin.php`, `assets/admin-ui.css` e `assets/admin-bar.css`.
 
 **Início** (`inc/dashboard.php`, números em `inc/stats.php`): quadros que carregam sozinhos, com período de 7, 28 ou 90 dias:
 
@@ -53,20 +53,20 @@ O painel tem a cara do site: fontes do get a live, escuro por padrão (botão de
 | Visão geral | Downloads, cadastros, pessoas ativas, pedidos e favoritos, com a variação e o gráfico do período |
 | Templates mais baixados | Ranking com miniatura, downloads, pessoas e favoritos |
 | Quem mais baixou | As pessoas com mais downloads no período |
-| Novos usuários | Últimos cadastros, como entraram (Google ou e-mail) e idioma |
+| Novos usuários | Últimos cadastros, como entraram (Google, Twitch ou e-mail) e idioma |
 | Ações recentes | Downloads, favoritos, pedidos e contas, com filtro por tipo |
 | Solicitações | Funil por status e os pedidos esperando resposta |
 | Catálogo | Publicados, rascunhos, sem arquivo, sem download, mais favoritados |
-| Público | Contas, quanto baixam, Google x e-mail, idiomas |
-| Saúde do site | E-mail, Google, atualizações e o que precisa de atenção |
+| Público | Contas, quanto baixam, Google x Twitch x e-mail, idiomas |
+| Saúde do site | E-mail, Google, Twitch, atualizações e o que precisa de atenção |
 
 A equipe (administradores, editores, autores) fica fora dos números. Com poucos dados (site local), abra `wp-admin/?ga-demo=1` para ver os quadros com números de exemplo.
 
-As listas também foram organizadas (`inc/admin-lists.php`): **Solicitações** com status em selo e filtro por status, **Usuários** com os mais novos primeiro, downloads, Google ou e-mail, idioma e último acesso, e **Templates** com favoritos e ordenação por downloads.
+As listas também foram organizadas (`inc/admin-lists.php`): **Solicitações** com status em selo e filtro por status, **Usuários** com os mais novos primeiro, downloads, Google, Twitch ou e-mail, idioma e último acesso, e **Templates** com favoritos e ordenação por downloads.
 
 ## E-mails
 
-Todo e-mail do site sai com o layout do get a live (`inc/email.php`) e a tela **E-mails** do painel (`inc/communication.php`) mostra a prévia de cada um (os do usuário em pt, en e es), manda testes para o endereço que você escolher e liga ou desliga os envios automáticos:
+Todo e-mail do site sai com o layout do getAlive (`inc/email.php`) e a tela **E-mails** do painel (`inc/communication.php`) mostra a prévia de cada um (os do usuário em pt, en e es), manda testes para o endereço que você escolher e liga ou desliga os envios automáticos:
 
 | E-mail | Para | Padrão |
 |---|---|---|
@@ -90,9 +90,10 @@ define( 'GA_SMTP_PORT', 465 ); // opcional: 465 (SSL) ou 587 (TLS)
 
 Depois use **Testar a conexão** na tela E-mails: ela mostra as respostas do servidor se der erro.
 
-## Configuração (painel → get a live)
+## Configuração (painel → getAlive)
 
 - **Google Client ID**: crie um ID do cliente OAuth do tipo "Aplicativo da Web" no Google Cloud Console e adicione a URL do site em "Origens JavaScript autorizadas". Sem ele, o botão do Google fica escondido.
+- **Twitch Client ID e Client Secret**: crie um aplicativo em [dev.twitch.tv/console](https://dev.twitch.tv/console) (categoria "Website Integration", cliente "Confidential") e cadastre em "OAuth Redirect URLs" o endereço que a tela de configurações mostra (`https://<site>/wp-json/getalive/v1/auth/twitch/callback`). A Twitch só aceita HTTPS (ou `http://localhost`), então o login completo só funciona na produção. Sem os dois, o botão da Twitch fica escondido.
 - **E-mails** de contato (aparece na Política de Privacidade) e dos avisos da equipe (solicitação e cadastro novos).
 - **Scripts de estatística/marketing**: só rodam depois do aceite no banner de cookies.
 - **Redes sociais** do rodapé.
@@ -150,6 +151,6 @@ O código fica em `inc/transfer.php`.
 Marcar "Template pago" + preço no painel deixa o template **oculto** no site até que:
 
 1. o WooCommerce esteja ativo, e
-2. "Venda de templates" esteja ligada em get a live (menu do painel).
+2. "Venda de templates" esteja ligada em getAlive (menu do painel).
 
 Com os dois, salvar o template cria/atualiza um produto virtual oculto no catálogo, a página do template vira a vitrine ("Comprar por R$ X" → checkout) e o download é liberado para quem comprou (`wc_customer_bought_product`).

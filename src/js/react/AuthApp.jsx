@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import Icon, { GoogleLogo } from './Icon';
+import Icon, { GoogleLogo, TwitchLogo } from './Icon';
 import { api } from '../lib/api';
 import { __ } from '../lib/i18n';
 
@@ -192,11 +192,11 @@ function Checkbox({ checked, onChange, children, error }) {
 /* Tela                                                                      */
 /* ------------------------------------------------------------------------ */
 
-export default function AuthApp({ mode: initialMode = 'login', redirectTo, googleClientId, registrationOpen = true, privacyUrl, urls }) {
+export default function AuthApp({ mode: initialMode = 'login', redirectTo, googleClientId, twitchUrl, notice, registrationOpen = true, privacyUrl, urls }) {
   const [mode, setMode] = useState(initialMode === 'register' && !registrationOpen ? 'login' : initialMode);
   const [values, setValues] = useState({ name: '', email: '', password: '', remember: true, consent: false, website: '' });
   const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState(null);
+  const [message, setMessage] = useState(notice ? { type: 'error', text: notice } : null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
   const firstField = useRef(null);
@@ -226,6 +226,19 @@ export default function AuthApp({ mode: initialMode = 'login', redirectTo, googl
     mounted.current = true;
   }, [mode]);
 
+  // Voltou da Twitch com erro: a mensagem já está na tela, então tira o ?twitch_erro da URL.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('twitch_erro')) {
+      url.searchParams.delete('twitch_erro');
+      window.history.replaceState(window.history.state, '', url);
+    }
+    // Quem volta da Twitch pelo botão "voltar" recebe a página do cache: destrava o botão.
+    const reset = (e) => e.persisted && setBusy(false);
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
+
   const finish = (res, text) => {
     setDone({ name: res.name, text });
     setTimeout(() => {
@@ -251,6 +264,18 @@ export default function AuthApp({ mode: initialMode = 'login', redirectTo, googl
       if (text) setMessage({ type: 'error', text });
     }
   );
+
+  /* Twitch: a página vai para a Twitch e volta já logada (ou com ?twitch_erro=). */
+  const startTwitch = () => {
+    setBusy('twitch');
+    setMessage(null);
+    const url = new URL(twitchUrl);
+    const back = new URL(window.location.href);
+    back.searchParams.delete('twitch_erro');
+    url.searchParams.set('redirect_to', redirectTo);
+    url.searchParams.set('back', back.href);
+    window.location.href = url.href;
+  };
 
   const validate = () => {
     const e = {};
@@ -311,6 +336,8 @@ export default function AuthApp({ mode: initialMode = 'login', redirectTo, googl
 
   const copy = COPY[mode];
   const showGoogle = googleClientId && mode !== 'forgot';
+  const showTwitch = twitchUrl && mode !== 'forgot';
+  const showSocial = showGoogle || showTwitch;
 
   return (
     <div>
@@ -347,17 +374,25 @@ export default function AuthApp({ mode: initialMode = 'login', redirectTo, googl
           </div>
         )}
 
-        {showGoogle && (
-          <div className="mt-8">
-            <button type="button" className="btn-google" onClick={() => (setBusy('google'), google.open())} disabled={!google.ready || busy}>
-              {busy === 'google' ? <span className="spinner" /> : <GoogleLogo />}
-              <span>{mode === 'register' ? __('Criar conta com o Google') : __('Continuar com o Google')}</span>
-            </button>
-            <p className="divider-or mt-8">{__('ou com e-mail')}</p>
+        {showSocial && (
+          <div className="mt-8 grid gap-3">
+            {showGoogle && (
+              <button type="button" className="btn-google" onClick={() => (setBusy('google'), google.open())} disabled={!google.ready || busy}>
+                {busy === 'google' ? <span className="spinner" /> : <GoogleLogo />}
+                <span>{mode === 'register' ? __('Criar conta com o Google') : __('Continuar com o Google')}</span>
+              </button>
+            )}
+            {showTwitch && (
+              <button type="button" className="btn-twitch" onClick={startTwitch} disabled={Boolean(busy)}>
+                {busy === 'twitch' ? <span className="spinner" /> : <TwitchLogo />}
+                <span>{mode === 'register' ? __('Criar conta com a Twitch') : __('Continuar com a Twitch')}</span>
+              </button>
+            )}
+            <p className="divider-or mt-5">{__('ou com e-mail')}</p>
           </div>
         )}
 
-        <form onSubmit={submit} noValidate className={`grid gap-4 ${showGoogle ? 'mt-8' : 'mt-10'}`}>
+        <form onSubmit={submit} noValidate className={`grid gap-4 ${showSocial ? 'mt-8' : 'mt-10'}`}>
           {mode === 'register' && (
             <Field label={__('Seu nome')} name="name" autoComplete="name" value={values.name} onChange={set('name')} error={errors.name} inputRef={firstField} required />
           )}

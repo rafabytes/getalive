@@ -6,7 +6,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Lê uma configuração do tema (Configurações → get a live).
+ * Lê uma configuração do tema (Configurações → getAlive).
  */
 function ga_option( string $key, $default = '' ) {
 	$settings = get_option( 'ga_settings', [] );
@@ -117,12 +117,12 @@ function ga_user_initials( ?WP_User $user = null ): string {
 }
 
 /**
- * Foto do perfil Google, quando a conta foi criada/vinculada pelo Google.
+ * Foto do perfil Google ou Twitch, quando a conta foi criada/vinculada por eles.
  * Sem foto, a interface mostra as iniciais.
  */
 function ga_user_avatar_url( ?WP_User $user = null ): string {
 	$user = $user ?: wp_get_current_user();
-	return esc_url_raw( (string) get_user_meta( $user->ID, 'ga_google_picture', true ) );
+	return esc_url_raw( (string) ( get_user_meta( $user->ID, 'ga_google_picture', true ) ?: get_user_meta( $user->ID, 'ga_twitch_picture', true ) ) );
 }
 
 function ga_avatar_html( string $class = '', ?WP_User $user = null ): string {

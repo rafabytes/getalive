@@ -1,5 +1,5 @@
 /*
- * Barra de administração com a cara do get a live. Vale no painel e no site (inc/admin.php).
+ * Barra de administração com a cara do getAlive. Vale no painel e no site (inc/admin.php).
  * Escura por padrão, como o site; clara quando o painel está no modo claro (data-ga-theme="light" no <html>).
  * No painel ela vira a barra de cima de 64px (admin-ui.css).
  */

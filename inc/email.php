@@ -1,6 +1,6 @@
 <?php
 /**
- * E-mail: o envio autenticado (SMTP), o layout do get a live que todo e-mail do site usa e o idioma de cada um.
+ * E-mail: o envio autenticado (SMTP), o layout do getAlive que todo e-mail do site usa e o idioma de cada um.
  *
  * Sem configuração, o WordPress usa o mail() do servidor com o remetente wordpress@<domínio>: o servidor diz
  * "enviado" e a mensagem some ou cai no spam. Para entregar de verdade, crie uma conta de e-mail no domínio e

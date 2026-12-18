@@ -143,7 +143,15 @@ $ga_reqs = ga_user_requests();
 				<fieldset class="grid gap-4">
 					<legend class="mb-2 font-display text-2xl font-semibold tracking-tight text-white"><?php echo $ga_no_password ? esc_html__( 'Criar uma senha', 'getalive' ) : esc_html__( 'Trocar senha', 'getalive' ); ?></legend>
 					<p class="mb-2 text-sm text-ink-400">
-						<?php echo $ga_no_password ? esc_html__( 'Sua conta entra pelo Google. Se quiser, crie uma senha para entrar também com e-mail.', 'getalive' ) : esc_html__( 'Deixe em branco para manter a senha atual.', 'getalive' ); ?>
+						<?php
+						if ( ! $ga_no_password ) {
+							esc_html_e( 'Deixe em branco para manter a senha atual.', 'getalive' );
+						} elseif ( 'twitch' === ga_user_via( get_current_user_id() ) ) {
+							esc_html_e( 'Sua conta entra pela Twitch. Se quiser, crie uma senha para entrar também com e-mail.', 'getalive' );
+						} else {
+							esc_html_e( 'Sua conta entra pelo Google. Se quiser, crie uma senha para entrar também com e-mail.', 'getalive' );
+						}
+						?>
 					</p>
 					<?php if ( ! $ga_no_password ) : ?>
 						<label class="field">
@@ -185,7 +193,11 @@ $ga_reqs = ga_user_requests();
 							<?php
 							echo esc_html( sprintf(
 								/* translators: %s: data */
-								'google' === ( $ga_consent['source'] ?? '' ) ? __( 'Você aceitou a Política de Privacidade em %s (pelo Google).', 'getalive' ) : __( 'Você aceitou a Política de Privacidade em %s (no cadastro).', 'getalive' ),
+								match ( $ga_consent['source'] ?? '' ) {
+									'google' => __( 'Você aceitou a Política de Privacidade em %s (pelo Google).', 'getalive' ),
+									'twitch' => __( 'Você aceitou a Política de Privacidade em %s (pela Twitch).', 'getalive' ),
+									default  => __( 'Você aceitou a Política de Privacidade em %s (no cadastro).', 'getalive' ),
+								},
 								wp_date( ga_date_format(), $ga_consent['at'] )
 							) );
 							?>

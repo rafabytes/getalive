@@ -145,7 +145,27 @@ function ga_record_consent( int $user_id, string $source ): void {
 }
 
 /**
- * Faz login de um usuário já autenticado por outro meio (cadastro, Google).
+ * Como a conta foi criada ou vinculada: 'google', 'twitch' ou 'form' (e-mail e senha).
+ */
+function ga_user_via( int $user_id ): string {
+	$consent = get_user_meta( $user_id, 'ga_privacy_consent', true );
+	$source  = is_array( $consent ) ? ( $consent['source'] ?? '' ) : '';
+	if ( in_array( $source, [ 'google', 'twitch' ], true ) ) {
+		return $source;
+	}
+	if ( get_user_meta( $user_id, 'ga_google_sub', true ) ) {
+		return 'google';
+	}
+	return get_user_meta( $user_id, 'ga_twitch_sub', true ) ? 'twitch' : 'form';
+}
+
+/** Nome de quem fez o login social, para os textos: "Google", "Twitch" ou "". */
+function ga_via_label( string $via ): string {
+	return [ 'google' => 'Google', 'twitch' => 'Twitch' ][ $via ] ?? '';
+}
+
+/**
+ * Faz login de um usuário já autenticado por outro meio (cadastro, Google, Twitch).
  */
 function ga_login_as( int $user_id, bool $remember = true ): void {
 	// Sem isso, wp_create_nonce() nesta mesma requisição ainda usaria a sessão antiga.

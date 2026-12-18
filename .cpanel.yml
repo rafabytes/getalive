@@ -1,6 +1,6 @@
 ---
 # Deploy pelo cPanel (Git Version Control → Deploy HEAD Commit).
-# Copia o tema já compilado (dist/ vai no repositório) para o WordPress do get a live,
+# Copia o tema já compilado (dist/ vai no repositório) para o WordPress do getAlive,
 # deixando de fora o que só serve para desenvolvimento.
 # A pasta do repositório no cPanel é 700: sem os chmod no fim, o tema herda a permissão e o
 # servidor web responde 403. Não usar rsync --chmod: com ele o deploy falha no servidor.

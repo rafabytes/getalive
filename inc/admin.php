@@ -1,6 +1,6 @@
 <?php
 /**
- * Painel do WordPress com a cara do get a live, na estrutura do painel do Mapa da Moda (WowDash):
+ * Painel do WordPress com a cara do getAlive, na estrutura do painel do Mapa da Moda (WowDash):
  *
  *   - fontes do site (Bricolage Grotesque, Inter, JetBrains Mono), servidas do dist/ do próprio tema;
  *   - escuro por padrão, como o site, com um botão para o claro (a escolha fica no navegador);
@@ -170,7 +170,7 @@ add_action( 'admin_init', function () {
  * Barra de cima
  * ------------------------------------------------------------------------- */
 
-// A marca do get a live no lugar do W (no painel e no site); no painel, a busca de templates.
+// A marca do getAlive no lugar do W (no painel e no site); no painel, a busca de templates.
 add_action( 'admin_bar_menu', function ( WP_Admin_Bar $bar ) {
 	$bar->remove_node( 'wp-logo' );
 	$bar->add_node( [

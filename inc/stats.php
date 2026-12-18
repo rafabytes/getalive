@@ -260,14 +260,15 @@ function ga_stats_template_row( int $id, int $n, int $u, array $favs ): array {
 
 /** Dados de uma pessoa para os quadros: nome, e-mail, avatar, como entrou, idioma e link da atividade. */
 function ga_stats_person( WP_User $user ): array {
-	$consent = (array) get_user_meta( $user->ID, 'ga_privacy_consent', true );
-	$locale  = (string) get_user_meta( $user->ID, 'locale', true );
+	$via    = ga_user_via( $user->ID );
+	$locale = (string) get_user_meta( $user->ID, 'locale', true );
 	return [
 		'id'     => $user->ID,
 		'nome'   => $user->display_name ?: $user->user_login,
 		'email'  => $user->user_email,
 		'avatar' => ga_avatar_html( '', $user ),
-		'google' => 'google' === ( $consent['source'] ?? '' ) || (bool) get_user_meta( $user->ID, 'ga_google_sub', true ),
+		'google' => 'google' === $via,
+		'twitch' => 'twitch' === $via,
 		'idioma' => ga_stats_lang( $locale ),
 		'url'    => current_user_can( 'list_users' ) ? ga_user_activity_url( $user->ID ) : '',
 	];
@@ -352,7 +353,7 @@ function ga_stats_catalog( array $favs ): array {
 	];
 }
 
-/** Público: total, quem já baixou, Google x e-mail e idioma da conta. */
+/** Público: total, quem já baixou, Google x Twitch x e-mail e idioma da conta. */
 function ga_stats_audience(): array {
 	global $wpdb;
 	$ntu   = ga_stats_not_team( 'ID' );
@@ -369,6 +370,8 @@ function ga_stats_audience(): array {
 		}
 	}
 	$google    = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT user_id) FROM {$wpdb->usermeta} WHERE ( meta_key = 'ga_google_sub' OR ( meta_key = 'ga_privacy_consent' AND meta_value LIKE %s ) ){$nt}", '%' . $wpdb->esc_like( '"google"' ) . '%' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	// Twitch: quem entra pela Twitch e não já foi contado no Google.
+	$twitch    = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT user_id) FROM {$wpdb->usermeta} WHERE ( meta_key = 'ga_twitch_sub' OR ( meta_key = 'ga_privacy_consent' AND meta_value LIKE %s ) ) AND user_id NOT IN ( SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key = 'ga_google_sub' OR ( meta_key = 'ga_privacy_consent' AND meta_value LIKE %s ) ){$nt}", '%' . $wpdb->esc_like( '"twitch"' ) . '%', '%' . $wpdb->esc_like( '"google"' ) . '%' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$favorited = (int) $wpdb->get_var( "SELECT COUNT(DISTINCT user_id) FROM {$wpdb->usermeta} WHERE meta_key = 'ga_favorites' AND meta_value NOT IN ('', 'a:0:{}'){$nt}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$requested = (int) $wpdb->get_var( "SELECT COUNT(DISTINCT post_author) FROM {$wpdb->posts} WHERE post_type = 'ga_request' AND post_status = 'publish' AND post_author > 0" . ga_stats_not_team( 'post_author' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
@@ -383,6 +386,7 @@ function ga_stats_audience(): array {
 		'baixaram'   => $downloaded,
 		'media'      => $downloaded ? $templates / $downloaded : 0,
 		'google'     => min( $google, $total ),
+		'twitch'     => min( $twitch, max( 0, $total - $google ) ),
 		'favoritam'  => $favorited,
 		'pediram'    => $requested,
 		'idiomas'    => $langs,
@@ -409,14 +413,15 @@ function ga_stats_demo( int $days ): array {
 	}
 
 	$people = [];
-	foreach ( [ [ 'Marina Costa', 'pt', 1 ], [ 'Lucas Andrade', 'pt', 0 ], [ 'Bia Ramos', 'pt', 1 ], [ 'Theo Martins', 'en', 1 ], [ 'Júlia Pires', 'pt', 0 ], [ 'Diego Ferraz', 'es', 1 ], [ 'Lara Souza', 'pt', 1 ], [ 'Caio Nunes', 'pt', 0 ], [ 'Sofía Reyes', 'es', 1 ], [ 'Pedro Alves', 'pt', 1 ], [ 'Nina Rocha', 'en', 0 ], [ 'Rafa Lima', 'pt', 1 ] ] as [ $name, $lang, $google ] ) {
+	foreach ( [ [ 'Marina Costa', 'pt', 1 ], [ 'Lucas Andrade', 'pt', 2 ], [ 'Bia Ramos', 'pt', 1 ], [ 'Theo Martins', 'en', 1 ], [ 'Júlia Pires', 'pt', 0 ], [ 'Diego Ferraz', 'es', 1 ], [ 'Lara Souza', 'pt', 1 ], [ 'Caio Nunes', 'pt', 2 ], [ 'Sofía Reyes', 'es', 1 ], [ 'Pedro Alves', 'pt', 1 ], [ 'Nina Rocha', 'en', 0 ], [ 'Rafa Lima', 'pt', 1 ] ] as [ $name, $lang, $via ] ) { // $via: 1 Google, 2 Twitch, 0 e-mail
 		$parts    = explode( ' ', $name );
 		$people[] = [
 			'id'     => 0,
 			'nome'   => $name,
 			'email'  => strtolower( remove_accents( $parts[0] . '.' . end( $parts ) ) ) . '@example.com',
 			'avatar' => '<span class="ga-avatar" aria-hidden="true"><span>' . esc_html( mb_substr( $parts[0], 0, 1 ) . mb_substr( end( $parts ), 0, 1 ) ) . '</span></span>',
-			'google' => (bool) $google,
+			'google' => 1 === $via,
+			'twitch' => 2 === $via,
 			'idioma' => $lang,
 			'url'    => '',
 		];
@@ -529,6 +534,7 @@ function ga_stats_demo( int $days ): array {
 			'baixaram'  => (int) round( $total * 0.71 ),
 			'media'     => 2.6,
 			'google'    => (int) round( $total * 0.58 ),
+			'twitch'    => (int) round( $total * 0.14 ),
 			'favoritam' => (int) round( $total * 0.44 ),
 			'pediram'   => 27,
 			'idiomas'   => [ 'pt' => (int) round( $total * 0.74 ), 'en' => (int) round( $total * 0.17 ), 'es' => (int) round( $total * 0.09 ) ],

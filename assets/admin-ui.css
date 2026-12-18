@@ -1,5 +1,5 @@
 /*
- * wp-admin com a cara do get a live (carregado por inc/admin.php, depois do esquema "fresh").
+ * wp-admin com a cara do getAlive (carregado por inc/admin.php, depois do esquema "fresh").
  * Estrutura do WowDash (a mesma do painel do Mapa da Moda): menu lateral com títulos de grupo, barra de cima
  * de 64px com marca, busca, tema e conta, trilha acima do título, cartões sem borda e campos de 40px.
  * Identidade do site: fundo ink, roxo signal como cor principal, lime e vermelho live nos detalhes,
@@ -584,6 +584,8 @@ html[data-ga-theme=light] .ga-rank li:first-child::before{color:var(--ga-acc-tex
 .ga-tag{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;background:var(--ga-suave);color:var(--ga-texto-2);font-size:11.5px;font-weight:600;white-space:nowrap}
 .ga-tag svg{width:12px;height:12px}
 .ga-tag-google{background:var(--ga-info-fundo);color:var(--ga-info)}
+.ga-tag-twitch{background:rgb(145 70 255/.16);color:#b58cff}
+html[data-ga-theme=light] .ga-tag-twitch{background:#f0e8ff;color:#6a2fd1}
 .ga-tag-lime{background:rgb(215 255 58/.14);color:var(--ga-lime)}
 html[data-ga-theme=light] .ga-tag-lime{background:#f2ffc2;color:#4d6300}
 /* ações recentes */
@@ -705,7 +707,7 @@ a.ga-num-col:hover{color:var(--ga-acc-texto)}
 .ga-downloader{display:flex;align-items:center;gap:10px}
 .ga-downloader img{border-radius:50%}
 
-/* ---------- get a live (configurações) e E-mails: seções em cartões ---------- */
+/* ---------- getAlive (configurações) e E-mails: seções em cartões ---------- */
 .ga-cfg{max-width:1280px}
 .ga-cfg-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;align-items:start}
 .ga-cfg-sec{padding:20px 24px;background:var(--ga-card);border-radius:16px;box-shadow:var(--ga-sombra)}

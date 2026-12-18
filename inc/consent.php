@@ -24,7 +24,7 @@ function ga_consent_categories(): array {
 		],
 		'marketing' => [
 			'label'    => __( 'Marketing', 'getalive' ),
-			'desc'     => __( 'Permitem medir campanhas e mostrar novidades do get a live em outros sites.', 'getalive' ),
+			'desc'     => __( 'Permitem medir campanhas e mostrar novidades do getAlive em outros sites.', 'getalive' ),
 			'required' => false,
 		],
 	];
@@ -105,6 +105,7 @@ add_shortcode( 'ga_cookie_table', function () {
 		[ 'wordpress_logged_in_*, wordpress_sec_*', __( 'Necessário', 'getalive' ), __( 'Mantém sua sessão de login', 'getalive' ), __( 'Até 14 dias', 'getalive' ) ],
 		[ 'wordpress_test_cookie', __( 'Necessário', 'getalive' ), __( 'Verifica se o navegador aceita cookies', 'getalive' ), __( 'Sessão', 'getalive' ) ],
 		[ 'ga_consent', __( 'Necessário', 'getalive' ), __( 'Guarda suas escolhas de cookies', 'getalive' ), __( '12 meses', 'getalive' ) ],
+		[ 'ga_twitch_state', __( 'Necessário, só se você usar "Entrar com a Twitch"', 'getalive' ), __( 'Confirma que o retorno da Twitch é do mesmo navegador que pediu o login', 'getalive' ), __( '15 minutos', 'getalive' ) ],
 		[ __( 'Cookies do Google (accounts.google.com)', 'getalive' ), __( 'Necessário, só se você usar "Entrar com Google"', 'getalive' ), __( 'Autenticação pela sua conta Google', 'getalive' ), __( 'Definido pelo Google', 'getalive' ) ],
 		[ __( 'Ferramentas de estatística', 'getalive' ), __( 'Estatísticas', 'getalive' ), __( 'Medição de audiência agregada, só após o seu aceite', 'getalive' ), __( 'Até 13 meses', 'getalive' ) ],
 		[ __( 'Ferramentas de marketing', 'getalive' ), __( 'Marketing', 'getalive' ), __( 'Medição de campanhas, só após o seu aceite', 'getalive' ), __( 'Até 13 meses', 'getalive' ) ],

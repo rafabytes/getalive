@@ -1,6 +1,6 @@
 <?php
 /**
- * Início do painel (wp-admin/index.php): quadros com o que acontece no get a live, no modelo do Início do
+ * Início do painel (wp-admin/index.php): quadros com o que acontece no getAlive, no modelo do Início do
  * Mapa da Moda. Os quadros chegam por AJAX depois que a página abre; os números vêm de inc/stats.php.
  *
  *   Visão geral          downloads, cadastros, usuários ativos e solicitações, com o gráfico por dia
@@ -57,7 +57,7 @@ const GA_DASH_GOOGLE = [ 'acessos', 'origem', 'paginas', 'google' ];
 /** Versão da arrumação padrão: quem tem uma ordem salva de antes volta ao padrão uma vez. */
 const GA_DASH_LAYOUT = 3;
 
-// Por último, depois do WordPress e dos plugins: só os quadros do get a live.
+// Por último, depois do WordPress e dos plugins: só os quadros do getAlive.
 add_action( 'wp_dashboard_setup', function () {
 	global $wp_meta_boxes;
 	foreach ( (array) ( $wp_meta_boxes['dashboard'] ?? [] ) as $ctx => $prios ) {
@@ -262,11 +262,13 @@ function ga_dash_foot( string $source, string $link_text = '', string $url = '' 
 	return '<div class="ga-q-rodape">' . ga_dash_source( $source ) . ( $url ? '<a class="ga-q-mais" href="' . esc_url( $url ) . '">' . esc_html( $link_text ) . ' →</a>' : '' ) . '</div>';
 }
 
-/** Etiquetas de uma pessoa: Google, idioma (fora o português). */
+/** Etiquetas de uma pessoa: Google ou Twitch, idioma (fora o português). */
 function ga_dash_person_tags( array $p, array $more = [] ): string {
 	$tags = $more;
 	if ( ! empty( $p['google'] ) ) {
 		array_unshift( $tags, '<span class="ga-tag ga-tag-google">' . ga_icon( 'google', '' ) . 'Google</span>' );
+	} elseif ( ! empty( $p['twitch'] ) ) {
+		array_unshift( $tags, '<span class="ga-tag ga-tag-twitch">' . ga_icon( 'twitch', '' ) . 'Twitch</span>' );
 	}
 	if ( ! empty( $p['idioma'] ) && GA_LANG_DEFAULT !== $p['idioma'] ) {
 		$tags[] = '<span class="ga-tag" title="Idioma da conta">' . esc_html( strtoupper( $p['idioma'] ) ) . '</span>';
@@ -435,7 +437,7 @@ function ga_dash_novos( array $p ): string {
 		if ( $u['favoritos'] ) {
 			$more[] = '<span class="ga-tag">♥ ' . esc_html( ga_dash_num( $u['favoritos'] ) ) . '</span>';
 		}
-		if ( ! $u['google'] ) {
+		if ( ! $u['google'] && empty( $u['twitch'] ) ) {
 			$more[] = '<span class="ga-tag">E-mail</span>';
 		}
 		$h .= '<li>' . $u['avatar']
@@ -537,7 +539,8 @@ function ga_dash_publico( array $p ): string {
 
 	$h .= ga_dash_sub( 'Como entram' ) . ga_dash_split( [
 		[ 'Google', $a['google'], 'var(--ga-info-forte)' ],
-		[ 'E-mail e senha', max( 0, $a['total'] - $a['google'] ), 'var(--ga-acc)' ],
+		[ 'Twitch', $a['twitch'] ?? 0, '#9146ff' ],
+		[ 'E-mail e senha', max( 0, $a['total'] - $a['google'] - ( $a['twitch'] ?? 0 ) ), 'var(--ga-acc)' ],
 	] );
 	$h .= ga_dash_sub( 'Idioma da conta' ) . ga_dash_split( [
 		[ 'Português', $a['idiomas']['pt'] ?? 0, 'var(--ga-acc)' ],
@@ -565,6 +568,7 @@ function ga_dash_saude( array $p ): string {
 		$add( ga_smtp() ? 'ok' : 'atencao', 'Envio de e-mail', ga_smtp() ? 'Autenticado pela conta ' . GA_SMTP_USER . '.' : 'Sem conta autenticada: os avisos podem cair no spam.', $admin ? admin_url( 'admin.php?page=ga-emails' ) : '' );
 	}
 	$add( ga_option( 'google_client_id' ) ? 'ok' : 'atencao', 'Entrar com o Google', ga_option( 'google_client_id' ) ? 'Configurado.' : 'Sem o Client ID, o botão do Google fica escondido.', $admin ? admin_url( 'admin.php?page=getalive' ) : '' );
+	$add( ga_twitch_enabled() ? 'ok' : 'atencao', 'Entrar com a Twitch', ga_twitch_enabled() ? 'Configurado.' : 'Sem o Client ID e o Client Secret, o botão da Twitch fica escondido.', $admin ? admin_url( 'admin.php?page=getalive' ) : '' );
 	$add( ga_registration_open() ? 'ok' : 'critico', 'Cadastro de usuários', ga_registration_open() ? 'Aberto.' : 'Fechado: ninguém consegue criar conta para baixar.', $admin ? admin_url( 'options-general.php' ) : '' );
 	$guard = file_exists( ga_private_dir() . '/.htaccess' );
 	$add( $guard ? 'ok' : 'critico', 'Arquivos dos templates', $guard ? 'A pasta dos .zip está protegida: só sai pelo botão de download.' : 'A pasta dos .zip está sem a proteção (.htaccess).' );

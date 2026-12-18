@@ -439,6 +439,8 @@ function ga_js_strings(): array {
 		'Voltar para o login',
 		'Criar conta com o Google',
 		'Continuar com o Google',
+		'Criar conta com a Twitch',
+		'Continuar com a Twitch',
 		'ou com e-mail',
 		'Seu nome',
 		'E-mail',

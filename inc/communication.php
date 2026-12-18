@@ -1,6 +1,6 @@
 <?php
 /**
- * E-mails do get a live: os modelos, a tela E-mails (prévia, testes e envios automáticos) e o aviso de
+ * E-mails do getAlive: os modelos, a tela E-mails (prévia, testes e envios automáticos) e o aviso de
  * template novo para os usuários.
  *
  * Cada modelo é uma função ga_email_m_*( $d ) que devolve as chaves de ga_email_html() (inc/email.php) mais o
@@ -124,9 +124,9 @@ function ga_email_m_request( array $d ): array {
 	];
 }
 
-/** Cadastro novo. $d: nome, email, via (google|form), idioma, quando, total, perfil, atividade. */
+/** Cadastro novo. $d: nome, email, via (google|twitch|form), idioma, quando, total, perfil, atividade. */
 function ga_email_m_new_user( array $d ): array {
-	$via   = 'google' === $d['via'] ? 'Google' : 'e-mail e senha';
+	$via   = ga_via_label( $d['via'] ) ?: 'e-mail e senha';
 	$corpo = ga_email_p( '<b>' . esc_html( $d['nome'] ) . '</b> criou uma conta no site.' )
 		. ga_email_data( [
 			'Nome'     => esc_html( $d['nome'] ),
@@ -407,7 +407,7 @@ function ga_email_send_status( int $id, string $status, string $note = '' ): boo
 	] ) );
 }
 
-// Boas-vindas logo depois do cadastro (e-mail ou Google).
+// Boas-vindas logo depois do cadastro (e-mail, Google ou Twitch).
 add_action( 'ga_user_registered', function ( $user_id ) {
 	$user = get_userdata( (int) $user_id );
 	if ( ! $user || ! ga_email_auto( 'welcome' ) ) {
@@ -424,7 +424,7 @@ add_filter( 'wp_new_user_notification_email_admin', function ( $e, $user ) {
 	$a       = ga_email_in_locale( 'pt_BR', fn() => ga_email_m_new_user( [
 		'nome'      => $user->display_name,
 		'email'     => $user->user_email,
-		'via'       => is_array( $consent ) && 'google' === ( $consent['source'] ?? '' ) ? 'google' : 'form',
+		'via'       => ga_user_via( $user->ID ),
 		'idioma'    => GA_LANGS[ ga_email_lang_code( ga_email_user_locale( $user ) ) ]['name'],
 		'quando'    => wp_date( 'd/m/Y, H:i', strtotime( $user->user_registered . ' UTC' ) ),
 		'total'     => count_users()['avail_roles']['subscriber'] ?? 0,
@@ -760,7 +760,7 @@ function ga_com_page(): void {
 	<div class="wrap ga-com">
 		<h1 class="wp-heading-inline">E-mails</h1>
 		<hr class="wp-header-end">
-		<p class="ga-intro">Todos os e-mails que o site manda, com a cara do get a live. Veja cada um, mande testes para você e escolha o que sai sozinho. Para o usuário, o e-mail sai no idioma da conta dele.</p>
+		<p class="ga-intro">Todos os e-mails que o site manda, com a cara do getAlive. Veja cada um, mande testes para você e escolha o que sai sozinho. Para o usuário, o e-mail sai no idioma da conta dele.</p>
 		<?php if ( isset( $_GET['ga'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="notice notice-<?php echo isset( $_GET['ga_erro'] ) ? 'error' : 'success'; // phpcs:ignore WordPress.Security.NonceVerification ?> is-dismissible"><p><?php echo esc_html( sanitize_text_field( wp_unslash( $_GET['ga'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification ?></p></div>
 		<?php endif; ?>
@@ -774,7 +774,7 @@ function ga_com_page(): void {
 					<?php echo ga_admin_badge( 'atencao', 'Sem conta autenticada' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<p>Os e-mails saem pelo servidor, sem conta: costumam não chegar ou cair no spam. Crie uma conta de e-mail no domínio e ponha <code>GA_SMTP_HOST</code>, <code>GA_SMTP_USER</code> e <code>GA_SMTP_PASS</code> no wp-config.php (veja o README do tema).</p>
 				<?php endif; ?>
-				<p>Remetente: <b><?php echo esc_html( ga_email_from_name() ); ?></b> &lt;<?php echo esc_html( $de ); ?>&gt;. Avisos da equipe chegam em <b><?php echo esc_html( ga_email_team_to() ); ?></b> (<a href="<?php echo esc_url( admin_url( 'admin.php?page=getalive' ) ); ?>">mudar em get a live</a>).<?php if ( $ok ) : ?> Último envio aceito: <?php echo esc_html( mysql2date( 'd/m/Y, H:i', $ok ) ); ?>.<?php endif; ?></p>
+				<p>Remetente: <b><?php echo esc_html( ga_email_from_name() ); ?></b> &lt;<?php echo esc_html( $de ); ?>&gt;. Avisos da equipe chegam em <b><?php echo esc_html( ga_email_team_to() ); ?></b> (<a href="<?php echo esc_url( admin_url( 'admin.php?page=getalive' ) ); ?>">mudar em getAlive</a>).<?php if ( $ok ) : ?> Último envio aceito: <?php echo esc_html( mysql2date( 'd/m/Y, H:i', $ok ) ); ?>.<?php endif; ?></p>
 				<?php if ( $pend ) : ?>
 					<p><?php echo ga_admin_badge( 'info', 'Aviso de template novo saindo' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( implode( ', ', array_map( fn( $id ) => get_the_title( $id ) . ' (' . ( ga_news_state( (int) $id )['enviados'] ?? 0 ) . '/' . ( ga_news_state( (int) $id )['total'] ?? 0 ) . ')', $pend ) ) ); ?></p>
 				<?php endif; ?>

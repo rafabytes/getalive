@@ -30,6 +30,9 @@ $ga_props = [
 	'mode'             => $ga_mode,
 	'redirectTo'       => $ga_redirect,
 	'googleClientId'   => ga_option( 'google_client_id' ),
+	'twitchUrl'        => ga_twitch_start_url(),
+	// Voltou da Twitch com erro (inc/twitch.php): mostra a mensagem no formulário.
+	'notice'           => ga_twitch_error_message( sanitize_key( $_GET['twitch_erro'] ?? '' ) ),
 	'registrationOpen' => ga_registration_open(),
 	'privacyUrl'       => ga_page_url( 'privacy' ),
 	'urls'             => [

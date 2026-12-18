@@ -1,6 +1,6 @@
 <?php
 /**
- * get a live: bootstrap do tema.
+ * getAlive: bootstrap do tema.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -24,6 +24,7 @@ foreach ( [
 	'favorites',
 	'auth',
 	'google',
+	'twitch',
 	'rest',
 	'account',
 	'activity',

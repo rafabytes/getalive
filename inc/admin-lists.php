@@ -3,7 +3,7 @@
  * Listas do painel organizadas para o dia a dia:
  *
  *   - Solicitações: status em selo colorido, filtro por status (com contagem) e quem pediu com foto;
- *   - Usuários: mais novos primeiro, downloads, como entrou (Google ou e-mail), idioma, cadastro e último acesso;
+ *   - Usuários: mais novos primeiro, downloads, como entrou (Google, Twitch ou e-mail), idioma, cadastro e último acesso;
  *   - Templates: favoritos e downloads ordenáveis.
  *
  * As colunas básicas dos templates (miniatura, downloads, arquivo) ficam em inc/admin-meta.php.
@@ -144,9 +144,8 @@ add_filter( 'manage_users_custom_column', function ( $out, $col, $user_id ) {
 			$a = function_exists( 'ga_user_activity_url' ) ? (string) ga_user_activity_url( $user_id ) : '';
 			return $n ? ( $a ? '<a class="ga-num-col" href="' . esc_url( $a ) . '" title="Ver atividade">' . $n . '</a>' : '<span class="ga-num-col">' . $n . '</span>' ) : '<span class="ga-quando">—</span>';
 		case 'ga_via':
-			$c = get_user_meta( $user_id, 'ga_privacy_consent', true );
-			$g = get_user_meta( $user_id, 'ga_google_sub', true ) || ( is_array( $c ) && 'google' === ( $c['source'] ?? '' ) );
-			return $g ? '<span class="ga-tag ga-tag-google">Google</span>' : '<span class="ga-tag">E-mail</span>';
+			$via = ga_user_via( (int) $user_id );
+			return 'form' === $via ? '<span class="ga-tag">E-mail</span>' : '<span class="ga-tag ga-tag-' . $via . '">' . ga_via_label( $via ) . '</span>';
 		case 'ga_lang':
 			$loc = (string) get_user_meta( $user_id, 'locale', true );
 			foreach ( GA_LANGS as $code => $l ) {
