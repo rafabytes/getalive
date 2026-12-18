@@ -466,8 +466,15 @@
     @apply pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition duration-700 ease-expo;
   }
 
+  /* O primeiro quadro do vídeo é igual à imagem: entra sem fade (só sai com fade). */
   .is-active + .ga-loop.is-playing {
     opacity: 1;
+    transition-property: transform;
+  }
+
+  /* Acompanha o zoom da imagem do palco e do slider ao trocar de cena. */
+  .monitor__screen img:not(.is-active) + .ga-loop {
+    transform: scale(1.04);
   }
 
   .tcard:hover .tcard__media .ga-loop {
