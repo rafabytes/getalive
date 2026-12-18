@@ -125,7 +125,43 @@ $ga_reqs = ga_user_requests();
 			<?php endif; ?>
 
 		<?php elseif ( 'perfil' === $ga_tab ) : ?>
-			<?php $ga_no_password = (bool) get_user_meta( $ga_user->ID, 'ga_password_unset', true ); ?>
+			<?php
+			$ga_no_password = (bool) get_user_meta( $ga_user->ID, 'ga_password_unset', true );
+			$ga_twitch      = ga_twitch_login( $ga_user->ID );
+			$ga_twitch_link = ga_twitch_link_url();
+			// Voltou da Twitch (inc/twitch.php): conectada ou com erro.
+			$ga_twitch_msg  = isset( $_GET['twitch'] ) ? [ 'success', __( 'Twitch conectada à sua conta.', 'getalive' ) ] : null; // phpcs:ignore WordPress.Security.NonceVerification
+			if ( isset( $_GET['twitch_erro'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+				$ga_twitch_msg = [ 'error', ga_twitch_error_message( sanitize_key( $_GET['twitch_erro'] ) ) ]; // phpcs:ignore WordPress.Security.NonceVerification
+			}
+			?>
+			<?php if ( $ga_twitch || $ga_twitch_link ) : ?>
+				<section id="twitch" class="mb-10 max-w-3xl rounded-3xl border border-white/10 p-6 md:p-8" data-twitch-box>
+					<div class="flex flex-wrap items-center justify-between gap-6">
+						<div class="flex items-center gap-4">
+							<span class="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#9146ff] text-white"><?php echo ga_icon( 'twitch', 'size-6' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<div>
+								<h2 class="font-display text-2xl font-semibold tracking-tight text-white">Twitch</h2>
+								<p class="text-sm text-ink-400">
+									<?php if ( $ga_twitch ) : ?>
+										<?php echo esc_html( sprintf( /* translators: %s: username da Twitch */ __( 'Conectada como @%s. Você pode entrar com ela no login.', 'getalive' ), $ga_twitch ) ); ?>
+									<?php else : ?>
+										<?php esc_html_e( 'Conecte sua conta da Twitch para entrar no site com um clique.', 'getalive' ); ?>
+									<?php endif; ?>
+								</p>
+							</div>
+						</div>
+						<?php if ( $ga_twitch ) : ?>
+							<button type="button" class="btn btn--outline btn--sm" data-twitch-unlink><span><?php esc_html_e( 'Desconectar', 'getalive' ); ?></span></button>
+						<?php else : ?>
+							<a href="<?php echo esc_url( $ga_twitch_link ); ?>" class="btn btn--twitch btn--sm" data-no-swup><?php echo ga_icon( 'twitch', 'size-4' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Conectar a Twitch', 'getalive' ); ?></span></a>
+						<?php endif; ?>
+					</div>
+					<?php if ( $ga_twitch_msg ) : ?>
+						<div class="notice <?php echo 'error' === $ga_twitch_msg[0] ? 'notice--error' : 'notice--success'; ?> mt-6" role="<?php echo 'error' === $ga_twitch_msg[0] ? 'alert' : 'status'; ?>"><?php echo ga_icon( 'error' === $ga_twitch_msg[0] ? 'alert' : 'check', 'mt-0.5 size-4 shrink-0' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $ga_twitch_msg[1] ); ?></span></div>
+					<?php endif; ?>
+				</section>
+			<?php endif; ?>
 			<form class="grid max-w-3xl gap-10" data-account-form="profile" novalidate>
 				<fieldset class="grid gap-4">
 					<legend class="mb-4 font-display text-2xl font-semibold tracking-tight text-white"><?php esc_html_e( 'Seus dados', 'getalive' ); ?></legend>
@@ -171,7 +207,7 @@ $ga_reqs = ga_user_requests();
 					<label class="checkbox">
 						<input type="checkbox" name="news" value="1" <?php checked( '1' !== get_user_meta( $ga_user->ID, 'ga_news_optout', true ) ); ?>>
 						<span class="checkbox__box"><?php echo ga_icon( 'check', 'size-3.5' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-						<span><?php esc_html_e( 'Quero receber um e-mail quando sair template novo.', 'getalive' ); ?></span>
+						<span><?php esc_html_e( 'Quero receber e-mails de templates novos e novidades do site.', 'getalive' ); ?></span>
 					</label>
 					<p class="text-sm text-ink-500"><?php esc_html_e( 'Os e-mails da sua conta (senha e andamento dos pedidos) chegam sempre.', 'getalive' ); ?></p>
 				</fieldset>

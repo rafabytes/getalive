@@ -37,7 +37,33 @@ const handlers = {
   },
 };
 
+/* Twitch em Perfil: tira o ?twitch= da URL (a mensagem já está na tela) e desconecta. */
+function initTwitch(root) {
+  const url = new URL(window.location.href);
+  if (url.searchParams.has('twitch') || url.searchParams.has('twitch_erro')) {
+    url.searchParams.delete('twitch');
+    url.searchParams.delete('twitch_erro');
+    window.history.replaceState(window.history.state, '', url);
+  }
+  const button = root.querySelector('[data-twitch-unlink]');
+  if (!button) return () => {};
+  const onClick = async () => {
+    button.disabled = true;
+    try {
+      const res = await api('account/twitch-unlink');
+      toast(res.message);
+      window.location.reload();
+    } catch (err) {
+      toast(err.message, 'alert');
+      button.disabled = false;
+    }
+  };
+  button.addEventListener('click', onClick);
+  return () => button.removeEventListener('click', onClick);
+}
+
 export function initAccount(root = document) {
+  const stopTwitch = initTwitch(root);
   const forms = [...root.querySelectorAll('[data-account-form]')];
   const onSubmit = async (e) => {
     const form = e.currentTarget;
@@ -55,5 +81,8 @@ export function initAccount(root = document) {
     }
   };
   forms.forEach((form) => form.addEventListener('submit', onSubmit));
-  return () => forms.forEach((form) => form.removeEventListener('submit', onSubmit));
+  return () => {
+    stopTwitch();
+    forms.forEach((form) => form.removeEventListener('submit', onSubmit));
+  };
 }

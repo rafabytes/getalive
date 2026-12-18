@@ -198,6 +198,14 @@
     @apply bg-ink-950 text-white;
   }
 
+  .btn--twitch {
+    @apply bg-[#9146ff] text-white;
+  }
+
+  .btn--twitch::after {
+    @apply bg-[#772ce8];
+  }
+
   .btn--light::after {
     @apply bg-signal;
   }

@@ -368,7 +368,7 @@ export default function AuthApp({ mode: initialMode = 'login', redirectTo, googl
         <p className="mt-4 text-ink-400">{copy.sub}</p>
 
         {message && (
-          <div className={`notice notice--${message.type} auth-form-enter mt-8`} role={message.type === 'error' ? 'alert' : 'status'}>
+          <div className={`notice ${message.type === 'error' ? 'notice--error' : 'notice--success'} auth-form-enter mt-8`} role={message.type === 'error' ? 'alert' : 'status'}>
             <Icon name={message.type === 'error' ? 'alert' : 'mail'} className="mt-0.5 size-4 shrink-0" />
             <span>{message.text}</span>
           </div>

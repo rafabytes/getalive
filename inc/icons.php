@@ -15,6 +15,7 @@ function ga_icon_paths(): array {
 		'search'         => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 		'close'          => '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
 		'check'          => '<path d="M20 6 9 17l-5-5"/>',
+		'alert'          => '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
 		'plus'           => '<path d="M12 5v14"/><path d="M5 12h14"/>',
 		'menu'           => '<path d="M4 8h16"/><path d="M4 16h16"/>',
 		'user'           => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',

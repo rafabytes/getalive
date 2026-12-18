@@ -16,6 +16,8 @@
  *   welcome       boas-vindas para quem se cadastra                (desligado)
  *   status        status do pedido para quem pediu                 (desligado; dá para marcar em cada pedido)
  *   new_template  template novo para os usuários                   (desligado; dá para mandar à mão no template)
+ *
+ * Envio único, à mão na tela E-mails: "Conecte sua Twitch", para quem tem conta e ainda não conectou.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -306,6 +308,40 @@ function ga_email_m_new_template( array $d ): array {
 	];
 }
 
+/** Novidade: conectar a Twitch. $d: nome, usuario (id, para o link de sair da lista), locale. */
+function ga_email_m_twitch( array $d ): array {
+	$site  = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+	$conta = ga_email_user_url( ga_account_tab_url( 'perfil' ), $d['locale'] ) . '#twitch';
+	$corpo = ga_email_p( sprintf(
+		/* translators: %s: nome do site */
+		esc_html__( 'Agora dá para entrar no %s com a sua conta da Twitch: um clique, sem senha.', 'getalive' ),
+		esc_html( $site )
+	) )
+		. ga_email_p( esc_html__( 'Conecte a Twitch à conta que você já tem e continue com seus favoritos, downloads e pedidos. Leva poucos segundos:', 'getalive' ) )
+		. ga_email_steps( [
+			esc_html__( 'Abra Minha conta › Perfil.', 'getalive' ),
+			esc_html__( 'Clique em "Conectar a Twitch" e autorize.', 'getalive' ),
+			esc_html__( 'Pronto: da próxima vez, é só "Continuar com a Twitch" no login.', 'getalive' ),
+		] )
+		. ga_email_buttons( [ [ $conta, __( 'Conectar a Twitch', 'getalive' ) ] ] )
+		. ga_email_note(
+			/* translators: %s: nome do site */
+			sprintf( esc_html__( 'Você recebeu esta novidade porque tem uma conta no %s.', 'getalive' ), esc_html( $site ) )
+			. ' ' . ga_email_link( ga_news_unsubscribe_url( (int) $d['usuario'] ), __( 'Não quero mais receber esses avisos', 'getalive' ) ) . '.'
+		);
+
+	return [
+		/* translators: %s: nome do site */
+		'assunto'  => sprintf( __( 'Novidade: entre no %s com a Twitch', 'getalive' ), $site ),
+		'etiqueta' => __( 'Novidade', 'getalive' ),
+		/* translators: %s: primeiro nome */
+		'titulo'   => sprintf( __( 'Oi, %s! Conecte sua Twitch.', 'getalive' ), $d['nome'] ),
+		'previa'   => __( 'Agora dá para entrar com a Twitch, num clique e sem senha.', 'getalive' ),
+		'corpo'    => $corpo,
+		'rodape'   => __( 'Aviso de novidade no site.', 'getalive' ),
+	];
+}
+
 /** "Esqueci a senha". $d: login, url. */
 function ga_email_m_password( array $d ): array {
 	$site  = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
@@ -512,9 +548,9 @@ add_action( 'init', function () {
 	$back = ga_email_user_url( ga_account_tab_url( 'perfil' ), $ok ? ga_email_user_locale( get_userdata( $id ) ) : 'pt_BR' );
 	wp_die(
 		$ok
-			? '<h1>' . esc_html__( 'Pronto, você saiu da lista.', 'getalive' ) . '</h1><p>' . esc_html__( 'Você não vai mais receber os avisos de templates novos. Os e-mails da sua conta (senha, pedidos) continuam chegando.', 'getalive' ) . '</p><p><a href="' . esc_url( $back ) . '">' . esc_html__( 'Mudou de ideia? Ligue de novo em Minha conta.', 'getalive' ) . '</a></p>'
+			? '<h1>' . esc_html__( 'Pronto, você saiu da lista.', 'getalive' ) . '</h1><p>' . esc_html__( 'Você não vai mais receber os avisos de templates novos e novidades do site. Os e-mails da sua conta (senha, pedidos) continuam chegando.', 'getalive' ) . '</p><p><a href="' . esc_url( $back ) . '">' . esc_html__( 'Mudou de ideia? Ligue de novo em Minha conta.', 'getalive' ) . '</a></p>'
 			: '<h1>' . esc_html__( 'Link inválido', 'getalive' ) . '</h1><p>' . esc_html__( 'Desligue os avisos em Minha conta › Perfil.', 'getalive' ) . '</p>',
-		esc_html__( 'Avisos de templates novos', 'getalive' ),
+		esc_html__( 'Templates novos e novidades', 'getalive' ),
 		[ 'response' => $ok ? 200 : 400 ]
 	);
 }, 1 );
@@ -656,6 +692,106 @@ add_action( 'admin_notices', function () {
 } );
 
 /* ---------------------------------------------------------------------------
+ * Novidade "Conecte sua Twitch" (envio único, em lotes)
+ * ------------------------------------------------------------------------- */
+
+/** Quem recebe: a lista de avisos (sem a equipe e sem quem saiu), menos quem já conectou ou já recebeu. */
+function ga_twitch_news_recipients(): array {
+	return array_values( array_filter( ga_news_recipients(), fn( $id ) => ! get_user_meta( $id, 'ga_twitch_sub', true ) && ! get_user_meta( $id, 'ga_twitch_news', true ) ) );
+}
+
+/** Estado do envio: null (nunca saiu) ou [quando, total, enviados, falhas, fila, fim]. */
+function ga_twitch_news_state(): ?array {
+	$s = get_option( 'ga_twitch_news' );
+	return is_array( $s ) ? $s : null;
+}
+
+function ga_twitch_news_start(): int {
+	$ids = ga_twitch_news_recipients();
+	update_option( 'ga_twitch_news', [
+		'quando'   => current_time( 'mysql' ),
+		'total'    => count( $ids ),
+		'enviados' => 0,
+		'falhas'   => 0,
+		'fila'     => $ids,
+		'fim'      => $ids ? '' : current_time( 'mysql' ),
+	], false );
+	if ( $ids && ! wp_next_scheduled( 'ga_twitch_news_batch' ) ) {
+		wp_schedule_single_event( time(), 'ga_twitch_news_batch' );
+	}
+	return count( $ids );
+}
+
+add_action( 'ga_twitch_news_batch', function () {
+	$s = ga_twitch_news_state();
+	if ( ! $s || ! $s['fila'] ) {
+		return;
+	}
+	foreach ( array_splice( $s['fila'], 0, GA_NEWS_BATCH ) as $uid ) {
+		$user = get_userdata( (int) $uid );
+		// Pode ter conectado ou saído da lista enquanto a fila andava.
+		if ( ! $user || '1' === get_user_meta( $user->ID, 'ga_news_optout', true ) || get_user_meta( $user->ID, 'ga_twitch_sub', true ) ) {
+			continue;
+		}
+		$headers = [
+			'List-Unsubscribe: <' . ga_news_unsubscribe_url( $user->ID ) . '>',
+			'List-Unsubscribe-Post: List-Unsubscribe=One-Click',
+		];
+		$ok = ga_email_to_user( $user, fn( $locale ) => ga_email_m_twitch( [ 'nome' => $user->first_name ?: $user->display_name, 'usuario' => $user->ID, 'locale' => $locale ] ), $headers );
+		if ( $ok ) {
+			update_user_meta( $user->ID, 'ga_twitch_news', current_time( 'mysql' ) );
+		}
+		++$s[ $ok ? 'enviados' : 'falhas' ];
+	}
+	if ( ! $s['fila'] ) {
+		$s['fim'] = current_time( 'mysql' );
+	}
+	update_option( 'ga_twitch_news', $s, false );
+	if ( $s['fila'] ) {
+		wp_schedule_single_event( time() + MINUTE_IN_SECONDS, 'ga_twitch_news_batch' );
+	}
+} );
+
+add_action( 'admin_post_ga_twitch_news_send', function () {
+	check_admin_referer( 'ga_twitch_news_send' );
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Sem permissão.' );
+	}
+	$s = ga_twitch_news_state();
+	if ( $s && '' === $s['fim'] ) {
+		wp_safe_redirect( ga_com_url( [ 'modelo' => 'twitch', 'ga' => 'O envio já está andando.' ] ) );
+		exit;
+	}
+	$n = ga_twitch_news_start();
+	wp_safe_redirect( ga_com_url( [ 'modelo' => 'twitch', 'ga' => $n ? "Novidade da Twitch começou: {$n} e-mails, em lotes de " . GA_NEWS_BATCH . ' por minuto.' : 'Ninguém para avisar: todo mundo já conectou, já recebeu ou saiu da lista.' ] ) );
+	exit;
+} );
+
+/** Caixa de envio na tela E-mails, quando o modelo "Conecte sua Twitch" está aberto. */
+function ga_twitch_news_box(): void {
+	$s     = ga_twitch_news_state();
+	$count = count( ga_twitch_news_recipients() );
+	$con   = count( get_users( [ 'meta_key' => 'ga_twitch_sub', 'fields' => 'ID' ] ) );
+	echo '<section class="ga-com-envio"><div class="ga-com-envio-txt">';
+	if ( ! ga_twitch_enabled() ) {
+		echo ga_admin_badge( 'atencao', 'Twitch desligada' ) . '<p>Preencha o Client ID e o Client Secret em <a href="' . esc_url( admin_url( 'admin.php?page=getalive' ) ) . '">getAlive</a> antes de mandar: o botão do e-mail leva para "Conectar a Twitch".</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	} elseif ( $s && '' === $s['fim'] ) {
+		echo ga_admin_badge( 'info', 'Mandando…' ) . '<p>' . esc_html( sprintf( '%d de %d e-mails aceitos', $s['enviados'], $s['total'] ) ) . ( $s['falhas'] ? ', <b>' . (int) $s['falhas'] . ' falharam</b>' : '' ) . '. Começou ' . esc_html( mysql2date( 'd/m/Y \à\s H:i', $s['quando'] ) ) . '.</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	} else {
+		if ( $s ) {
+			echo ga_admin_badge( 'ok', 'Mandado' ) . '<p>' . esc_html( sprintf( '%d de %d e-mails aceitos em %s', $s['enviados'], $s['total'], mysql2date( 'd/m/Y', $s['quando'] ) ) ) . ( $s['falhas'] ? ', <b>' . (int) $s['falhas'] . ' falharam</b>' : '' ) . '.</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		echo '<p>Vai para <b>' . (int) $count . ' ' . ( 1 === $count ? 'pessoa' : 'pessoas' ) . '</b>: quem tem conta, ainda não conectou a Twitch, não recebeu este e-mail e não saiu da lista de avisos. ' . (int) $con . ' ' . ( 1 === $con ? 'conta já tem' : 'contas já têm' ) . ' a Twitch conectada.</p>';
+	}
+	echo '</div>';
+	if ( ga_twitch_enabled() && $count && ( ! $s || '' !== $s['fim'] ) ) {
+		$url = wp_nonce_url( admin_url( 'admin-post.php?action=ga_twitch_news_send' ), 'ga_twitch_news_send' );
+		echo '<a class="button button-primary" href="' . esc_url( $url ) . '" onclick="return confirm(' . esc_attr( wp_json_encode( 'Mandar o e-mail "Conecte sua Twitch" para ' . $count . ' pessoas?' ) ) . ')">Mandar para ' . (int) $count . '</a>';
+	}
+	echo '</section>';
+}
+
+/* ---------------------------------------------------------------------------
  * Exemplos (prévia e testes)
  * ------------------------------------------------------------------------- */
 
@@ -693,11 +829,12 @@ function ga_email_models(): array {
 
 	return [
 		'request'      => [ 'Solicitação nova', 'equipe', 'Alguém pede um template em Solicitar. Responder vai direto para a pessoa.', 'request', fn() => ga_email_m_request( $req ) ],
-		'new_user'     => [ 'Cadastro novo', 'equipe', 'Alguém cria uma conta no site (com e-mail ou Google).', 'new_user', fn() => ga_email_m_new_user( [ 'nome' => 'Marina Lopes', 'email' => 'marina@example.com', 'via' => 'google', 'idioma' => 'Português', 'quando' => wp_date( 'd/m/Y, H:i' ), 'total' => max( 1, (int) ( count_users()['avail_roles']['subscriber'] ?? 0 ) ), 'perfil' => admin_url( 'users.php' ), 'atividade' => '' ] ) ],
+		'new_user'     => [ 'Cadastro novo', 'equipe', 'Alguém cria uma conta no site (com e-mail, Google ou Twitch).', 'new_user', fn() => ga_email_m_new_user( [ 'nome' => 'Marina Lopes', 'email' => 'marina@example.com', 'via' => 'google', 'idioma' => 'Português', 'quando' => wp_date( 'd/m/Y, H:i' ), 'total' => max( 1, (int) ( count_users()['avail_roles']['subscriber'] ?? 0 ) ), 'perfil' => admin_url( 'users.php' ), 'atividade' => '' ] ) ],
 		'test'         => [ 'Teste de envio', 'equipe', 'Você testa a conexão aqui nesta tela.', '', fn( $para ) => ga_email_m_test( [ 'para' => $para ?: ga_email_team_to() ] ) ],
-		'welcome'      => [ 'Boas-vindas', 'usuario', 'Logo depois do cadastro, com e-mail ou Google.', 'welcome', fn( $para, $loc ) => ga_email_m_welcome( [ 'nome' => 'Marina', 'locale' => $loc ] ) ],
+		'welcome'      => [ 'Boas-vindas', 'usuario', 'Logo depois do cadastro, com e-mail, Google ou Twitch.', 'welcome', fn( $para, $loc ) => ga_email_m_welcome( [ 'nome' => 'Marina', 'locale' => $loc ] ) ],
 		'status'       => [ 'Status do pedido', 'usuario', 'Você muda o status de uma solicitação com "Avisar por e-mail" marcado.', 'status', fn( $para, $loc ) => ga_email_m_status( [ 'nome' => 'Marina', 'titulo' => $req['titulo'], 'status' => isset( ga_email_status_texts()[ $st ] ) ? $st : 'production', 'nota' => 'published' === $st ? '' : 'Já começamos os rascunhos da mesa de som. A fita cassete vai girar na cena Já volto!', 'template' => ga_email_example_template( $tpl ), 'locale' => $loc ] ) ],
 		'new_template' => [ 'Template novo', 'usuario', 'Você publica um template e manda o aviso (ou ele sai sozinho ' . GA_NEWS_DELAY . ' minutos depois, com o envio automático ligado).', 'new_template', fn( $para, $loc ) => ga_email_m_new_template( [ 'template' => ga_email_example_template( $tpl ), 'usuario' => get_current_user_id(), 'locale' => $loc ] ) ],
+		'twitch'       => [ 'Conecte sua Twitch', 'usuario', 'Novidade, mandada uma vez, à mão, aqui nesta tela, para quem ainda não conectou.', '', fn( $para, $loc ) => ga_email_m_twitch( [ 'nome' => 'Marina', 'usuario' => get_current_user_id(), 'locale' => $loc ] ) ],
 		'password'     => [ 'Senha nova', 'usuario', 'Alguém usa "Esqueci a senha" no site.', '', fn( $para, $loc ) => ga_email_m_password( [ 'login' => 'marina@example.com', 'url' => wp_lostpassword_url() ] ) ],
 		'account'      => [ 'Conta criada no painel', 'usuario', 'Você cria alguém em Usuários › Adicionar, com "Enviar e-mail ao novo usuário".', '', fn( $para, $loc ) => ga_email_m_account( [ 'nome' => 'Marina', 'login' => 'marina', 'url' => wp_login_url() ] ) ],
 	];
@@ -788,6 +925,12 @@ function ga_com_page(): void {
 			</div>
 			<button type="submit" form="ga-testes" name="modelo" value="test" class="button">Testar a conexão</button>
 		</section>
+
+		<?php
+		if ( 'twitch' === $atual ) {
+			ga_twitch_news_box();
+		}
+		?>
 
 		<div class="ga-com-grade">
 			<section class="ga-com-modelos">

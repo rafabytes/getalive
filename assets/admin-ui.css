@@ -598,6 +598,9 @@ html[data-ga-theme=light] .ga-rank li:first-child::before{color:var(--ga-acc-tex
 .ga-tag svg{width:12px;height:12px}
 .ga-tag-google{background:var(--ga-info-fundo);color:var(--ga-info)}
 .ga-tag-twitch{background:rgb(145 70 255/.16);color:#b58cff}
+.ga-twitch-user{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12.5px;color:#b58cff;text-decoration:none}
+.ga-twitch-user svg{width:12px;height:12px}
+html[data-ga-theme=light] .ga-twitch-user{color:#6a2fd1}
 html[data-ga-theme=light] .ga-tag-twitch{background:#f0e8ff;color:#6a2fd1}
 .ga-tag-lime{background:rgb(215 255 58/.14);color:var(--ga-lime)}
 html[data-ga-theme=light] .ga-tag-lime{background:#f2ffc2;color:#4d6300}

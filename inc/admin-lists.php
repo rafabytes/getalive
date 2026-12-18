@@ -145,7 +145,10 @@ add_filter( 'manage_users_custom_column', function ( $out, $col, $user_id ) {
 			return $n ? ( $a ? '<a class="ga-num-col" href="' . esc_url( $a ) . '" title="Ver atividade">' . $n . '</a>' : '<span class="ga-num-col">' . $n . '</span>' ) : '<span class="ga-quando">—</span>';
 		case 'ga_via':
 			$via = ga_user_via( (int) $user_id );
-			return 'form' === $via ? '<span class="ga-tag">E-mail</span>' : '<span class="ga-tag ga-tag-' . $via . '">' . ga_via_label( $via ) . '</span>';
+			$tag = 'form' === $via ? '<span class="ga-tag">E-mail</span>' : '<span class="ga-tag ga-tag-' . $via . '">' . ga_via_label( $via ) . '</span>';
+			// Twitch conectada (no cadastro ou depois, em Minha conta): o username com link para o canal.
+			$tw = ga_twitch_login( (int) $user_id );
+			return $tw ? $tag . '<br><a class="ga-twitch-user" href="' . esc_url( 'https://www.twitch.tv/' . rawurlencode( $tw ) ) . '" target="_blank" rel="noopener">' . ga_icon( 'twitch', '' ) . '@' . esc_html( $tw ) . '</a>' : $tag;
 		case 'ga_lang':
 			$loc = (string) get_user_meta( $user_id, 'locale', true );
 			foreach ( GA_LANGS as $code => $l ) {
