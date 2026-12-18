@@ -467,7 +467,8 @@ add_filter( 'wp_new_user_notification_email_admin', function ( $e, $user ) {
 		'perfil'    => admin_url( 'user-edit.php?user_id=' . $user->ID ),
 		'atividade' => function_exists( 'ga_user_activity_url' ) ? (string) ga_user_activity_url( $user->ID ) : '',
 	] ) );
-	return ga_email_wp_filter( $e, $a, 'pt_BR' );
+	// O WordPress manda para o admin_email; aqui vai para o e-mail dos avisos da equipe.
+	return array_merge( ga_email_wp_filter( $e, $a, 'pt_BR' ), [ 'to' => ga_email_team_to() ] );
 }, 10, 2 );
 
 /** Endereço de redefinição de senha dentro do texto que o WordPress montou. */
