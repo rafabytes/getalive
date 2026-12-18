@@ -3,6 +3,7 @@
  */
 
 import { api } from '../lib/api';
+import { googleTokenClient } from '../lib/google';
 import { toast } from './toast';
 import { __ } from '../lib/i18n';
 
@@ -37,33 +38,66 @@ const handlers = {
   },
 };
 
-/* Twitch em Perfil: tira o ?twitch= da URL (a mensagem já está na tela) e desconecta. */
-function initTwitch(root) {
+/*
+ * Contas conectadas (Perfil): conectar o Google (popup), desconectar Google ou Twitch.
+ * A Twitch conecta por um link comum (vai e volta com ?twitch=): aqui só limpamos a URL.
+ */
+function initConnections(root) {
+  const box = root.querySelector('[data-connections]');
+  if (!box) return () => {};
+
   const url = new URL(window.location.href);
   if (url.searchParams.has('twitch') || url.searchParams.has('twitch_erro')) {
     url.searchParams.delete('twitch');
     url.searchParams.delete('twitch_erro');
     window.history.replaceState(window.history.state, '', url);
   }
-  const button = root.querySelector('[data-twitch-unlink]');
-  if (!button) return () => {};
-  const onClick = async () => {
+
+  const run = async (button, call) => {
     button.disabled = true;
     try {
-      const res = await api('account/twitch-unlink');
+      const res = await call();
       toast(res.message);
-      window.location.reload();
+      setTimeout(() => window.location.reload(), 700);
     } catch (err) {
       toast(err.message, 'alert');
       button.disabled = false;
     }
   };
-  button.addEventListener('click', onClick);
-  return () => button.removeEventListener('click', onClick);
+
+  // Google: o cliente fica pronto antes do clique, para o popup não ser bloqueado.
+  const googleButton = box.querySelector('[data-google-link]');
+  let google = null;
+  if (googleButton && window.GA?.googleClientId) {
+    googleButton.disabled = true;
+    googleTokenClient(window.GA.googleClientId, {
+      onToken: (token) => run(googleButton, () => api('account/google-link', { access_token: token })),
+      onError: (text) => {
+        googleButton.disabled = false;
+        if (text) toast(text, 'alert');
+      },
+    })
+      .then((client) => {
+        google = client;
+        googleButton.disabled = false;
+      })
+      .catch((err) => toast(err.message, 'alert'));
+  }
+
+  const onClick = (e) => {
+    const unlink = e.target.closest('[data-unlink]');
+    if (unlink) run(unlink, () => api('account/unlink', { provider: unlink.dataset.unlink }));
+    if (e.target.closest('[data-google-link]') && google) {
+      googleButton.disabled = true;
+      google.requestAccessToken();
+    }
+  };
+  box.addEventListener('click', onClick);
+  return () => box.removeEventListener('click', onClick);
 }
 
 export function initAccount(root = document) {
-  const stopTwitch = initTwitch(root);
+  const stopConnections = initConnections(root);
   const forms = [...root.querySelectorAll('[data-account-form]')];
   const onSubmit = async (e) => {
     const form = e.currentTarget;
@@ -82,7 +116,7 @@ export function initAccount(root = document) {
   };
   forms.forEach((form) => form.addEventListener('submit', onSubmit));
   return () => {
-    stopTwitch();
+    stopConnections();
     forms.forEach((form) => form.removeEventListener('submit', onSubmit));
   };
 }

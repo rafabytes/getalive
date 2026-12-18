@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Icon, { GoogleLogo, TwitchLogo } from './Icon';
 import { api } from '../lib/api';
+import { googleTokenClient } from '../lib/google';
 import { __ } from '../lib/i18n';
 
 const COPY = {
@@ -22,27 +23,9 @@ function withElement(text, element) {
 }
 
 /* ------------------------------------------------------------------------ */
-/* Google Identity Services: carrega o script assim que a tela abre, para    */
-/* que o popup seja aberto direto no clique (navegadores bloqueiam popups    */
-/* abertos depois de esperas assíncronas).                                   */
+/* Google Identity Services (lib/google.js): o cliente fica pronto assim que */
+/* a tela abre, para o popup abrir direto no clique.                         */
 /* ------------------------------------------------------------------------ */
-
-let gisPromise = null;
-function loadGis() {
-  if (window.google?.accounts?.oauth2) return Promise.resolve();
-  gisPromise ??= new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client';
-    s.async = true;
-    s.onload = resolve;
-    s.onerror = () => {
-      gisPromise = null;
-      reject(new Error(__('Não foi possível carregar o login do Google.')));
-    };
-    document.head.append(s);
-  });
-  return gisPromise;
-}
 
 function useGoogle(clientId, onToken, onError) {
   const client = useRef(null);
@@ -53,21 +36,13 @@ function useGoogle(clientId, onToken, onError) {
   useEffect(() => {
     if (!clientId) return;
     let alive = true;
-    loadGis()
-      .then(() => {
+    googleTokenClient(clientId, {
+      onToken: (token) => handlers.current.onToken(token),
+      onError: (text) => handlers.current.onError(text),
+    })
+      .then((c) => {
         if (!alive) return;
-        client.current = window.google.accounts.oauth2.initTokenClient({
-          client_id: clientId,
-          scope: 'openid email profile',
-          callback: (res) => {
-            if (res.error) handlers.current.onError(res.error_description || __('Login com Google cancelado.'));
-            else handlers.current.onToken(res.access_token);
-          },
-          error_callback: (err) => {
-            if (err?.type !== 'popup_closed') handlers.current.onError(__('Não foi possível abrir o login do Google.'));
-            else handlers.current.onError(null);
-          },
-        });
+        client.current = c;
         setReady(true);
       })
       .catch((err) => alive && handlers.current.onError(err.message));

@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { toggleFavorite, burst } from '../modules/favorites';
+import { watchLoop } from '../modules/loops';
 import { GA } from '../lib/api';
 import { __, _n } from '../lib/i18n';
 
 const STEP = 1200;
 // Igual a GA_IMAGE_SIZES['card'] em inc/template-data.php.
 const SIZES = '(min-width: 1280px) 432px, (min-width: 768px) 50vw, 100vw';
+
+/** Vídeo em loop no lugar da primeira imagem (igual a ga_loop_video() no PHP). */
+function LoopVideo({ src }) {
+  const ref = useRef(null);
+  useEffect(() => watchLoop(ref.current), [src]);
+  return (
+    <video ref={ref} className="ga-loop" data-loop-src={src} muted loop playsInline disablePictureInPicture preload="none" aria-hidden="true" tabIndex={-1} />
+  );
+}
 
 function FavoriteButton({ id, on, loginUrl }) {
   const ref = useRef(null);
@@ -61,7 +71,7 @@ export default function TemplateCard({ item, index = 0, loginUrl }) {
       <span className="tcard__glow" aria-hidden="true" />
       <div className="relative">
         <a href={item.url} className="tcard__media block" tabIndex={-1} aria-hidden="true">
-          {images.map((img, i) => (
+          {images.map((img, i) => [
             <img
               key={img.src}
               src={img.src}
@@ -73,8 +83,9 @@ export default function TemplateCard({ item, index = 0, loginUrl }) {
               loading={i === 0 || hover ? 'eager' : 'lazy'}
               decoding="async"
               className={i === active ? 'is-active' : ''}
-            />
-          ))}
+            />,
+            i === 0 && item.video ? <LoopVideo key="loop" src={item.video} /> : null,
+          ])}
           {images.length > 1 && (
             <span className="tcard__progress">
               {images.map((img, i) => (

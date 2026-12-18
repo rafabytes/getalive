@@ -45,6 +45,11 @@ add_action( 'rest_api_init', function () {
 		'permission_callback' => $logged_in,
 		'callback'            => 'ga_rest_profile',
 	] );
+	register_rest_route( $ns, '/account/unlink', [
+		'methods'             => 'POST',
+		'permission_callback' => $logged_in,
+		'callback'            => 'ga_rest_unlink',
+	] );
 	register_rest_route( $ns, '/account/delete', [
 		'methods'             => 'POST',
 		'permission_callback' => $logged_in,
@@ -271,6 +276,22 @@ function ga_rest_profile( WP_REST_Request $req ) {
 		$response['logout'] = html_entity_decode( wp_logout_url( home_url( '/' ) ) );
 	}
 	return $response;
+}
+
+/** Desconecta o Google ou a Twitch da conta (Minha conta › Perfil). */
+function ga_rest_unlink( WP_REST_Request $req ) {
+	$provider = sanitize_key( (string) $req->get_param( 'provider' ) );
+	$user_id  = get_current_user_id();
+	if ( ! isset( GA_LINK_META[ $provider ] ) ) {
+		return ga_rest_fail( 'provider', __( 'Algo deu errado. Tente de novo em instantes.', 'getalive' ) );
+	}
+	if ( ! ga_can_unlink( $user_id, $provider ) ) {
+		return ga_rest_fail( 'last_method', __( 'Essa é a única forma de entrar na sua conta. Crie uma senha ou conecte outra conta antes de desconectar.', 'getalive' ) );
+	}
+	foreach ( GA_LINK_META[ $provider ] as $key ) {
+		delete_user_meta( $user_id, $key );
+	}
+	return [ 'ok' => true, 'message' => 'google' === $provider ? __( 'Google desconectado.', 'getalive' ) : __( 'Twitch desconectada.', 'getalive' ) ];
 }
 
 function ga_rest_delete_account( WP_REST_Request $req ) {

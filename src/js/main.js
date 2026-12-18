@@ -15,6 +15,7 @@ import { initHeader, updateHeaderForPage, closeMobileMenu } from './modules/head
 import { initReveal } from './modules/reveal';
 import { initStages } from './modules/stage';
 import { initCards } from './modules/cards';
+import { initLoops } from './modules/loops';
 import { initFavorites } from './modules/favorites';
 import { initConsent } from './modules/consent';
 import { initAccount } from './modules/account';
@@ -24,7 +25,7 @@ import { trackView } from './modules/activity';
 import { mountReact, unmountReact } from './react/mount';
 import { __ } from './lib/i18n';
 
-const pageModules = [initReveal, initStages, initCards, initAccount, initToc];
+const pageModules = [initReveal, initStages, initCards, initLoops, initAccount, initToc];
 let cleanups = [];
 
 function pageView() {

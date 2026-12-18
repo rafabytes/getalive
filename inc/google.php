@@ -77,10 +77,7 @@ function ga_google_sign_in( string $access_token ) {
 		$created = true;
 	}
 
-	update_user_meta( $user_id, 'ga_google_sub', $profile['sub'] );
-	if ( $profile['picture'] ) {
-		update_user_meta( $user_id, 'ga_google_picture', $profile['picture'] );
-	}
+	ga_google_save( $user_id, $profile );
 
 	// Conta antiga sem nome: completa com o nome do Google.
 	$user = get_userdata( $user_id );
@@ -91,4 +88,42 @@ function ga_google_sign_in( string $access_token ) {
 
 	ga_login_as( $user_id );
 	return [ 'user_id' => $user_id, 'created' => $created ];
+}
+
+/** Guarda ID, e-mail e foto do Google na conta. */
+function ga_google_save( int $user_id, array $profile ): void {
+	update_user_meta( $user_id, 'ga_google_sub', $profile['sub'] );
+	update_user_meta( $user_id, 'ga_google_email', $profile['email'] );
+	if ( $profile['picture'] ) {
+		update_user_meta( $user_id, 'ga_google_picture', $profile['picture'] );
+	}
+}
+
+/*
+ * Conectar o Google à conta aberta (Minha conta › Perfil): o popup entrega o token,
+ * a API confere com o Google e vincula, com qualquer e-mail.
+ */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'getalive/v1', '/account/google-link', [
+		'methods'             => 'POST',
+		'permission_callback' => fn() => is_user_logged_in(),
+		'callback'            => 'ga_rest_google_link',
+	] );
+} );
+
+function ga_rest_google_link( WP_REST_Request $req ) {
+	if ( ! ga_rate_limit( 'google', 20, 15 * MINUTE_IN_SECONDS ) ) {
+		return ga_rest_fail( 'throttled', __( 'Muitas tentativas. Espere alguns minutos.', 'getalive' ), 429 );
+	}
+	$profile = ga_google_profile( (string) $req->get_param( 'access_token' ) );
+	if ( is_wp_error( $profile ) ) {
+		return ga_rest_error( $profile, 401 );
+	}
+	$user_id = get_current_user_id();
+	$owner   = get_users( [ 'meta_key' => 'ga_google_sub', 'meta_value' => $profile['sub'], 'number' => 1, 'fields' => 'ID' ] );
+	if ( $owner && (int) $owner[0] !== $user_id ) {
+		return ga_rest_fail( 'google_other', __( 'Essa conta do Google já está conectada a outra conta do site.', 'getalive' ), 409 );
+	}
+	ga_google_save( $user_id, $profile );
+	return [ 'ok' => true, 'message' => __( 'Google conectado à sua conta.', 'getalive' ) ];
 }

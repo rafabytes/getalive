@@ -134,6 +134,7 @@ function ga_transfer_export( array $ids ) {
 			'meta'         => $meta,
 			'styles'       => $styles,
 			'thumbnail'    => $add_media( (int) get_post_thumbnail_id( $post ) ),
+			'video'        => $add_media( (int) get_post_meta( $post->ID, '_ga_video', true ) ),
 			'scenes'       => $scenes,
 			'file'         => $file,
 		];
@@ -204,7 +205,7 @@ function ga_transfer_preview( array $data ): array {
 	foreach ( $data['templates'] as $t ) {
 		$slug     = sanitize_title( $t['slug'] ?? '' );
 		$existing = $slug ? get_page_by_path( $slug, OBJECT, 'ga_template' ) : null;
-		$refs     = array_filter( array_merge( [ $t['thumbnail'] ?? null ], array_column( $t['scenes'] ?? [], 'image' ) ) );
+		$refs     = array_filter( array_merge( [ $t['thumbnail'] ?? null, $t['video'] ?? null ], array_column( $t['scenes'] ?? [], 'image' ) ) );
 		$new_imgs = count( array_unique( array_filter( array_map( fn( $r ) => ga_transfer_find_media( $r['hash'] ?? '' ) ? null : ( $r['hash'] ?? $r['path'] ), $refs ) ) ) );
 
 		$zip_change = 'sem arquivo';
@@ -347,6 +348,14 @@ function ga_transfer_import_template( ZipArchive $zip, array $t ): array {
 	$thumb = ga_transfer_media( $zip, $t['thumbnail'] ?? null, $post_id, $log );
 	if ( $thumb ) {
 		set_post_thumbnail( $post_id, $thumb );
+	}
+
+	// Vídeo em loop da capa: pacote sem vídeo (ou de antes dele) tira o vídeo do template.
+	$video = ga_transfer_media( $zip, $t['video'] ?? null, $post_id, $log );
+	if ( $video ) {
+		update_post_meta( $post_id, '_ga_video', $video );
+	} else {
+		delete_post_meta( $post_id, '_ga_video' );
 	}
 
 	if ( ! empty( $t['file']['path'] ) ) {

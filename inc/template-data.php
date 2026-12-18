@@ -64,6 +64,7 @@ function ga_template( $post = null ): array {
 		) ),
 		'thumbnail'    => get_the_post_thumbnail_url( $post, 'ga-card' ) ?: ( $scenes[0]['thumb'] ?? '' ),
 		'thumbnail_id' => get_post_thumbnail_id( $post ) ?: ( $scenes[0]['image'] ?? 0 ),
+		'video'        => (string) wp_get_attachment_url( (int) get_post_meta( $id, '_ga_video', true ) ),
 		'updated'      => get_the_modified_date( 'U', $post ),
 	];
 }
@@ -103,6 +104,17 @@ function ga_image( int $id, string $size, string $layout, array $attr = [] ): st
 }
 
 /**
+ * Vídeo em loop que entra logo depois da primeira imagem (card, palco, slider) e aparece no lugar dela
+ * enquanto ela estiver à mostra. Só baixa e toca quando fica visível (src/js/modules/loops.js).
+ */
+function ga_loop_video( string $url ): string {
+	if ( ! $url ) {
+		return '';
+	}
+	return '<video class="ga-loop" data-loop-src="' . esc_url( $url ) . '" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>';
+}
+
+/**
  * Dados enxutos para os componentes React (listagem e favoritos).
  */
 function ga_template_card_data( $post ): array {
@@ -121,6 +133,7 @@ function ga_template_card_data( $post ): array {
 		'platforms' => $t['platforms'],
 		'downloads' => $t['downloads'],
 		'accent'    => $t['accent'],
+		'video'     => $t['video'],
 		'date'      => (int) get_post_time( 'U', true, $post ),
 		'favorite'  => ga_is_favorite( $t['id'] ),
 		'price'     => ga_premium_enabled() && $t['premium'] ? ga_premium_price_html( $t['id'] ) : '',

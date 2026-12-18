@@ -85,11 +85,6 @@ add_action( 'rest_api_init', function () {
 		'permission_callback' => '__return_true',
 		'callback'            => 'ga_rest_twitch_callback',
 	] );
-	register_rest_route( 'getalive/v1', '/account/twitch-unlink', [
-		'methods'             => 'POST',
-		'permission_callback' => fn() => is_user_logged_in(),
-		'callback'            => 'ga_rest_twitch_unlink',
-	] );
 } );
 
 function ga_twitch_go( string $url ): WP_REST_Response {
@@ -310,20 +305,4 @@ function ga_twitch_link( int $user_id, string $code ) {
 	}
 	ga_twitch_save( $user_id, $profile );
 	return true;
-}
-
-/** A conta tem outro jeito de entrar além da Twitch (senha própria ou Google)? */
-function ga_twitch_can_unlink( int $user_id ): bool {
-	return ! get_user_meta( $user_id, 'ga_password_unset', true ) || (bool) get_user_meta( $user_id, 'ga_google_sub', true );
-}
-
-function ga_rest_twitch_unlink() {
-	$user_id = get_current_user_id();
-	if ( ! ga_twitch_can_unlink( $user_id ) ) {
-		return ga_rest_fail( 'twitch_only', __( 'Sua conta só entra pela Twitch. Crie uma senha antes de desconectar.', 'getalive' ), 400 );
-	}
-	foreach ( [ 'ga_twitch_sub', 'ga_twitch_login', 'ga_twitch_picture' ] as $key ) {
-		delete_user_meta( $user_id, $key );
-	}
-	return [ 'ok' => true, 'message' => __( 'Twitch desconectada.', 'getalive' ) ];
 }

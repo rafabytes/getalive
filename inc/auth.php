@@ -159,6 +159,30 @@ function ga_user_via( int $user_id ): string {
 	return get_user_meta( $user_id, 'ga_twitch_sub', true ) ? 'twitch' : 'form';
 }
 
+/**
+ * Formas de entrar que a conta tem hoje: senha própria, Google e Twitch.
+ * A última não pode ser desconectada (a conta ficaria trancada).
+ */
+function ga_sign_in_methods( int $user_id ): array {
+	return [
+		'password' => ! get_user_meta( $user_id, 'ga_password_unset', true ),
+		'google'   => (bool) get_user_meta( $user_id, 'ga_google_sub', true ),
+		'twitch'   => (bool) get_user_meta( $user_id, 'ga_twitch_sub', true ),
+	];
+}
+
+function ga_can_unlink( int $user_id, string $provider ): bool {
+	$methods = ga_sign_in_methods( $user_id );
+	unset( $methods[ $provider ] );
+	return in_array( true, $methods, true );
+}
+
+/** Dados que cada conexão guarda na conta (apagados ao desconectar). */
+const GA_LINK_META = [
+	'google' => [ 'ga_google_sub', 'ga_google_email', 'ga_google_picture' ],
+	'twitch' => [ 'ga_twitch_sub', 'ga_twitch_login', 'ga_twitch_picture' ],
+];
+
 /** Nome de quem fez o login social, para os textos: "Google", "Twitch" ou "". */
 function ga_via_label( string $via ): string {
 	return [ 'google' => 'Google', 'twitch' => 'Twitch' ][ $via ] ?? '';

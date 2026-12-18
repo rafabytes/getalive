@@ -95,6 +95,7 @@ $ga_downloads   = array_sum( array_map( fn( $p ) => (int) get_post_meta( $p->ID,
 									'data-title' => $slide['title'] . ' · ' . $slide['resolution'],
 									'data-href'  => $slide['url'],
 								] + ( $i ? [ 'loading' => 'lazy' ] : [ 'loading' => false, 'fetchpriority' => 'high' ] ) );
+								echo ga_loop_video( $slide['video'] );
 								?>
 							<?php endforeach; ?>
 						</a>

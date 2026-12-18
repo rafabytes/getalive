@@ -82,6 +82,7 @@ while ( have_posts() ) :
 										'class'      => 0 === $i ? 'is-active' : '',
 										'data-title' => $scene['title'],
 									] + ( $i ? [ 'loading' => 'lazy' ] : [ 'loading' => false, 'fetchpriority' => 'high' ] ) );
+									echo 0 === $i ? ga_loop_video( $t['video'] ) : '';
 									?>
 								<?php endforeach; ?>
 								<span class="absolute bottom-4 right-4 inline-flex size-11 items-center justify-center rounded-full bg-ink-950/70 text-white opacity-0 backdrop-blur transition group-hover:opacity-100"><?php echo ga_icon( 'expand', 'size-4' ); ?></span>

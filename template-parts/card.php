@@ -15,6 +15,7 @@ $index  = (int) ( $args['index'] ?? 0 );
 		<a href="<?php echo esc_url( $t['url'] ); ?>" class="tcard__media block" data-card-cycle tabindex="-1" aria-hidden="true">
 			<?php foreach ( $images as $i => $image ) : ?>
 				<?php echo ga_image( $image, 'ga-card', 'card', [ 'loading' => $i ? 'lazy' : 'eager', 'decoding' => 'async', 'class' => 0 === $i ? 'is-active' : '' ] ); ?>
+				<?php echo 0 === $i ? ga_loop_video( $t['video'] ) : ''; ?>
 			<?php endforeach; ?>
 			<?php if ( count( $images ) > 1 ) : ?>
 				<span class="tcard__progress"><?php echo str_repeat( '<span></span>', count( $images ) ); ?></span>

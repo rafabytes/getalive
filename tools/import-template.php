@@ -149,6 +149,14 @@ if ( ! empty( $m['thumbnail'] ) && is_file( "$src/{$m['thumbnail']}" ) ) {
 	set_post_thumbnail( $post_id, ga_import_image( "$src/{$m['thumbnail']}", $post_id, $m['title'] ) );
 }
 
+// Vídeo em loop da capa (tocado no lugar da primeira imagem): previews/loop.mp4, gerado com _kit/loop.js
+$video = $m['video'] ?? 'previews/loop.mp4';
+if ( is_file( "$src/$video" ) ) {
+	update_post_meta( $post_id, '_ga_video', ga_import_image( "$src/$video", $post_id, $m['title'] ) );
+} else {
+	delete_post_meta( $post_id, '_ga_video' );
+}
+
 // ZIP: o mais recente que casar com o padrão
 $zips = glob( "$src/" . ( $m['zip'] ?? 'dist/*.zip' ) );
 usort( $zips, fn( $a, $b ) => filemtime( $b ) <=> filemtime( $a ) );

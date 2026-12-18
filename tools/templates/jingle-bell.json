@@ -1,0 +1,52 @@
+{
+  "slug": "jingle-bell",
+  "title": "Jingle Bell",
+  "source": "B:/obs-templates/xmas",
+  "tagline": "Eu disse Jingle Bell! Uma vila de Natal com cara de lata de biscoitos: pinheiro aceso, trenó dourado cruzando o céu e neve que não para de cair.",
+  "excerpt": "Overlays de Natal raiz e whimsical para live, para você se jogar como a Mamãe Noel Pabllo Vittar no seu icônico set natalino: vila europeia pintada com casas de enxaimel, vitrines de confeitaria, pinheiro gigante com luzinhas piscando, trenó de folha de ouro e neve caindo. Títulos em caligrafia dourada, chat numa lata de biscoitos azul-marinho, alertas com sininho de trenó e painéis para a Twitch.",
+  "version": "1.0",
+  "resolution": "1920×1080",
+  "obs_version": "30",
+  "accent": "#c8102e",
+  "featured": true,
+  "styles": ["Natal", "Clássico", "Elegante"],
+  "platforms": ["twitch", "youtube", "kick"],
+  "content": "<p class=\"lead\">Eu disse Jingle Bell, eu disse Jingle Bell: prazer, template Noel! A Mamãe Noel Pabllo Vittar já ensinou no seu icônico <a href=\"https://x.com/arqueervopop/status/1739308540127228405\" target=\"_blank\" rel=\"noopener\">set natalino</a>: no fim de ano, é se jogar ao vivo. E para isso, um Natal raiz e whimsical: uma vila com cara de lata de biscoitos antiga, céu azul-marinho com estrelas de folha de ouro e títulos em caligrafia dourada.</p>\n<p>O Jingle Bell é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte.</p>\n<p>No fundo, uma vila europeia pintada: casas de enxaimel e tijolinho, torre com relógio aceso, vitrines de confeitaria cheias de doces, guirlandas, lampiões e um pinheiro enorme com bolas de vidro e luzinhas piscando. De vez em quando, um trenó de folha de ouro cruza o céu. A webcam fica num <strong>quadro dourado de retrato antigo</strong> e o chat numa <strong>caixa de lata azul-marinho</strong> com estrelinhas. Os alertas descem pendurados por correntes douradas, com bolinhas de vidro acendendo (1 para seguidor, até 5 para raid) e um sininho de trenó com melodia de caixinha de música.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. No <code>config.js</code>, dá para trocar a <strong>cor do céu</strong> (azul-marinho, vinho ou verde, como as latas de cores diferentes) e os textos de cada tela.</p>",
+  "features": [
+    "Fundo animado de vila de Natal pintada: casas de enxaimel, confeitarias, torre com relógio e pinheiro gigante com luzinhas piscando",
+    "Trenó de folha de ouro cruzando o céu e neve caindo sem parar",
+    "Três cores de céu, como as latas de biscoito: azul-marinho, vinho ou verde",
+    "Instalador que pergunta seu nome e suas redes e já preenche tudo",
+    "Webcam num quadro dourado de retrato antigo, com a meta logo embaixo",
+    "Contagem regressiva que recomeça sempre que a cena entra no ar, com uma bala de hortelã girando e \"dicas\"",
+    "Cronômetro de \"ausente há\" que acende uma bolinha de Natal a cada 2 minutos",
+    "Chat da Twitch numa caixa de lata azul-marinho (sem login), com filtro de bots e comandos",
+    "Alertas pendurados por correntes douradas, com bolinhas de vidro, flocos, presentes e sininho de trenó",
+    "Integração com StreamElements ou URL de alertas de outro serviço",
+    "8 painéis para a Twitch e banner offline",
+    "Modo econômico: menos FPS, fundo parado ou efeitos desligados"
+  ],
+  "requirements": [
+    "Windows 10 ou 11",
+    "OBS Studio 30 ou mais novo",
+    "Webcam (opcional)",
+    "Conta na Twitch para o chat ao vivo (opcional)"
+  ],
+  "install": [
+    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Noel.",
+    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
+    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Abra o OBS e escolha Coleção de cenas → Noel.",
+    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+  ],
+  "scenes": [
+    { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: cartaz com contagem regressiva, uma bala de hortelã de vidro girando e \"dicas\" no canto." },
+    { "title": "Jogo", "image": "previews/2-jogo.jpg", "desc": "Jogo em tela cheia, webcam num quadro dourado de retrato antigo no canto com a meta logo embaixo e uma barra com suas redes." },
+    { "title": "Conversa", "image": "previews/3-conversa.jpg", "desc": "Bate-papo: webcam grande num quadro dourado e o chat numa caixa de lata azul-marinho com estrelas douradas." },
+    { "title": "React", "image": "previews/4-react.jpg", "desc": "Vídeo grande, webcam e a caixa de lata com o chat ao lado, e suas redes e a meta embaixo." },
+    { "title": "Já volto", "image": "previews/5-ja-volto.jpg", "desc": "Pausas: cronômetro de \"ausente há\" que acende uma bolinha de Natal a cada 2 minutos, e o chat." },
+    { "title": "Encerrando", "image": "previews/6-encerrando.jpg", "desc": "Fim da live: agradecimento e a agenda da próxima." }
+  ],
+  "thumbnail": "previews/1-comecando.jpg",
+  "zip": "dist/*.zip"
+}

@@ -198,6 +198,14 @@
     @apply bg-ink-950 text-white;
   }
 
+  .btn--google {
+    @apply bg-white text-ink-950;
+  }
+
+  .btn--google::after {
+    @apply bg-ink-100;
+  }
+
   .btn--twitch {
     @apply bg-[#9146ff] text-white;
   }
@@ -453,6 +461,19 @@
     @apply absolute inset-0 size-full object-cover transition duration-700 ease-expo;
   }
 
+  /* Vídeo em loop da capa: aparece por cima da primeira imagem quando ela está à mostra e o vídeo já está tocando. */
+  .ga-loop {
+    @apply pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition duration-700 ease-expo;
+  }
+
+  .is-active + .ga-loop.is-playing {
+    opacity: 1;
+  }
+
+  .tcard:hover .tcard__media .ga-loop {
+    transform: scale(1.035);
+  }
+
   .monitor__screen img:not(.is-active) {
     opacity: 0;
     transform: scale(1.04);
@@ -520,7 +541,7 @@
     @apply absolute inset-0 size-full object-cover transition duration-700 ease-expo;
   }
 
-  .tcard__media img + img {
+  .tcard__media img:not(.is-active) {
     opacity: 0;
   }
 

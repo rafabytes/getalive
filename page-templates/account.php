@@ -127,38 +127,64 @@ $ga_reqs = ga_user_requests();
 		<?php elseif ( 'perfil' === $ga_tab ) : ?>
 			<?php
 			$ga_no_password = (bool) get_user_meta( $ga_user->ID, 'ga_password_unset', true );
-			$ga_twitch      = ga_twitch_login( $ga_user->ID );
+			$ga_methods     = ga_sign_in_methods( $ga_user->ID );
+			// Contas conectadas: Google e Twitch, quando estão ligados no site ou já conectados na conta.
+			$ga_links = [];
+			if ( ga_option( 'google_client_id' ) || $ga_methods['google'] ) {
+				$ga_email   = (string) get_user_meta( $ga_user->ID, 'ga_google_email', true );
+				$ga_links[] = [
+					'id'     => 'google',
+					'nome'   => 'Google',
+					'caixa'  => 'bg-white',
+					'ligado' => $ga_methods['google'],
+					/* translators: %s: e-mail da conta Google */
+					'texto'  => $ga_methods['google'] ? ( $ga_email ? sprintf( __( 'Conectado como %s.', 'getalive' ), $ga_email ) : __( 'Conectado.', 'getalive' ) ) : __( 'Entre com a sua conta do Google, num clique.', 'getalive' ),
+					'botao'  => '<button type="button" class="btn btn--google btn--sm" data-google-link>' . ga_icon( 'google', 'size-4' ) . '<span>' . esc_html__( 'Conectar o Google', 'getalive' ) . '</span></button>',
+				];
+			}
 			$ga_twitch_link = ga_twitch_link_url();
+			if ( $ga_twitch_link || $ga_methods['twitch'] ) {
+				$ga_twitch  = ga_twitch_login( $ga_user->ID );
+				$ga_links[] = [
+					'id'     => 'twitch',
+					'nome'   => 'Twitch',
+					'caixa'  => 'bg-[#9146ff] text-white',
+					'ligado' => $ga_methods['twitch'],
+					/* translators: %s: username da Twitch */
+					'texto'  => $ga_methods['twitch'] ? ( $ga_twitch ? sprintf( __( 'Conectada como @%s.', 'getalive' ), $ga_twitch ) : __( 'Conectada.', 'getalive' ) ) : __( 'Entre com a sua conta da Twitch, num clique.', 'getalive' ),
+					'botao'  => '<a href="' . esc_url( $ga_twitch_link ) . '" class="btn btn--twitch btn--sm" data-no-swup>' . ga_icon( 'twitch', 'size-4' ) . '<span>' . esc_html__( 'Conectar a Twitch', 'getalive' ) . '</span></a>',
+				];
+			}
 			// Voltou da Twitch (inc/twitch.php): conectada ou com erro.
-			$ga_twitch_msg  = isset( $_GET['twitch'] ) ? [ 'success', __( 'Twitch conectada à sua conta.', 'getalive' ) ] : null; // phpcs:ignore WordPress.Security.NonceVerification
+			$ga_link_msg = isset( $_GET['twitch'] ) ? [ 'success', __( 'Twitch conectada à sua conta.', 'getalive' ) ] : null; // phpcs:ignore WordPress.Security.NonceVerification
 			if ( isset( $_GET['twitch_erro'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-				$ga_twitch_msg = [ 'error', ga_twitch_error_message( sanitize_key( $_GET['twitch_erro'] ) ) ]; // phpcs:ignore WordPress.Security.NonceVerification
+				$ga_link_msg = [ 'error', ga_twitch_error_message( sanitize_key( $_GET['twitch_erro'] ) ) ]; // phpcs:ignore WordPress.Security.NonceVerification
 			}
 			?>
-			<?php if ( $ga_twitch || $ga_twitch_link ) : ?>
-				<section id="twitch" class="mb-10 max-w-3xl rounded-3xl border border-white/10 p-6 md:p-8" data-twitch-box>
-					<div class="flex flex-wrap items-center justify-between gap-6">
-						<div class="flex items-center gap-4">
-							<span class="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#9146ff] text-white"><?php echo ga_icon( 'twitch', 'size-6' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-							<div>
-								<h2 class="font-display text-2xl font-semibold tracking-tight text-white">Twitch</h2>
-								<p class="text-sm text-ink-400">
-									<?php if ( $ga_twitch ) : ?>
-										<?php echo esc_html( sprintf( /* translators: %s: username da Twitch */ __( 'Conectada como @%s. Você pode entrar com ela no login.', 'getalive' ), $ga_twitch ) ); ?>
-									<?php else : ?>
-										<?php esc_html_e( 'Conecte sua conta da Twitch para entrar no site com um clique.', 'getalive' ); ?>
-									<?php endif; ?>
-								</p>
-							</div>
-						</div>
-						<?php if ( $ga_twitch ) : ?>
-							<button type="button" class="btn btn--outline btn--sm" data-twitch-unlink><span><?php esc_html_e( 'Desconectar', 'getalive' ); ?></span></button>
-						<?php else : ?>
-							<a href="<?php echo esc_url( $ga_twitch_link ); ?>" class="btn btn--twitch btn--sm" data-no-swup><?php echo ga_icon( 'twitch', 'size-4' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Conectar a Twitch', 'getalive' ); ?></span></a>
-						<?php endif; ?>
-					</div>
-					<?php if ( $ga_twitch_msg ) : ?>
-						<div class="notice <?php echo 'error' === $ga_twitch_msg[0] ? 'notice--error' : 'notice--success'; ?> mt-6" role="<?php echo 'error' === $ga_twitch_msg[0] ? 'alert' : 'status'; ?>"><?php echo ga_icon( 'error' === $ga_twitch_msg[0] ? 'alert' : 'check', 'mt-0.5 size-4 shrink-0' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $ga_twitch_msg[1] ); ?></span></div>
+			<?php if ( $ga_links ) : ?>
+				<section id="conexoes" class="mb-10 max-w-3xl rounded-3xl border border-white/10 p-6 md:p-8" data-connections>
+					<h2 class="font-display text-2xl font-semibold tracking-tight text-white"><?php esc_html_e( 'Contas conectadas', 'getalive' ); ?></h2>
+					<p class="mt-1 text-sm text-ink-400"><?php esc_html_e( 'Entre no site por qualquer uma delas. Você pode conectar as duas.', 'getalive' ); ?></p>
+					<ul class="mt-6 grid gap-3">
+						<?php foreach ( $ga_links as $ga_l ) : ?>
+							<li id="<?php echo esc_attr( $ga_l['id'] ); ?>" class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 p-4">
+								<div class="flex min-w-0 items-center gap-4">
+									<span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl <?php echo esc_attr( $ga_l['caixa'] ); ?>"><?php echo ga_icon( $ga_l['id'], 'size-5' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+									<div class="min-w-0">
+										<p class="font-medium text-white"><?php echo esc_html( $ga_l['nome'] ); ?></p>
+										<p class="truncate text-sm text-ink-400"><?php echo esc_html( $ga_l['texto'] ); ?></p>
+									</div>
+								</div>
+								<?php if ( $ga_l['ligado'] ) : ?>
+									<button type="button" class="btn btn--outline btn--sm" data-unlink="<?php echo esc_attr( $ga_l['id'] ); ?>"><span><?php esc_html_e( 'Desconectar', 'getalive' ); ?></span></button>
+								<?php else : ?>
+									<?php echo $ga_l['botao']; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+					<?php if ( $ga_link_msg ) : ?>
+						<div class="notice <?php echo 'error' === $ga_link_msg[0] ? 'notice--error' : 'notice--success'; ?> mt-6" role="<?php echo 'error' === $ga_link_msg[0] ? 'alert' : 'status'; ?>"><?php echo ga_icon( 'error' === $ga_link_msg[0] ? 'alert' : 'check', 'mt-0.5 size-4 shrink-0' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $ga_link_msg[1] ); ?></span></div>
 					<?php endif; ?>
 				</section>
 			<?php endif; ?>
