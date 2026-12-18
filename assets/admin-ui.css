@@ -35,8 +35,21 @@ html[data-ga-theme=light],html[data-ga-theme] body.block-editor-page{
 --ga-erro:#c8102e;--ga-erro-fundo:#ffe4e7;
 --ga-seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7.5 5 5 5-5' fill='none' stroke='%235a5a66' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 color-scheme:light}
-/* cor de destaque do editor de blocos e dos componentes do WordPress */
-body{--wp-admin-theme-color:#7c3aff;--wp-admin-theme-color--rgb:124,58,255;--wp-admin-theme-color-darker-10:#6420e8;--wp-admin-theme-color-darker-10--rgb:100,32,232;--wp-admin-theme-color-darker-20:#4f12c4;--wp-admin-theme-color-darker-20--rgb:79,18,196}
+/* cor de destaque do editor de blocos e dos componentes do WordPress
+   (html body.wp-admin: precisa vencer o body.admin-color-fresh do esquema de cores) */
+body,html body.wp-admin{--wp-admin-theme-color:#7c3aff;--wp-admin-theme-color--rgb:124,58,255;--wp-admin-theme-color-darker-10:#6420e8;--wp-admin-theme-color-darker-10--rgb:100,32,232;--wp-admin-theme-color-darker-20:#4f12c4;--wp-admin-theme-color-darker-20--rgb:79,18,196}
+/* Plugin appmaster-admin (só na produção): o admin-core.css dele pinta os campos com cores --ama-* e
+   seletores com peso de ID (:not(#ama)), mas a folha que define essas cores não carrega. Sem elas, os
+   campos ficam sem borda e sem fundo. Aqui as --ama-* apontam para as cores do getAlive. */
+body{
+--ama-fundo-pagina:var(--ga-bg);--ama-fundo-superficie:var(--ga-campo);--ama-fundo-sutil:var(--ga-suave);--ama-fundo-hover:var(--ga-hover);
+--ama-fundo-marca:var(--ga-acc);--ama-fundo-acao:var(--ga-acc);--ama-fundo-acao-sutil:var(--ga-acc-fundo);--ama-acao-rgb:124,58,255;
+--ama-fundo-sucesso-sutil:var(--ga-ok-fundo);--ama-fundo-aviso-sutil:var(--ga-at-fundo);--ama-fundo-erro-sutil:var(--ga-erro-fundo);--ama-fundo-erro:var(--ga-erro-forte);
+--ama-borda-padrao:var(--ga-borda);--ama-borda-forte:var(--ga-borda-forte);--ama-borda-campo:var(--ga-borda-forte);--ama-borda-foco:var(--ga-acc);--ama-borda-marca:var(--ga-acc);
+--ama-borda-sucesso:var(--ga-ok);--ama-borda-aviso:var(--ga-at-borda);--ama-borda-erro:var(--ga-erro);--ama-borda-info:var(--ga-info);
+--ama-texto-primario:var(--ga-texto);--ama-texto-secundario:var(--ga-texto-2);--ama-texto-terciario:var(--ga-mudo);--ama-texto-desabilitado:var(--ga-mudo);
+--ama-texto-link:var(--ga-acc-texto);--ama-texto-link-hover:var(--ga-acc-texto-hover);--ama-texto-sobre-acao:#fff;
+--ama-texto-sucesso:var(--ga-ok);--ama-texto-aviso:var(--ga-at);--ama-texto-erro:var(--ga-erro)}
 ::selection{background:var(--ga-lime);color:#08080a}
 
 /* ---------- base ---------- */
