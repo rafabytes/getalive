@@ -31,6 +31,28 @@ function ga_consent_categories(): array {
 }
 
 /**
+ * Consent Mode do Google. O Site Kit carrega o Google Analytics (gtag) em toda página, fora do bloqueio
+ * por data-consent abaixo. Este script roda antes dele: começa negado e só libera o que a pessoa aceitou
+ * (Estatísticas → analytics_storage; Marketing → anúncios). Sem aceite, o gtag não grava cookie nem
+ * identificador. A escolha vem do cookie ga_consent, lido no navegador (a página em cache é a mesma
+ * para todos), e muda na hora pelo evento ga:consent do src/js/modules/consent.js.
+ * data-no-optimize/data-no-defer/data-cfasync: o LiteSpeed e o Cloudflare não podem adiar este script.
+ */
+add_action( 'wp_head', function () {
+	?>
+<script id="ga-consent-mode" data-no-optimize="1" data-no-defer="1" data-cfasync="false">
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){function m(c){var a=c&&c.analytics?'granted':'denied',k=c&&c.marketing?'granted':'denied';return{analytics_storage:a,ad_storage:k,ad_user_data:k,ad_personalization:k};}
+var c=null;try{var r=document.cookie.split('; ').find(function(x){return x.indexOf('ga_consent=')===0;});if(r)c=JSON.parse(decodeURIComponent(r.slice(11)));}catch(e){}
+if(c&&c.v!==<?php echo (int) GA_CONSENT_VERSION; ?>)c=null;
+var d=m(c);d.functionality_storage='granted';d.security_storage='granted';d.wait_for_update=500;
+gtag('consent','default',d);gtag('set','ads_data_redaction',!(c&&c.marketing));
+document.addEventListener('ga:consent',function(e){gtag('set','ads_data_redaction',!(e.detail&&e.detail.marketing));gtag('consent','update',m(e.detail));});})();
+</script>
+	<?php
+}, 0 );
+
+/**
  * Scripts de terceiros cadastrados em Configurações, bloqueados até o consentimento.
  */
 add_action( 'wp_head', function () {

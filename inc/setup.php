@@ -63,9 +63,15 @@ add_filter( 'excerpt_length', fn() => 24 );
 add_filter( 'excerpt_more', fn() => '…' );
 
 /**
- * Meta tags de compartilhamento básicas.
+ * Meta tags de compartilhamento básicas, só sem plugin de SEO. Com o Rank Math (ou o Yoast) elas saíam
+ * em dobro: duas descriptions, dois og:title, e nas páginas internas a do tema era um texto genérico.
+ * O texto de cada página fica em inc/seo.php, que o Rank Math usa.
  */
 add_action( 'wp_head', function () {
+	echo '<meta name="theme-color" content="#08080a">' . "\n";
+	if ( defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) ) {
+		return;
+	}
 	$title = wp_get_document_title();
 	$desc  = ga_seo()['description'] ?? '' ?: __( 'Overlays animados grátis para OBS Studio. Baixe, instale em dois cliques e entre ao vivo.', 'getalive' );
 	$image = '';
@@ -88,7 +94,6 @@ add_action( 'wp_head', function () {
 		printf( '<meta property="og:image" content="%s">' . "\n", esc_url( $image ) );
 		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 	}
-	echo '<meta name="theme-color" content="#08080a">' . "\n";
 }, 2 );
 
 /**

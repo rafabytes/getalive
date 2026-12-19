@@ -111,6 +111,8 @@ $ga_props = [
 
 		<div class="relative mx-auto flex w-full max-w-[26rem] flex-1 flex-col justify-center py-12">
 			<div data-react="AuthApp" data-props="<?php echo esc_attr( wp_json_encode( $ga_props ) ); ?>">
+				<?php // H1 no HTML do servidor, para buscadores e leitores de tela; o React o troca pelo dele ao montar. ?>
+				<h1 class="sr-only"><?php echo esc_html( 'register' === $ga_mode ? __( 'Criar conta grátis', 'getalive' ) : __( 'Entrar na sua conta', 'getalive' ) ); ?></h1>
 				<noscript><p class="notice notice--error"><?php esc_html_e( 'Ative o JavaScript para entrar ou criar sua conta.', 'getalive' ); ?></p></noscript>
 			</div>
 		</div>
