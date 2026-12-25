@@ -1,0 +1,91 @@
+{
+  "slug": "speedy",
+  "title": "Speedy",
+  "source": "A:/projetos/getalive/obs-templates/speedy",
+  "tagline": "Uma rodovia em neon à noite e um velocímetro aceso com o seu nome no painel, correndo de verdade.",
+  "excerpt": "Overlays animados para OBS com cara de jogo de corrida: rodovia em neon, palmeiras, letreiros de motel e um velocímetro com ponteiro, conta-giros e marcha em movimento. O chat aparece no rádio do carro e os alertas descem como placa de rodovia. Combina com Euro Truck, GTA e jogos de corrida, mas serve para qualquer live.",
+  "version": "1.0",
+  "resolution": "1920×1080",
+  "obs_version": "30",
+  "accent": "#ff2e93",
+  "featured": true,
+  "styles": [
+    "Games",
+    "Neon",
+    "Synthwave"
+  ],
+  "platforms": [
+    "twitch",
+    "youtube",
+    "kick"
+  ],
+  "content": "<p class=\"lead\">Liguem seus motores! Uma estrada molhada à noite, faróis na outra pista, um sol de fliperama no horizonte e um velocímetro enorme com o seu nome.</p>\n<p>O painel se mexe junto com a estrada: o ponteiro sobe, o conta-giros acende e a marcha troca. O mesmo cenário acompanha <strong>Começando</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong>. Na cena <strong>Jogo</strong>, a meta vira marcador de combustível e o canto de baixo à direita fica livre para o GPS do jogo.</p>\n<p>O chat da Twitch e o da Kick aparecem no rádio do carro, juntos se você usar os dois. Os alertas descem do alto como placa de rodovia, com faíscas e ronco de motor: quanto maior o alerta, mais trocas de marcha.</p>\n<p>O instalador pergunta <strong>as cores, o seu nome e as suas redes</strong>. Dá para ficar no neon rosa e ciano, ir de azul e vermelho ou montar outra dupla.</p>\n<p><small>Tema original, sem ligação com nenhum jogo ou marca. Tudo é desenhado por código.</small></p>",
+  "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
+    "Cenário animado: rodovia em neon, palmeiras, letreiros, faróis e asfalto molhado",
+    "Velocímetro com o seu nome, ponteiro, conta-giros e marcha em movimento",
+    "Dupla de cores à sua escolha: neon, azul e vermelho, roxo e laranja ou outra",
+    "Instalador que pergunta as cores, seu nome e suas redes",
+    "Chat da Twitch e da Kick no rádio do carro, juntos ou separados",
+    "Alertas em placa de rodovia, com faíscas e ronco de motor",
+    "Meta como marcador de combustível",
+    "Cena Jogo com o canto do GPS livre",
+    "Contagem regressiva que recomeça sempre que a cena entra no ar",
+    "Integração com StreamElements ou URL de alertas de outro serviço",
+    "8 painéis para a Twitch e banner offline em duas versões de cor",
+    "Modo econômico: menos FPS, fundo parado ou efeitos desligados"
+  ],
+  "requirements": [
+    "Windows 10 ou 11",
+    "OBS Studio 30 ou mais novo",
+    "Webcam (opcional)",
+    "Conta na Twitch ou na Kick para o chat ao vivo (opcional)"
+  ],
+  "install": [
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, as cores, seu nome e suas redes e clique em Instalar.",
+    "Abra o OBS e escolha Coleção de cenas → Speedy.",
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Speedy Vertical."
+  ],
+  "scenes": [
+    {
+      "title": "Começando",
+      "image": "previews/1-comecando.jpg",
+      "desc": "Antes da live: contagem regressiva, dicas e o velocímetro com o seu nome."
+    },
+    {
+      "title": "Jogo",
+      "image": "previews/2-jogo.jpg",
+      "desc": "Jogo em tela cheia, webcam no canto com a meta como marcador de combustível e uma barra com suas redes."
+    },
+    {
+      "title": "Conversa",
+      "image": "previews/3-conversa.jpg",
+      "desc": "Bate-papo: webcam grande e o chat no rádio do carro."
+    },
+    {
+      "title": "React",
+      "image": "previews/4-react.jpg",
+      "desc": "Vídeo grande, webcam e o rádio com o chat ao lado, e suas redes e a meta embaixo."
+    },
+    {
+      "title": "Já volto",
+      "image": "previews/5-ja-volto.jpg",
+      "desc": "Pausas: cronômetro de \"ausente há\" que acende uma luz do painel a cada 2 minutos, e o chat."
+    },
+    {
+      "title": "Encerrando",
+      "image": "previews/6-encerrando.jpg",
+      "desc": "Fim da live: agradecimento e a agenda da próxima."
+    },
+    {
+      "title": "Azul e vermelho",
+      "image": "previews/7-azul-vermelho.jpg",
+      "desc": "O mesmo tema com outra dupla de cores: céu azul e painel vermelho."
+    }
+  ],
+  "thumbnail": "previews/1-comecando.jpg",
+  "zip": "dist/*.zip"
+}

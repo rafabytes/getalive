@@ -1,7 +1,7 @@
 {
   "slug": "gamer-rgb",
   "title": "RGB",
-  "source": "B:/obs-templates/gamer",
+  "source": "A:/projetos/getalive/obs-templates/gamer",
   "tagline": "Um quarto gamer cheio de LEDs: setup com PC RGB, prateleiras hexagonais e quadros de neon, no tema escuro ou claro e na cor de LED que você quiser.",
   "excerpt": "Overlays completos para live com cara de quarto gamer: monitor, PC com ventoinhas RGB, teclado aceso, prateleiras hexagonais, quadros de neon e fitas de LED pelo quarto todo. Escolha o tema escuro ou claro e os LEDs numa cor só ou em rainbow. Inclui chat, alertas de conquista desbloqueada e painéis para a Twitch.",
   "version": "1.0",
@@ -13,6 +13,7 @@
   "platforms": ["twitch", "youtube", "kick"],
   "content": "<p class=\"lead\">Liga o RGB: um quarto gamer com setup completo, PC de ventoinhas coloridas, teclado aceso, prateleiras hexagonais, quadros de neon, cama com luz por baixo e fitas de LED correndo pelo quarto todo.</p>\n<p>O Gamer RGB é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte.</p>\n<p>Você escolhe o <strong>tema</strong> (escuro, com o quarto à noite, ou claro, com setup branco) e a <strong>cor dos LEDs</strong>: uma cor só ou o rainbow, com as cores girando. Tudo acompanha a sua escolha: o quarto, a moldura da webcam, o chat num monitor vertical, os alertas e os títulos em neon. Os alertas descem como uma \"conquista desbloqueada\", com emblema hexagonal, o nome em neon, hexágonos de LED acendendo (1 para seguidor, até 5 para raid), faíscas e uma vinheta de videogame antigo.</p>\n<p>O instalador pergunta <strong>o tema, a cor dos LEDs, seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar tudo no <code>config.js</code>.</p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Fundo animado de quarto gamer: ventoinhas RGB girando, tela do monitor, cidade na janela e poeira na luz",
     "Dois temas: escuro (quarto à noite) ou claro (setup branco, de dia)",
     "LEDs numa cor só ou em rainbow, com as cores girando juntas em todas as fontes",
@@ -33,11 +34,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Gamer.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Escolha o tema e a cor dos LEDs e responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta, o tema e a cor dos LEDs, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Gamer.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Gamer Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: painel com contagem regressiva, um anel de LED girando e \"dicas\" no canto." },

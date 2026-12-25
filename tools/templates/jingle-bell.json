@@ -1,7 +1,7 @@
 {
   "slug": "jingle-bell",
   "title": "Jingle Bell",
-  "source": "B:/obs-templates/xmas",
+  "source": "A:/projetos/getalive/obs-templates/xmas",
   "tagline": "Eu disse Jingle Bell! Uma vila de Natal com cara de lata de biscoitos: pinheiro aceso, trenó dourado cruzando o céu e neve que não para de cair.",
   "excerpt": "Overlays de Natal raiz e whimsical para live, para você se jogar como a Mamãe Noel Pabllo Vittar no seu icônico set natalino: vila europeia pintada com casas de enxaimel, vitrines de confeitaria, pinheiro gigante com luzinhas piscando, trenó de folha de ouro e neve caindo. Títulos em caligrafia dourada, chat numa lata de biscoitos azul-marinho, alertas com sininho de trenó e painéis para a Twitch.",
   "version": "1.0",
@@ -13,6 +13,7 @@
   "platforms": ["twitch", "youtube", "kick"],
   "content": "<p class=\"lead\">Eu disse Jingle Bell, eu disse Jingle Bell: prazer, template Noel! A Mamãe Noel Pabllo Vittar já ensinou no seu icônico <a href=\"https://x.com/arqueervopop/status/1739308540127228405\" target=\"_blank\" rel=\"noopener\">set natalino</a>: no fim de ano, é se jogar ao vivo. E para isso, um Natal raiz e whimsical: uma vila com cara de lata de biscoitos antiga, céu azul-marinho com estrelas de folha de ouro e títulos em caligrafia dourada.</p>\n<p>O Jingle Bell é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte.</p>\n<p>No fundo, uma vila europeia pintada: casas de enxaimel e tijolinho, torre com relógio aceso, vitrines de confeitaria cheias de doces, guirlandas, lampiões e um pinheiro enorme com bolas de vidro e luzinhas piscando. De vez em quando, um trenó de folha de ouro cruza o céu. A webcam fica num <strong>quadro dourado de retrato antigo</strong> e o chat numa <strong>caixa de lata azul-marinho</strong> com estrelinhas. Os alertas descem pendurados por correntes douradas, com bolinhas de vidro acendendo (1 para seguidor, até 5 para raid) e um sininho de trenó com melodia de caixinha de música.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. No <code>config.js</code>, dá para trocar a <strong>cor do céu</strong> (azul-marinho, vinho ou verde, como as latas de cores diferentes) e os textos de cada tela.</p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Fundo animado de vila de Natal pintada: casas de enxaimel, confeitarias, torre com relógio e pinheiro gigante com luzinhas piscando",
     "Trenó de folha de ouro cruzando o céu e neve caindo sem parar",
     "Três cores de céu, como as latas de biscoito: azul-marinho, vinho ou verde",
@@ -33,11 +34,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Noel.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Noel.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Noel Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: cartaz com contagem regressiva, uma bala de hortelã de vidro girando e \"dicas\" no canto." },

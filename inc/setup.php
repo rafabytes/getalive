@@ -25,7 +25,21 @@ add_action( 'after_setup_theme', function () {
 	add_image_size( 'ga-card', 960, 540, true );
 	add_image_size( 'ga-hd', 1280, 720, true );
 	add_image_size( 'ga-stage', 1920, 1080, true );
+	// Cenas verticais (9:16). O tamanho cheio (1080×1920) é o próprio arquivo original.
+	add_image_size( 'ga-v-thumb', 270, 480, true );
+	add_image_size( 'ga-v', 540, 960, true );
 } );
+
+/**
+ * Cada imagem só ganha os degraus da sua orientação: cena vertical não precisa de recorte 16:9 e vice-versa.
+ */
+add_filter( 'intermediate_image_sizes_advanced', function ( $sizes, $meta ) {
+	$tall = ! empty( $meta['width'] ) && $meta['height'] / $meta['width'] > 1.6;
+	foreach ( $tall ? [ 'ga-thumb', 'ga-card', 'ga-hd', 'ga-stage' ] : [ 'ga-v-thumb', 'ga-v' ] as $name ) {
+		unset( $sizes[ $name ] );
+	}
+	return $sizes;
+}, 10, 2 );
 
 /**
  * Assinantes não veem a barra de administração nem o painel.

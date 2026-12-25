@@ -836,6 +836,7 @@ function ga_email_models(): array {
 		'status'       => [ 'Status do pedido', 'usuario', 'Você muda o status de uma solicitação com "Avisar por e-mail" marcado.', 'status', fn( $para, $loc ) => ga_email_m_status( [ 'nome' => 'Marina', 'titulo' => $req['titulo'], 'status' => isset( ga_email_status_texts()[ $st ] ) ? $st : 'production', 'nota' => 'published' === $st ? '' : 'Já começamos os rascunhos da mesa de som. A fita cassete vai girar na cena Já volto!', 'template' => ga_email_example_template( $tpl ), 'locale' => $loc ] ) ],
 		'new_template' => [ 'Template novo', 'usuario', 'Você publica um template e manda o aviso (ou ele sai sozinho ' . GA_NEWS_DELAY . ' minutos depois, com o envio automático ligado).', 'new_template', fn( $para, $loc ) => ga_email_m_new_template( [ 'template' => ga_email_example_template( $tpl ), 'usuario' => get_current_user_id(), 'locale' => $loc ] ) ],
 		'twitch'       => [ 'Conecte sua Twitch', 'usuario', 'Novidade, mandada uma vez, à mão, aqui nesta tela, para quem ainda não conectou.', '', fn( $para, $loc ) => ga_email_m_twitch( [ 'nome' => 'Marina', 'usuario' => get_current_user_id(), 'locale' => $loc ] ) ],
+		'natal'        => [ 'Newsletter de Natal', 'usuario', 'Speedy, versão vertical e todos os templates. Mandada uma vez, à mão, aqui nesta tela.', '', fn( $para, $loc ) => ga_email_m_natal( [ 'nome' => 'Marina', 'usuario' => get_current_user_id(), 'locale' => $loc ] ) ],
 		'password'     => [ 'Senha nova', 'usuario', 'Alguém usa "Esqueci a senha" no site.', '', fn( $para, $loc ) => ga_email_m_password( [ 'login' => 'marina@example.com', 'url' => wp_lostpassword_url() ] ) ],
 		'account'      => [ 'Conta criada no painel', 'usuario', 'Você cria alguém em Usuários › Adicionar, com "Enviar e-mail ao novo usuário".', '', fn( $para, $loc ) => ga_email_m_account( [ 'nome' => 'Marina', 'login' => 'marina', 'url' => wp_login_url() ] ) ],
 	];
@@ -930,6 +931,8 @@ function ga_com_page(): void {
 		<?php
 		if ( 'twitch' === $atual ) {
 			ga_twitch_news_box();
+		} elseif ( 'natal' === $atual ) {
+			ga_natal_box();
 		}
 		?>
 

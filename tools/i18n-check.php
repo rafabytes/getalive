@@ -69,6 +69,19 @@ foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( "$theme
 	}
 }
 
+// Cenas verticais: iguais em todos os templates, traduzidas pelo dicionário.
+foreach ( GA_VERTICAL_SCENES as [ , $title, $desc ] ) {
+	$add( $title, 'cena vertical' );
+	$add( $desc, 'cena vertical' );
+}
+// Cenas verticais próprias de um template (scenes_vertical no manifesto).
+foreach ( glob( "$theme/tools/templates/*.json" ) as $file ) {
+	foreach ( json_decode( file_get_contents( $file ), true )['scenes_vertical'] ?? [] as $scene ) {
+		$add( $scene['title'], basename( $file ) );
+		$add( $scene['desc'] ?? '', basename( $file ) );
+	}
+}
+
 // Textos do banco que passam por ga_t().
 foreach ( get_nav_menu_locations() as $menu ) {
 	foreach ( wp_get_nav_menu_items( $menu ) ?: [] as $item ) {

@@ -1,0 +1,40 @@
+{
+  "en": {
+    "tagline": "Your live becomes a storefront: an awning on top, a sign with your name, a price tag and a counter below.",
+    "excerpt": "Vertical template for live selling, designed for TikTok Shop: a striped awning, a sign with your shop name, a price tag with a timer and a product bar with shipping. Works for fashion, beauty, home and any other product.",
+    "content": "<p class='lead'>Anyone scrolling past your live can tell right away that it’s a shop. The striped awning opens the screen, the sign shows the name and the price tag hangs next to the host.</p>\n<p>The design accounts for what the app places over the video. The <strong>awning</strong> sits behind the header with your name and the follow button, and the <strong>counter</strong> sits behind the buy card. Between them, the host and the product fill almost the whole screen.</p>\n<p>The <strong>tag</strong> shows the old price, the live price and the time left on the offer. The <strong>product bar</strong> shows the name, sizes and shipping. There are three shop colors: green, blue and wine.</p>",
+    "features": [
+      "Portrait layout (1080×1920) made for live selling",
+      "Awning and counter in the areas the app covers",
+      "Sign with your shop name",
+      "Tag with old price, live price and timer",
+      "Bar with product name, sizes and shipping",
+      "Three shop colors: green, blue and wine"
+    ],
+    "requirements": [
+      "Windows 10 or 11",
+      "OBS Studio 30 or newer",
+      "Webcam or another camera connected to the PC",
+      "TikTok account with streaming from PC enabled"
+    ]
+  },
+  "es": {
+    "tagline": "Tu live se convierte en la fachada de una tienda: toldo arriba, cartel con el nombre, etiqueta de precio y mostrador abajo.",
+    "excerpt": "Plantilla vertical para lives de ventas, pensada para TikTok Shop: toldo a rayas, cartel con el nombre de la tienda, etiqueta de precio con cronómetro y franja del producto con el envío. Sirve para moda, belleza, hogar y cualquier otro producto.",
+    "content": "<p class='lead'>Quien pasa por el live entiende al instante que ahí hay una tienda. El toldo a rayas abre la pantalla, el cartel muestra el nombre y la etiqueta de precio cuelga al lado de quien presenta.</p>\n<p>El diseño tiene en cuenta lo que la app pone encima del video. El <strong>toldo</strong> queda detrás del encabezado con el nombre y el botón de seguir, y el <strong>mostrador</strong> queda detrás de la tarjeta de compra. Entre los dos, la persona y el producto ocupan casi toda la pantalla.</p>\n<p>La <strong>etiqueta</strong> muestra el precio anterior, el precio del live y el tiempo que falta para que termine la oferta. La <strong>franja del producto</strong> muestra el nombre, las tallas y el envío. Hay tres colores de tienda: verde, azul y vino.</p>",
+    "features": [
+      "En vertical (1080×1920), para el live de ventas",
+      "Toldo y mostrador en las zonas que cubre la app",
+      "Cartel con el nombre de la tienda",
+      "Etiqueta con precio anterior, precio del live y cronómetro",
+      "Franja con nombre del producto, tallas y envío",
+      "Tres colores de tienda: verde, azul y vino"
+    ],
+    "requirements": [
+      "Windows 10 u 11",
+      "OBS Studio 30 o más reciente",
+      "Webcam u otra cámara conectada a la PC",
+      "Cuenta de TikTok con transmisión desde PC habilitada"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "slug": "terminal",
   "title": "Terminal",
-  "source": "B:/obs-templates/terminal",
+  "source": "A:/projetos/getalive/obs-templates/terminal",
   "tagline": "Design aberto do Linux: janelas no estilo GNOME, chat num terminal e o log de inicialização rolando no fundo.",
   "excerpt": "Overlays completos para live no visual dos ambientes Linux: janelas com barra de cabeçalho, chat num terminal com apelidos no estilo IRC, títulos em letra monoespaçada com cursor piscando e alertas que vão sendo digitados. Inclui chat e painéis para a Twitch.",
   "version": "1.0",
@@ -13,6 +13,7 @@
   "platforms": ["twitch", "youtube", "kick"],
   "content": "<p class=\"lead\">Sua live dentro de uma área de trabalho Linux: janelas no estilo GNOME com barra de cabeçalho, a barra do topo com o relógio, títulos em letra monoespaçada com cursor piscando e, no fundo, o registro de inicialização do sistema rolando devagar.</p>\n<p>O Terminal é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte. É um visual neutro, que combina com qualquer tipo de live.</p>\n<p>O chat fica num terminal, com apelidos no estilo IRC (<code>&lt;apelido&gt; mensagem</code>). Os alertas abrem uma janela de terminal no alto da tela que vai sendo \"digitada\": o comando, o nome grande, a linha <code>[  OK  ]</code> com o detalhe e as estrelas acendendo (1 para seguidor, até 5 para raid), com uma vinheta curta de sintetizador.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar o visual (Adwaita, terminal de fósforo verde ou berinjela e laranja) no <code>config.js</code>.</p>\n<p><small>Tema inspirado no visual dos ambientes Linux, sem ligação com nenhum projeto e sem logos oficiais.</small></p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Fundo animado: papel de parede, barra do topo com relógio e registro de inicialização rolando",
     "Três visuais: Adwaita (cinza e azul), terminal de fósforo verde ou berinjela e laranja",
     "Instalador que pergunta seu nome e suas redes e já preenche tudo",
@@ -31,11 +32,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Linux.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Linux.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Linux Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: janela de terminal com contagem regressiva e frases girando no canto." },

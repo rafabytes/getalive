@@ -1,0 +1,55 @@
+{
+  "slug": "live-vendas",
+  "title": "Live de Vendas",
+  "source": "A:/projetos/live-vendas",
+  "tagline": "A sua live vira a fachada de uma loja: toldo no alto, placa com o nome, etiqueta de preço e balcão embaixo.",
+  "excerpt": "Template vertical para live de vendas, pensado para o TikTok Shop: toldo listrado, placa com o nome da loja, etiqueta de preço com cronômetro e faixa do produto com frete. Serve para moda, beleza, casa e qualquer outro produto.",
+  "version": "",
+  "resolution": "1080×1920",
+  "obs_version": "30",
+  "accent": "#137257",
+  "featured": false,
+  "styles": [
+    "Vendas",
+    "Colorido"
+  ],
+  "platforms": [
+    "tiktok"
+  ],
+  "content": "<p class=\"lead\">Quem passa pela live entende na hora que ali tem uma loja. O toldo listrado abre a tela, a placa mostra o nome e a etiqueta de preço fica pendurada ao lado de quem apresenta.</p>\n<p>O desenho leva em conta o que o app coloca por cima do vídeo. O <strong>toldo</strong> fica atrás do cabeçalho com o nome e o botão de seguir, e o <strong>balcão</strong> fica atrás do cartão de compra. Entre os dois, a pessoa e o produto ocupam quase a tela toda.</p>\n<p>A <strong>etiqueta</strong> traz o preço antigo, o preço da live e o tempo que falta para a oferta acabar. A <strong>faixa do produto</strong> mostra o nome, os tamanhos e o frete. São três cores de loja: verde, azul e vinho.</p>",
+  "features": [
+    "Feito em pé (1080×1920), para a live de vendas",
+    "Toldo e balcão nas áreas que o app cobre",
+    "Placa com o nome da loja",
+    "Etiqueta com preço antigo, preço da live e cronômetro",
+    "Faixa com nome do produto, tamanhos e frete",
+    "Três cores de loja: verde, azul e vinho"
+  ],
+  "requirements": [
+    "Windows 10 ou 11",
+    "OBS Studio 30 ou mais novo",
+    "Webcam ou outra câmera ligada ao PC",
+    "Conta no TikTok com transmissão pelo PC liberada"
+  ],
+  "install": [],
+  "scenes": [],
+  "scenes_vertical": [
+    {
+      "title": "Loja verde",
+      "image": "previews/vertical/1-verde.jpg",
+      "desc": "Cena principal: toldo, placa da loja, etiqueta de preço e faixa do produto."
+    },
+    {
+      "title": "Loja azul",
+      "image": "previews/vertical/2-azul.jpg",
+      "desc": "A mesma cena com toldo e balcão em azul."
+    },
+    {
+      "title": "Loja vinho",
+      "image": "previews/vertical/3-vinho.jpg",
+      "desc": "A mesma cena com toldo e balcão em vinho."
+    }
+  ],
+  "thumbnail": "previews/capa.jpg",
+  "zip": "dist/*.zip"
+}

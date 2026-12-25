@@ -16,18 +16,23 @@ foreach ( ga_home_slides() as $p ) {
 	$t     = ga_template( $p );
 	$image = $t['scenes'][0]['image'] ?? $t['thumbnail_id'];
 	if ( $image ) {
-		$ga_slides[] = $t + [ 'image' => $image ];
+		// Na tela em pé, a cena "Captura vertical" (webcam e jogo); sem ela, a primeira.
+		$capture     = array_search( ga_t( 'Captura vertical' ), array_column( $t['vertical'], 'title' ), true );
+		$ga_slides[] = $t + [ 'image' => $image, 'image_v' => $t['vertical'][ $capture ?: 0 ]['image'] ?? 0 ];
 	}
 }
+// Tablet à esquerda do monitor: a cena vertical de cada template, na mesma ordem (só se todos tiverem).
+$ga_phones = array_filter( array_column( $ga_slides, 'image_v' ) );
+$ga_phones = count( $ga_phones ) === count( $ga_slides ) ? $ga_phones : [];
 
-$ga_scene_count = array_sum( array_map( fn( $p ) => count( (array) get_post_meta( $p->ID, '_ga_scenes', true ) ), $ga_all ) );
+$ga_scene_count = array_sum( array_map( fn( $p ) => count( array_filter( (array) get_post_meta( $p->ID, '_ga_scenes', true ) ) ) + count( array_filter( (array) get_post_meta( $p->ID, '_ga_scenes_v', true ) ) ), $ga_all ) );
 $ga_downloads   = array_sum( array_map( fn( $p ) => (int) get_post_meta( $p->ID, '_ga_downloads', true ), $ga_all ) );
 ?>
 
 <!-- Hero ------------------------------------------------------------- -->
-<section class="relative overflow-hidden pb-20 pt-[calc(var(--header-h)+3rem)] md:pb-28 md:pt-[calc(var(--header-h)+5rem)] lg:flex lg:min-h-[100svh] lg:items-center lg:pb-16 lg:pt-[calc(var(--header-h)+2rem)]">
-	<div class="pointer-events-none absolute -right-40 -top-40 size-[44rem] rounded-full bg-signal/30 blur-[140px]" aria-hidden="true"></div>
-	<div class="pointer-events-none absolute -left-60 top-1/2 size-[30rem] rounded-full bg-live/10 blur-[120px]" aria-hidden="true"></div>
+<section data-lights class="relative overflow-hidden pb-20 pt-[calc(var(--header-h)+3rem)] md:pb-28 md:pt-[calc(var(--header-h)+5rem)] lg:flex lg:min-h-[100svh] lg:items-center lg:pb-16 lg:pt-[calc(var(--header-h)+2rem)]">
+	<div data-light="0.8" class="hero-light absolute -right-40 -top-40 size-[44rem] bg-signal/50 blur-[140px]" aria-hidden="true"></div>
+	<div data-light="0.35" class="hero-light absolute -left-60 top-1/2 size-[30rem] bg-live/[0.17] blur-[120px]" aria-hidden="true"></div>
 
 	<!-- Empilhado até lg; a partir dele, texto à esquerda e monitor à direita, cabendo na altura da tela. -->
 	<div class="wrap relative grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
@@ -79,10 +84,11 @@ $ga_downloads   = array_sum( array_map( fn( $p ) => (int) get_post_meta( $p->ID,
 
 		<div class="lg:col-span-7" data-reveal style="--delay:.15s">
 				<?php if ( $ga_slides ) : ?>
-					<div class="monitor" data-stage>
+					<div class="duo<?php echo $ga_phones ? ' duo--tablet' : ''; ?>" data-stage data-pairs="<?php echo esc_attr( wp_json_encode( array_keys( $ga_slides ) ) ); ?>">
+					<div class="monitor">
 						<div class="monitor__bar">
-							<span class="flex items-center gap-2"><span class="live-dot"></span> REC <span class="text-white" data-timecode>00:00:00</span></span>
-							<span class="hidden sm:block" data-stage-label><?php echo esc_html( $ga_slides[0]['title'] . ' · ' . $ga_slides[0]['resolution'] ); ?></span>
+							<span class="hidden items-center gap-2 sm:flex"><span class="live-dot"></span> REC <span class="text-white" data-timecode>00:00:00</span></span>
+							<span class="min-w-0 truncate max-sm:text-[9.5px] max-sm:tracking-normal" data-stage-label><?php echo esc_html( $ga_slides[0]['title'] . ' · ' . ga_template_resolution( $ga_slides[0] ) ); ?></span>
 							<span class="meters" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
 						</div>
 						<a href="<?php echo esc_url( $ga_slides[0]['url'] ); ?>" class="monitor__screen block" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: nome do template */ __( 'Ver o template %s', 'getalive' ), $ga_slides[0]['title'] ) ); ?>">
@@ -92,18 +98,30 @@ $ga_downloads   = array_sum( array_map( fn( $p ) => (int) get_post_meta( $p->ID,
 									/* translators: %s: nome do template */
 									'alt'        => sprintf( __( 'Template %s', 'getalive' ), $slide['title'] ),
 									'class'      => 0 === $i ? 'is-active' : '',
-									'data-title' => $slide['title'] . ' · ' . $slide['resolution'],
+									'data-title' => $slide['title'] . ' · ' . ga_template_resolution( $slide ),
 									'data-href'  => $slide['url'],
 								] + ( $i ? [ 'loading' => 'lazy' ] : [ 'loading' => false, 'fetchpriority' => 'high' ] ) );
 								echo ga_loop_video( $slide['video'] );
 								?>
 							<?php endforeach; ?>
 						</a>
-						<div class="scene-dock" role="tablist" aria-label="<?php esc_attr_e( 'Templates', 'getalive' ); ?>">
+						<div class="scene-dock scene-dock--center" role="tablist" aria-label="<?php esc_attr_e( 'Templates', 'getalive' ); ?>">
 							<?php foreach ( $ga_slides as $i => $slide ) : ?>
 								<button type="button" role="tab" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-scene="<?php echo (int) $i; ?>"><?php echo esc_html( $slide['title'] ); ?></button>
 							<?php endforeach; ?>
 						</div>
+					</div>
+					<?php
+					if ( $ga_phones ) {
+						get_template_part( 'template-parts/phone', null, [
+							'images' => $ga_phones,
+							'layout' => 'tablet',
+							'class'  => 'phone--tablet',
+							'tag'    => 'a',
+							'attr'   => 'href="' . esc_url( $ga_slides[0]['url'] ) . '" tabindex="-1" aria-hidden="true"',
+						] );
+					}
+					?>
 					</div>
 				<?php else : ?>
 					<div class="monitor">

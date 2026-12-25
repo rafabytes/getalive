@@ -1,7 +1,7 @@
 {
   "slug": "banana",
   "title": "Banana",
-  "source": "B:/obs-templates/banana",
+  "source": "A:/projetos/getalive/obs-templates/banana",
   "tagline": "O futuro é verde e amarelo: Pão de Açúcar com bondinho, cidade conectada e folhas de bananeira balançando.",
   "excerpt": "Overlays completos para live com o clima tropical do Brasil e a tecnologia nacional em destaque: amanhecer verde e amarelo, bondinho, placa de circuito com pulsos de dados, satélite e araras. Inclui chat, alertas com estrelas e painéis para a Twitch.",
   "version": "1.0",
@@ -13,6 +13,7 @@
   "platforms": ["twitch", "youtube", "kick"],
   "content": "<p class=\"lead\">O Brasil tropical e tecnológico numa live só: amanhecer verde e amarelo, Pão de Açúcar com o bondinho indo e voltando, uma cidade conectada e folhas de bananeira (com cacho e tudo) balançando nos cantos.</p>\n<p>O Banana é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo cenário animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte.</p>\n<p>O chão é uma placa de circuito com pulsos de dados correndo até a cidade, o satélite brasileiro cruza o céu, araras passam voando e vaga-lumes acendem no escuro. Nada é imagem: tudo é desenhado por código. Os alertas atravessam a tela numa faixa com filetes verde e amarelo, acendem estrelas, soltam confete (e chuva de dinheiro nas doações) e tocam uma vinheta de sintetizador.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar o horário do céu (amanhecer, dia ou noite com o Cruzeiro do Sul) e ajustar textos, agenda e meta no <code>config.js</code>.</p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Cenário animado: bondinho, cidade conectada, satélite, araras, vaga-lumes e folhas de bananeira",
     "Chão de placa de circuito com pulsos de dados correndo até a cidade",
     "Três céus: amanhecer, dia ou noite com o Cruzeiro do Sul",
@@ -32,11 +33,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Banana.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Banana.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Banana Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: tela de carregamento com contagem regressiva e dicas girando no canto." },

@@ -1,0 +1,130 @@
+{
+  "en": {
+    "tagline": "A neon highway at night and a glowing speedometer with your name on the dash, running for real.",
+    "excerpt": "Free animated OBS overlay pack that looks like a night racing game: a neon highway, palm trees, motel signs and a speedometer with a moving needle, rev counter and gear. Chat shows up on the car radio and alerts drop in as highway signs. Great with Euro Truck, GTA and racing games, and works with any stream.",
+    "content": "<p class='lead'>Start your engines! A wet road at night, headlights in the other lane, an arcade sun on the horizon and a huge speedometer with your name on it.</p>\n<p>The dash moves with the road: the needle climbs, the rev counter lights up and the gears change. The same scenery runs through <strong>Starting</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong>. In the <strong>Game</strong> scene your goal becomes a fuel gauge, and the bottom right corner stays clear for the in-game GPS.</p>\n<p>Twitch and Kick chat show up on the car radio, together if you use both. Alerts drop from above as highway signs, with sparks and an engine roar: the bigger the alert, the more gear shifts.</p>\n<p>The installer asks for <strong>your colors, your name and your socials</strong>. Keep the pink and cyan neon, go blue and red, or pick your own pair.</p>\n<p><small>Original theme, not affiliated with any game or brand. Everything is drawn in code.</small></p>",
+    "features": [
+      "Vertical version (1080×1920) for TikTok, Shorts and Reels: 7 portrait scenes in their own collection",
+      "Animated scenery: neon highway, palm trees, signs, headlights and wet asphalt",
+      "Speedometer with your name and a moving needle, rev counter and gear",
+      "Your own color pair: neon, blue and red, purple and orange or any other",
+      "Installer that asks for your colors, name and socials",
+      "Twitch and Kick chat on the car radio, together or separate",
+      "Highway sign alerts with sparks and an engine roar",
+      "Goal as a fuel gauge",
+      "Gameplay scene that keeps the GPS corner clear",
+      "Countdown that restarts every time the scene goes live",
+      "Works with StreamElements or an alert URL from another service",
+      "8 Twitch panels and an offline banner in two color versions",
+      "Light mode: lower FPS, still background or effects off"
+    ],
+    "requirements": [
+      "Windows 10 or 11",
+      "OBS Studio 30 or newer",
+      "Webcam (optional)",
+      "Twitch or Kick account for live chat (optional)"
+    ],
+    "install": [
+      "Extract the downloaded ZIP: right-click → Extract All…",
+      "Close OBS and double-click INSTALAR.exe. If Windows shows a warning, use INSTALAR.bat: it installs from the terminal, right in the extracted folder.",
+      "Choose the folder where the template will live, pick your colors, fill in your name and socials and click Instalar.",
+      "Open OBS and choose Scene Collection → Speedy.",
+      "In the Jogo (Game) scene, pick your webcam in the Câmera source.",
+      "For a vertical stream, choose Profile → getAlive Vertical and Scene Collection → Speedy Vertical."
+    ],
+    "scenes": [
+      {
+        "title": "Starting",
+        "desc": "Before the stream: countdown, tips and the speedometer with your name."
+      },
+      {
+        "title": "Game",
+        "desc": "Full-screen game, webcam in the corner with your goal as a fuel gauge, and a bar with your socials."
+      },
+      {
+        "title": "Just Chatting",
+        "desc": "Chatting: large webcam and the chat on the car radio."
+      },
+      {
+        "title": "React",
+        "desc": "Large video, webcam and the radio with chat on the side, plus your socials and goal below."
+      },
+      {
+        "title": "Be Right Back",
+        "desc": "Breaks: an \"away for\" timer that lights up a dash light every 2 minutes, plus chat."
+      },
+      {
+        "title": "Ending",
+        "desc": "End of the stream: a thank you and the schedule for the next one."
+      },
+      {
+        "title": "Blue and red",
+        "desc": "The same theme with another color pair: blue sky and red dash."
+      }
+    ]
+  },
+  "es": {
+    "tagline": "Una autopista de neón de noche y un velocímetro encendido con tu nombre en el tablero, en movimiento de verdad.",
+    "excerpt": "Plantilla animada para OBS con estilo de juego de carreras: autopista de neón, palmeras, carteles de motel y un velocímetro con aguja, cuentarrevoluciones y marcha en movimiento. El chat aparece en la radio del auto y las alertas bajan como un cartel de autopista. Va bien con Euro Truck, GTA y juegos de carreras, y sirve para cualquier directo.",
+    "content": "<p class='lead'>¡Enciendan sus motores! Una ruta mojada de noche, faros en el otro carril, un sol de arcade en el horizonte y un velocímetro enorme con tu nombre.</p>\n<p>El tablero se mueve con la ruta: la aguja sube, el cuentarrevoluciones se enciende y la marcha cambia. El mismo escenario acompaña <strong>Empezando</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong>. En la escena <strong>Juego</strong>, la meta es un medidor de combustible y la esquina inferior derecha queda libre para el GPS del juego.</p>\n<p>El chat de Twitch y el de Kick aparecen en la radio del auto, juntos si usas los dos. Las alertas bajan como un cartel de autopista, con chispas y rugido de motor: cuanto mayor la alerta, más cambios de marcha.</p>\n<p>El instalador pregunta <strong>los colores, tu nombre y tus redes</strong>. Puedes quedarte con el neón rosa y cian, ir de azul y rojo o armar otra dupla.</p>\n<p><small>Tema original, sin relación con ningún juego ni marca. Todo está dibujado con código.</small></p>",
+    "features": [
+      "Versión vertical (1080×1920) para TikTok, Shorts y Reels: 7 escenas en vertical, en su propia colección",
+      "Escenario animado: autopista de neón, palmeras, carteles, faros y asfalto mojado",
+      "Velocímetro con tu nombre, aguja, cuentarrevoluciones y marcha en movimiento",
+      "Dupla de colores a tu gusto: neón, azul y rojo, violeta y naranja u otra",
+      "Instalador que pregunta los colores, tu nombre y tus redes",
+      "Chat de Twitch y de Kick en la radio del auto, juntos o separados",
+      "Alertas en cartel de autopista, con chispas y rugido de motor",
+      "Meta como medidor de combustible",
+      "Escena Juego con la esquina del GPS libre",
+      "Cuenta regresiva que se reinicia cada vez que la escena sale al aire",
+      "Integración con StreamElements o URL de alertas de otro servicio",
+      "8 paneles para Twitch y banner offline en dos versiones de color",
+      "Modo liviano: menos FPS, fondo quieto o efectos apagados"
+    ],
+    "requirements": [
+      "Windows 10 u 11",
+      "OBS Studio 30 o más reciente",
+      "Webcam (opcional)",
+      "Cuenta de Twitch o de Kick para el chat en vivo (opcional)"
+    ],
+    "install": [
+      "Extrae el ZIP descargado: clic derecho → Extraer todo…",
+      "Cierra OBS y haz doble clic en INSTALAR.exe. Si Windows muestra un aviso, usa INSTALAR.bat: instala desde la terminal, en la misma carpeta extraída.",
+      "Elige la carpeta donde quedará la plantilla, elige los colores, escribe tu nombre y tus redes y haz clic en Instalar.",
+      "Abre OBS y elige Colección de escenas → Speedy.",
+      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera.",
+      "Para un directo en vertical, elige Perfil → getAlive Vertical y Colección de escenas → Speedy Vertical."
+    ],
+    "scenes": [
+      {
+        "title": "Empezando",
+        "desc": "Antes del directo: cuenta regresiva, consejos y el velocímetro con tu nombre."
+      },
+      {
+        "title": "Juego",
+        "desc": "Juego a pantalla completa, webcam en la esquina con la meta como medidor de combustible y una barra con tus redes."
+      },
+      {
+        "title": "Charla",
+        "desc": "Charla: webcam grande y el chat en la radio del auto."
+      },
+      {
+        "title": "React",
+        "desc": "Video grande, webcam y la radio con el chat al lado, y tus redes y la meta abajo."
+      },
+      {
+        "title": "Vuelvo enseguida",
+        "desc": "Pausas: cronómetro de ausencia que enciende una luz del tablero cada 2 minutos, y el chat."
+      },
+      {
+        "title": "Terminando",
+        "desc": "Fin del directo: agradecimiento y la agenda del próximo."
+      },
+      {
+        "title": "Azul y rojo",
+        "desc": "El mismo tema con otra dupla de colores: cielo azul y tablero rojo."
+      }
+    ]
+  }
+}

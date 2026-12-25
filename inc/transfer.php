@@ -114,6 +114,12 @@ function ga_transfer_export( array $ids ) {
 			}
 			$scenes[] = [ 'title' => $scene['title'] ?? '', 'desc' => $scene['desc'] ?? '', 'image' => $add_media( (int) ( $scene['image'] ?? 0 ) ) ];
 		}
+		$scenes_v = [];
+		foreach ( (array) get_post_meta( $post->ID, '_ga_scenes_v', true ) as $scene ) {
+			if ( is_array( $scene ) ) {
+				$scenes_v[] = [ 'title' => $scene['title'] ?? '', 'desc' => $scene['desc'] ?? '', 'image' => $add_media( (int) ( $scene['image'] ?? 0 ) ), 'pair' => (int) ( $scene['pair'] ?? 0 ) ];
+			}
+		}
 
 		$file   = null;
 		$stored = (string) get_post_meta( $post->ID, '_ga_file', true );
@@ -136,6 +142,7 @@ function ga_transfer_export( array $ids ) {
 			'thumbnail'    => $add_media( (int) get_post_thumbnail_id( $post ) ),
 			'video'        => $add_media( (int) get_post_meta( $post->ID, '_ga_video', true ) ),
 			'scenes'       => $scenes,
+			'scenes_v'     => $scenes_v,
 			'file'         => $file,
 		];
 	}
@@ -205,7 +212,7 @@ function ga_transfer_preview( array $data ): array {
 	foreach ( $data['templates'] as $t ) {
 		$slug     = sanitize_title( $t['slug'] ?? '' );
 		$existing = $slug ? get_page_by_path( $slug, OBJECT, 'ga_template' ) : null;
-		$refs     = array_filter( array_merge( [ $t['thumbnail'] ?? null, $t['video'] ?? null ], array_column( $t['scenes'] ?? [], 'image' ) ) );
+		$refs     = array_filter( array_merge( [ $t['thumbnail'] ?? null, $t['video'] ?? null ], array_column( $t['scenes'] ?? [], 'image' ), array_column( $t['scenes_v'] ?? [], 'image' ) ) );
 		$new_imgs = count( array_unique( array_filter( array_map( fn( $r ) => ga_transfer_find_media( $r['hash'] ?? '' ) ? null : ( $r['hash'] ?? $r['path'] ), $refs ) ) ) );
 
 		$zip_change = 'sem arquivo';
@@ -344,6 +351,17 @@ function ga_transfer_import_template( ZipArchive $zip, array $t ): array {
 		$scenes[] = [ 'title' => $scene['title'] ?? '', 'desc' => $scene['desc'] ?? '', 'image' => ga_transfer_media( $zip, $scene['image'] ?? null, $post_id, $log ) ];
 	}
 	update_post_meta( $post_id, '_ga_scenes', wp_slash( $scenes ) );
+
+	// Cenas verticais: pacote sem elas (ou de antes delas) tira as do template.
+	$scenes_v = [];
+	foreach ( $t['scenes_v'] ?? [] as $scene ) {
+		$scenes_v[] = [ 'title' => $scene['title'] ?? '', 'desc' => $scene['desc'] ?? '', 'image' => ga_transfer_media( $zip, $scene['image'] ?? null, $post_id, $log ), 'pair' => (int) ( $scene['pair'] ?? 0 ) ];
+	}
+	if ( $scenes_v ) {
+		update_post_meta( $post_id, '_ga_scenes_v', wp_slash( $scenes_v ) );
+	} else {
+		delete_post_meta( $post_id, '_ga_scenes_v' );
+	}
 
 	$thumb = ga_transfer_media( $zip, $t['thumbnail'] ?? null, $post_id, $log );
 	if ( $thumb ) {

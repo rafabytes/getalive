@@ -4,6 +4,7 @@
     "excerpt": "Free animated OBS overlay pack in pixel art vaporwave/synthwave style, with an animated neon city, chat, alerts with an 8-bit jingle and Twitch panels.",
     "content": "<p class='lead'>A pixel art neon city that never sleeps: three layers of buildings gliding at different speeds, flickering windows, flying cars and a pink grid floor rushing toward you.</p>\n<p>Vaporwave is a complete scene collection for OBS Studio. Every screen shares the same animated background, so switching between <strong>Starting</strong>, <strong>Game</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong> happens without a single cut in the scenery.</p>\n<p>Alerts show up on a pixel card with an explosion of little squares and play an 8-bit jingle generated on the fly. The Twitch chat goes straight on screen, no login needed, hiding bots and commands. And the pack also includes eight Twitch panels and a matching offline banner.</p>\n<p>Everything is customized in a single file, <code>config.js</code>: your name, your socials, the text on each screen, your schedule, the follower goal and the countdown minutes.</p>",
     "features": [
+      "Vertical version (1080×1920) for TikTok, Shorts and Reels: 7 portrait scenes in their own collection",
       "Pixel art city animated in three layers, rendered right inside OBS",
       "Countdown that restarts whenever the scene goes live",
       "“Away for” timer in the Be Right Back scene",
@@ -22,11 +23,12 @@
       "Twitch account for live chat (optional)"
     ],
     "install": [
-      "Extract the ZIP to a permanent folder, like Documents\\OBS Themes\\Vapo.",
-      "Close OBS and double-click INSTALAR.bat.",
+      "Extract the downloaded ZIP: right-click → Extract All…",
+      "Close OBS and double-click INSTALAR.exe. If Windows shows a warning, use INSTALAR.bat: it installs from the terminal, right in the extracted folder.",
+      "Choose the folder where the template will live, fill in your name and socials and click Instalar.",
       "Open OBS and choose Scene Collection → Vapo.",
       "In the Jogo (Game) scene, pick your webcam in the Câmera source.",
-      "Edit overlays\\config.js with your name, socials and Twitch channel."
+      "For a vertical stream, choose Profile → getAlive Vertical and Scene Collection → Vapo Vertical."
     ],
     "scenes": [
       { "title": "Starting", "desc": "Before the stream: a countdown that restarts every time you switch to this scene." },
@@ -42,6 +44,7 @@
     "excerpt": "Pack de overlays animados gratis para OBS al estilo vaporwave/synthwave en pixel art, con una ciudad de neón animada, chat, alertas con jingle 8-bit y paneles para Twitch.",
     "content": "<p class='lead'>Una ciudad de neón en pixel art que nunca duerme: tres capas de edificios deslizándose a distintas velocidades, ventanas parpadeando, autos voladores y el suelo cuadriculado rosa viniendo hacia ti.</p>\n<p>Vaporwave es una colección de escenas completa para OBS Studio. Todas las pantallas comparten el mismo fondo animado, así que la transición entre <strong>Empezando</strong>, <strong>Juego</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong> ocurre sin ningún corte en el escenario.</p>\n<p>Las alertas aparecen en una tarjeta de píxeles con una explosión de cuadraditos y suenan con un jingle 8-bit generado al momento. El chat de Twitch entra directo en pantalla, sin iniciar sesión, ocultando bots y comandos. Y el paquete también trae ocho paneles para Twitch y un banner offline en el mismo estilo.</p>\n<p>Todo se personaliza en un solo archivo, <code>config.js</code>: tu nombre, tus redes, los textos de cada pantalla, el horario, la meta de seguidores y los minutos de la cuenta regresiva.</p>",
     "features": [
+      "Versión vertical (1080×1920) para TikTok, Shorts y Reels: 7 escenas en vertical, en su propia colección",
       "Ciudad en pixel art animada en tres capas, generada dentro del propio OBS",
       "Cuenta regresiva que se reinicia cada vez que la escena sale al aire",
       "Cronómetro de “ausente hace” en la escena Vuelvo enseguida",
@@ -60,11 +63,12 @@
       "Cuenta de Twitch para el chat en vivo (opcional)"
     ],
     "install": [
-      "Extrae el ZIP en una carpeta fija, como Documentos\\Temas OBS\\Vapo.",
-      "Cierra OBS y haz doble clic en INSTALAR.bat.",
+      "Extrae el ZIP descargado: clic derecho → Extraer todo…",
+      "Cierra OBS y haz doble clic en INSTALAR.exe. Si Windows muestra un aviso, usa INSTALAR.bat: instala desde la terminal, en la misma carpeta extraída.",
+      "Elige la carpeta donde quedará la plantilla, escribe tu nombre y tus redes y haz clic en Instalar.",
       "Abre OBS y elige Colección de escenas → Vapo.",
       "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera.",
-      "Edita overlays\\config.js con tu nombre, tus redes y el canal de Twitch."
+      "Para un directo en vertical, elige Perfil → getAlive Vertical y Colección de escenas → Vapo Vertical."
     ],
     "scenes": [
       { "title": "Empezando", "desc": "Antes del stream: cuenta regresiva que se reinicia cada vez que entras en esta escena." },

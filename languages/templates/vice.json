@@ -4,6 +4,7 @@
     "excerpt": "Free animated OBS overlay pack inspired by the look revealed so far for GTA 6: Vice Beach at sunset, the glass skyline of Vice City, a bridge full of cars, a speedboat on the bay, art deco hotels with neon signs and “mission passed” style alerts with wanted stars. Includes starting soon, gameplay, BRB and ending screens, Twitch chat, alerts and panels.",
     "content": "<p class='lead'>Welcome to Leonida: late afternoon in Vice Beach, with the glass skyline of Vice City across the bay, the sun setting between skyscrapers and cranes, cars crossing the bridge, a speedboat leaving a wake on the water and pastel art deco hotels with neon signs along the boardwalk.</p>\n<p>Vice is a complete scene collection for OBS Studio, inspired by the look revealed so far for GTA 6. Every screen shares the same animated scenery, so switching between <strong>Starting</strong>, <strong>Game</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong> happens without a single cut. The on-screen texts travel through Vice City, Port Gellhorn, Ambrosia, Grassrise and the Leonida Keys.</p>\n<p>In the Game scene, the webcam takes the minimap's spot and the goal becomes the health bar. Alerts arrive “mission passed” style: the name shows up big in the gradient, wanted stars light up (1 for a follow, up to 5 for a raid), neon confetti bursts out and a synth jingle plays.</p>\n<p>The installer asks for <strong>your name and your username on each network</strong> and fills everything in. Afterwards, you can change the sky (Vice Beach sunset, neon Vice City night or beach day) in <code>config.js</code>.</p>\n<p><small>Fan-made theme, with no connection to Rockstar Games or Take-Two. It uses no official logos, fonts or artwork: the city, palm trees and ornaments are drawn in code.</small></p>",
     "features": [
+      "Vertical version (1080×1920) for TikTok, Shorts and Reels: 7 portrait scenes in their own collection",
       "Animated scenery: Vice City skyline, a bridge with traffic, a speedboat, art deco hotels with neon, waves on the sand, palm trees, pelicans and a plane",
       "Three skies: Vice Beach sunset, neon Vice City night or beach day",
       "Installer that asks for your name and socials and fills everything in",
@@ -23,37 +24,20 @@
       "Twitch account for live chat (optional)"
     ],
     "install": [
-      "Extract the ZIP to a permanent folder, like Documents\\OBS Themes\\Vice.",
-      "Close OBS and double-click INSTALAR.bat.",
-      "Enter your name and your usernames on each network (Enter skips the ones you don't use).",
+      "Extract the downloaded ZIP: right-click → Extract All…",
+      "Close OBS and double-click INSTALAR.exe. If Windows shows a warning, use INSTALAR.bat: it installs from the terminal, right in the extracted folder.",
+      "Choose the folder where the template will live, fill in your name and socials and click Instalar.",
       "Open OBS and choose Scene Collection → Vice.",
-      "In the Jogo (Game) scene, pick your webcam in the Câmera source."
+      "In the Jogo (Game) scene, pick your webcam in the Câmera source.",
+      "For a vertical stream, choose Profile → getAlive Vertical and Scene Collection → Vice Vertical."
     ],
     "scenes": [
-      {
-        "title": "Starting",
-        "desc": "Before the stream: a loading screen with a countdown and rotating tips in the corner."
-      },
-      {
-        "title": "Game",
-        "desc": "Full-screen game, webcam in the minimap's spot with the goal as a health bar, and your socials."
-      },
-      {
-        "title": "Just Chatting",
-        "desc": "Chatting: a big webcam and the chat on a phone beside it."
-      },
-      {
-        "title": "React",
-        "desc": "Big video, webcam and a phone with the chat beside it, with your socials and the goal below."
-      },
-      {
-        "title": "Be Right Back",
-        "desc": "Breaks: an “away for” timer that earns a wanted star every 2 minutes, plus the chat."
-      },
-      {
-        "title": "Ending",
-        "desc": "End of stream: a thank-you and the schedule for the next one."
-      }
+      { "title": "Starting", "desc": "Before the stream: a loading screen with a countdown and rotating tips in the corner." },
+      { "title": "Game", "desc": "Full-screen game, webcam in the minimap's spot with the goal as a health bar, and your socials." },
+      { "title": "Just Chatting", "desc": "Chatting: a big webcam and the chat on a phone beside it." },
+      { "title": "React", "desc": "Big video, webcam and a phone with the chat beside it, with your socials and the goal below." },
+      { "title": "Be Right Back", "desc": "Breaks: an “away for” timer that earns a wanted star every 2 minutes, plus the chat." },
+      { "title": "Ending", "desc": "End of stream: a thank-you and the schedule for the next one." }
     ]
   },
   "es": {
@@ -61,6 +45,7 @@
     "excerpt": "Pack de overlays animados gratis para OBS inspirados en el estilo ya mostrado de GTA 6: Vice Beach al atardecer, el skyline de cristal de Vice City, un puente lleno de autos, una lancha en la bahía, hoteles art déco con letreros de neón y alertas al estilo “misión cumplida” con estrellas de búsqueda. Incluye pantallas de inicio, juego, pausa y final, chat de Twitch, alertas y paneles.",
     "content": "<p class='lead'>Bienvenidos a Leonida: atardecer en Vice Beach, con el skyline de cristal de Vice City al otro lado de la bahía, el sol poniéndose entre rascacielos y grúas, autos cruzando el puente, una lancha dejando estela en el agua y hoteles art déco en tonos pastel con letreros de neón en el paseo.</p>\n<p>Vice es una colección de escenas completa para OBS Studio, inspirada en el estilo ya mostrado de GTA 6. Todas las pantallas comparten el mismo escenario animado, así que el paso entre <strong>Empezando</strong>, <strong>Juego</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong> ocurre sin ningún corte. Los textos recorren Vice City, Port Gellhorn, Ambrosia, Grassrise y los Leonida Keys.</p>\n<p>En la escena Juego, la webcam ocupa el lugar del minimapa y la meta se convierte en la barra de vida. Las alertas llegan al estilo “misión cumplida”: el nombre aparece en grande sobre el degradado, se encienden las estrellas de búsqueda (1 para un seguidor, hasta 5 para un raid), sale confeti de neón y suena una cortinilla de sintetizador.</p>\n<p>El instalador pregunta <strong>tu nombre y tu usuario en cada red</strong> y lo deja todo listo. Después puedes cambiar el cielo (atardecer en Vice Beach, Vice City de neón por la noche o día de playa) en <code>config.js</code>.</p>\n<p><small>Tema hecho por fans, sin relación con Rockstar Games ni Take-Two. No usa logos, fuentes ni artes oficiales: la ciudad, las palmeras y los adornos están dibujados con código.</small></p>",
     "features": [
+      "Versión vertical (1080×1920) para TikTok, Shorts y Reels: 7 escenas en vertical, en su propia colección",
       "Escenario animado: skyline de Vice City, puente con tráfico, lancha, hoteles art déco con neón, olas en la arena, palmeras, pelícanos y un avión",
       "Tres cielos: atardecer en Vice Beach, Vice City de neón por la noche o día de playa",
       "Instalador que pregunta tu nombre y tus redes y lo deja todo listo",
@@ -80,37 +65,20 @@
       "Cuenta de Twitch para el chat en vivo (opcional)"
     ],
     "install": [
-      "Extrae el ZIP en una carpeta fija, como Documentos\\Temas OBS\\Vice.",
-      "Cierra OBS y haz doble clic en INSTALAR.bat.",
-      "Responde tu nombre y tus usuarios en las redes (Enter salta las que no usas).",
+      "Extrae el ZIP descargado: clic derecho → Extraer todo…",
+      "Cierra OBS y haz doble clic en INSTALAR.exe. Si Windows muestra un aviso, usa INSTALAR.bat: instala desde la terminal, en la misma carpeta extraída.",
+      "Elige la carpeta donde quedará la plantilla, escribe tu nombre y tus redes y haz clic en Instalar.",
       "Abre OBS y elige Colección de escenas → Vice.",
-      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera."
+      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera.",
+      "Para un directo en vertical, elige Perfil → getAlive Vertical y Colección de escenas → Vice Vertical."
     ],
     "scenes": [
-      {
-        "title": "Empezando",
-        "desc": "Antes del stream: pantalla de carga con cuenta regresiva y consejos rotando en la esquina."
-      },
-      {
-        "title": "Juego",
-        "desc": "Juego a pantalla completa, webcam en el lugar del minimapa con la meta como barra de vida, y tus redes."
-      },
-      {
-        "title": "Charla",
-        "desc": "Charla: webcam grande y el chat en un celular al lado."
-      },
-      {
-        "title": "React",
-        "desc": "Video grande, webcam y un celular con el chat al lado, con tus redes y la meta abajo."
-      },
-      {
-        "title": "Vuelvo enseguida",
-        "desc": "Pausas: cronómetro de “ausente hace” que suma una estrella de búsqueda cada 2 minutos, y el chat."
-      },
-      {
-        "title": "Terminando",
-        "desc": "Fin del stream: agradecimiento y el horario del próximo."
-      }
+      { "title": "Empezando", "desc": "Antes del stream: pantalla de carga con cuenta regresiva y consejos rotando en la esquina." },
+      { "title": "Juego", "desc": "Juego a pantalla completa, webcam en el lugar del minimapa con la meta como barra de vida, y tus redes." },
+      { "title": "Charla", "desc": "Charla: webcam grande y el chat en un celular al lado." },
+      { "title": "React", "desc": "Video grande, webcam y un celular con el chat al lado, con tus redes y la meta abajo." },
+      { "title": "Vuelvo enseguida", "desc": "Pausas: cronómetro de “ausente hace” que suma una estrella de búsqueda cada 2 minutos, y el chat." },
+      { "title": "Terminando", "desc": "Fin del stream: agradecimiento y el horario del próximo." }
     ]
   }
 }

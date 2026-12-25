@@ -4,6 +4,7 @@
     "excerpt": "Free animated OBS overlay pack styled as a gamer room: monitor, PC with RGB fans, lit keyboard, hexagon shelves, neon art and LED strips all around the room. Pick a dark or light theme and LEDs in a single color or rainbow. Includes starting soon, gameplay, BRB and ending screens, Twitch chat, achievement-style alerts and panels.",
     "content": "<p class='lead'>Turn on the RGB: a gamer room with a full setup, a PC with colorful fans, a lit keyboard, hexagon shelves, neon art, a bed with underglow and LED strips running around the whole room.</p>\n<p>Gamer RGB is a complete scene collection for OBS Studio. Every screen shares the same animated background, so switching between <strong>Starting</strong>, <strong>Game</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong> happens without a single cut.</p>\n<p>You choose the <strong>theme</strong> (dark, with the room at night, or light, with a white setup) and the <strong>LED color</strong>: a single color or rainbow, with the colors cycling. Everything follows your choice: the room, the webcam frame, the chat on a vertical monitor, the alerts and the neon titles. Alerts drop in like an “achievement unlocked”, with a hexagon badge, the name in neon, LED hexagons lighting up (1 for a follow, up to 5 for a raid), sparks and a retro video game jingle.</p>\n<p>The installer asks for <strong>the theme, the LED color, your name and your username on each network</strong> and fills everything in. Afterwards, you can change all of it in <code>config.js</code>.</p>",
     "features": [
+      "Vertical version (1080×1920) for TikTok, Shorts and Reels: 7 portrait scenes in their own collection",
       "Animated gamer room background: spinning RGB fans, monitor screen, city in the window and dust in the light",
       "Two themes: dark (room at night) or light (white setup, daytime)",
       "LEDs in a single color or rainbow, with the colors cycling together across every source",
@@ -24,11 +25,12 @@
       "Twitch account for live chat (optional)"
     ],
     "install": [
-      "Extract the ZIP to a permanent folder, like Documents\\OBS Themes\\Gamer.",
-      "Close OBS and double-click INSTALAR.bat.",
-      "Pick the theme and LED color, then enter your name and your usernames on each network (Enter skips the ones you don't use).",
+      "Extract the downloaded ZIP: right-click → Extract All…",
+      "Close OBS and double-click INSTALAR.exe. If Windows shows a warning, use INSTALAR.bat: it installs from the terminal, right in the extracted folder.",
+      "Choose the folder, the theme and the LED color, fill in your name and socials and click Instalar.",
       "Open OBS and choose Scene Collection → Gamer.",
-      "In the Jogo (Game) scene, pick your webcam in the Câmera source."
+      "In the Jogo (Game) scene, pick your webcam in the Câmera source.",
+      "For a vertical stream, choose Profile → getAlive Vertical and Scene Collection → Gamer Vertical."
     ],
     "scenes": [
       { "title": "Starting", "desc": "Before the stream: a panel with a countdown, a spinning LED ring and “tips” in the corner." },
@@ -46,6 +48,7 @@
     "excerpt": "Pack de overlays animados gratis para OBS con estilo de cuarto gamer: monitor, PC con ventiladores RGB, teclado encendido, estantes hexagonales, cuadros de neón y tiras LED por todo el cuarto. Elige el tema oscuro o claro y los LEDs de un solo color o en rainbow. Incluye pantallas de inicio, juego, pausa y final, chat de Twitch, alertas de logro y paneles.",
     "content": "<p class='lead'>Enciende el RGB: un cuarto gamer con setup completo, un PC con ventiladores de colores, teclado encendido, estantes hexagonales, cuadros de neón, una cama con luz por debajo y tiras LED recorriendo todo el cuarto.</p>\n<p>Gamer RGB es una colección de escenas completa para OBS Studio. Todas las pantallas comparten el mismo fondo animado, así que el paso entre <strong>Empezando</strong>, <strong>Juego</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong> ocurre sin ningún corte.</p>\n<p>Tú eliges el <strong>tema</strong> (oscuro, con el cuarto de noche, o claro, con setup blanco) y el <strong>color de los LEDs</strong>: un solo color o rainbow, con los colores girando. Todo sigue tu elección: el cuarto, el marco de la webcam, el chat en un monitor vertical, las alertas y los títulos en neón. Las alertas bajan como un “logro desbloqueado”, con un emblema hexagonal, el nombre en neón, hexágonos LED encendiéndose (1 para un seguidor, hasta 5 para un raid), chispas y una melodía de videojuego retro.</p>\n<p>El instalador pregunta <strong>el tema, el color de los LEDs, tu nombre y tu usuario en cada red</strong> y lo deja todo listo. Después puedes cambiarlo todo en <code>config.js</code>.</p>",
     "features": [
+      "Versión vertical (1080×1920) para TikTok, Shorts y Reels: 7 escenas en vertical, en su propia colección",
       "Fondo animado de cuarto gamer: ventiladores RGB girando, pantalla del monitor, ciudad en la ventana y polvo en la luz",
       "Dos temas: oscuro (cuarto de noche) o claro (setup blanco, de día)",
       "LEDs de un solo color o en rainbow, con los colores girando juntos en todas las fuentes",
@@ -66,11 +69,12 @@
       "Cuenta de Twitch para el chat en vivo (opcional)"
     ],
     "install": [
-      "Extrae el ZIP en una carpeta fija, como Documentos\\Temas OBS\\Gamer.",
-      "Cierra OBS y haz doble clic en INSTALAR.bat.",
-      "Elige el tema y el color de los LEDs y responde tu nombre y tus usuarios en las redes (Enter salta las que no usas).",
+      "Extrae el ZIP descargado: clic derecho → Extraer todo…",
+      "Cierra OBS y haz doble clic en INSTALAR.exe. Si Windows muestra un aviso, usa INSTALAR.bat: instala desde la terminal, en la misma carpeta extraída.",
+      "Elige la carpeta, el tema y el color de los LEDs, escribe tu nombre y tus redes y haz clic en Instalar.",
       "Abre OBS y elige Colección de escenas → Gamer.",
-      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera."
+      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera.",
+      "Para un directo en vertical, elige Perfil → getAlive Vertical y Colección de escenas → Gamer Vertical."
     ],
     "scenes": [
       { "title": "Empezando", "desc": "Antes del stream: un panel con cuenta regresiva, un anillo LED girando y “consejos” en la esquina." },

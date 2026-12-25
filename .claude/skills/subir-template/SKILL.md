@@ -1,13 +1,13 @@
 ---
 name: subir-template
-description: Sobe um template de live (OBS) novo ou atualizado para o site getAlive, da pasta em B:/obs-templates até a produção. Use quando pedirem "sobe o template X", "publica o X", "atualiza o X no site" ou "coloca o X no ar".
+description: Sobe um template de live (OBS) novo ou atualizado para o site getAlive, da pasta em A:/projetos/getalive/obs-templates até a produção. Use quando pedirem "sobe o template X", "publica o X", "atualiza o X no site" ou "coloca o X no ar".
 ---
 
 # Subir um template para o getAlive
 
 Quem pede só diz o nome do template. Faça tudo, do começo ao fim, e no fim mostre os links.
 
-PHP: `A:/sites/xampp/php/php.exe` (rode a partir da pasta do tema). Templates de origem: `B:/obs-templates/<pasta>`.
+PHP: `A:/sites/xampp/php/php.exe` (rode a partir da pasta do tema). Templates de origem: `A:/projetos/getalive/obs-templates/<pasta>`.
 
 ## 1. Achar a pasta e o manifesto
 
@@ -17,9 +17,9 @@ PHP: `A:/sites/xampp/php/php.exe` (rode a partir da pasta do tema). Templates de
 ## 2. Conferir o ZIP e as imagens
 
 - O importador usa o ZIP mais recente de `dist/`. Se não houver ZIP, ou se algum arquivo de `overlays/`, `obs/`, `assets/`, `panels/` ou o `README.md` for mais novo que ele, gere de novo:
-  `powershell -ExecutionPolicy Bypass -File B:/obs-templates/<pasta>/tools/empacotar.ps1`
+  `powershell -ExecutionPolicy Bypass -File A:/projetos/getalive/obs-templates/<pasta>/tools/empacotar.ps1`
   Se ele abortar (token no `config.js`), pare e avise: não publique com dado pessoal.
-- As prévias ficam em `previews/` (1-comecando, 2-jogo, 3-conversa, 4-react, 5-ja-volto, 6-encerrando e extras). Se faltarem, gere com `bash _kit/fotos.sh <pasta> so-previas` dentro de `B:/obs-templates` (precisa do Chrome).
+- As prévias ficam em `previews/` (1-comecando, 2-jogo, 3-conversa, 4-react, 5-ja-volto, 6-encerrando e extras). Se faltarem, gere com `bash _kit/fotos.sh <pasta> so-previas` dentro de `A:/projetos/getalive/obs-templates` (precisa do Chrome).
 
 ## 3. Escrever o manifesto (só template novo, ou se o conteúdo mudou)
 

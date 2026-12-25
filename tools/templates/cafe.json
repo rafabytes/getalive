@@ -1,7 +1,7 @@
 {
   "slug": "cafe",
-  "title": "Cafe Cuties",
-  "source": "B:/obs-templates/cafe",
+  "title": "Kafe Kittens",
+  "source": "A:/projetos/getalive/obs-templates/cafe",
   "tagline": "Uma cafeteria kawaii em tons pastel: doces com carinha, gatinhos dormindo no balcão e webcam com um gatinho espiando.",
   "excerpt": "Overlays completos para live com cara de cafeteria kawaii: tons pastel de morango, matcha e baunilha, contorno de chocolate e cobertura escorrendo, títulos-adesivo fofos, dois gatinhos dormindo no balcão e coraçõezinhos subindo pela tela. Inclui chat e painéis para a Twitch.",
   "version": "1.0",
@@ -11,8 +11,9 @@
   "featured": true,
   "styles": ["Kawaii", "Pastel", "Colorido"],
   "platforms": ["twitch", "youtube", "kick"],
-  "content": "<p class=\"lead\">Pega sua xícara: uma cafeteria fofinha em tons pastel, com potinhos de carinha nas prateleiras, luminárias balançando, bandeirinhas e um balcão cheio de doces, onde dois gatinhos, um caramelo e um cinzinha, dormem mexendo o rabo.</p>\n<p>O Cafe Cuties é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte.</p>\n<p>Os cartões parecem biscoitos com contorno de chocolate e cobertura de morango escorrendo, a webcam tem um gatinho espiando por cima e um lacinho no canto, e o chat aparece num celular de capinha rosa com orelhas de gato, em balõezinhos pastel. Os alertas pulam no alto da tela com um gatinho em cima: o nome grandão em letra-adesivo, os coraçõezinhos acendendo (1 para seguidor, até 5 para raid), corações e brilhinhos voando e um sininho de caixinha de música.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar o visual (morango, matcha ou noite, com lua na janela e luzinhas acesas) no <code>config.js</code>.</p>",
+  "content": "<p class=\"lead\">Pega sua xícara: uma cafeteria fofinha em tons pastel, com potinhos de carinha nas prateleiras, luminárias balançando, bandeirinhas e um balcão cheio de doces, onde dois gatinhos, um caramelo e um cinzinha, dormem mexendo o rabo.</p>\n<p>O Kafe Kittens é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte.</p>\n<p>Os cartões parecem biscoitos com contorno de chocolate e cobertura de morango escorrendo, a webcam tem um gatinho espiando por cima e um lacinho no canto, e o chat aparece num celular de capinha rosa com orelhas de gato, em balõezinhos pastel. Os alertas pulam no alto da tela com um gatinho em cima: o nome grandão em letra-adesivo, os coraçõezinhos acendendo (1 para seguidor, até 5 para raid), corações e brilhinhos voando e um sininho de caixinha de música.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar o visual (morango, matcha ou noite, com lua na janela e luzinhas acesas) no <code>config.js</code>.</p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Fundo animado de cafeteria kawaii: gatinhos dormindo, xícara soltando vapor, bandeirinhas e corações subindo",
     "Três visuais: morango (parede rosa), matcha (parede verdinha) ou noite (lua na janela e luzinhas acesas)",
     "Instalador que pergunta seu nome e suas redes e já preenche tudo",
@@ -32,11 +33,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Cafe.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
-    "Abra o OBS e escolha Coleção de cenas → Cafe.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
+    "Abra o OBS e escolha Coleção de cenas → Kafe Kittens.",
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Kafe Kittens Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: cartão com contagem regressiva, uma rosquinha girando e \"dicas\" no canto." },

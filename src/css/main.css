@@ -491,6 +491,10 @@
     scrollbar-width: none;
   }
 
+  /* Centralizado com margem automática: se as abas não couberem, a rolagem ainda chega na primeira. */
+  .scene-dock--center button:first-child { margin-left: auto; }
+  .scene-dock--center button:last-child { margin-right: auto; }
+
   .scene-dock button {
     @apply flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-400 transition hover:bg-white/5 hover:text-white;
   }
@@ -516,6 +520,221 @@
   .meters span:nth-child(3) { animation-delay: -0.6s; background: theme('colors.signal.400'); }
   .meters span:nth-child(4) { animation-delay: -0.15s; }
   .meters span:nth-child(5) { animation-delay: -0.45s; background: theme('colors.live'); }
+
+  /* Celular com a versão vertical --------------------------------------- */
+
+  .phone {
+    @apply block shrink-0 rounded-[1.1em] bg-ink-950 p-[0.22em] shadow-[0_24px_60px_-12px_rgb(0_0_0/0.75)] ring-1 ring-white/25;
+    font-size: clamp(12px, 1.5vw, 20px);
+  }
+
+  .phone__screen {
+    @apply relative block aspect-[9/16] overflow-hidden rounded-[0.9em] bg-ink-800;
+  }
+
+  .phone__screen img {
+    @apply absolute inset-0 size-full object-cover transition-opacity duration-700 ease-expo;
+  }
+
+  .phone__screen img:not(.is-active) {
+    opacity: 0;
+  }
+
+  /* Monitor com o celular um pouco à frente, saindo pela direita. */
+  .duo {
+    @apply relative;
+  }
+
+  .duo--phone {
+    padding-right: 8.5%;
+  }
+
+  .phone--front {
+    @apply absolute right-0 z-10 transition-transform duration-500 ease-expo hover:-translate-y-1;
+    bottom: 4.4rem; /* acima da faixa de cenas */
+    width: 22%;
+  }
+
+  /* Luzes de fundo do topo da home: seguem o mouse (modules/lights.js) e crescem com o mouse nas telas. */
+  .hero-light {
+    @apply pointer-events-none rounded-full;
+    transition: opacity 1.4s ease-out, scale 1.8s ease-out;
+    opacity: 0.6;
+    will-change: translate, scale, opacity;
+  }
+
+  [data-lights] .monitor {
+    transition: box-shadow 1.4s ease-out;
+  }
+
+  @media (hover: hover) {
+    [data-lights]:has(.monitor:hover, .phone--tablet:hover) .hero-light {
+      opacity: 1;
+      scale: 1.2;
+    }
+
+    [data-lights]:has(.monitor:hover, .phone--tablet:hover) .monitor {
+      box-shadow: 0 40px 140px -20px rgba(124, 58, 255, 0.8);
+    }
+  }
+
+  /* Topo da home: tablet à esquerda do monitor, maior e um pouco mais abaixo que ele. */
+  .duo--tablet {
+    padding-left: 27%; /* o tablet só encosta no monitor: não cobre os botões de rede do canto */
+    margin-bottom: 2.75rem; /* o que o tablet passa da base do monitor */
+  }
+
+  .phone--tablet {
+    @apply absolute left-0 z-10 rounded-[1.1em] p-[0.5em];
+    bottom: -2.75rem;
+    width: 29%;
+  }
+
+  .phone--tablet .phone__screen {
+    @apply rounded-[0.6em];
+  }
+
+  /* Recorte da câmera: ocupa até 2,7% do alto da tela; a webcam de exemplo (_kit/captura-exemplo.sh) deixa essa faixa livre. */
+  .phone--tablet .phone__screen::after {
+    content: '';
+    @apply absolute left-1/2 top-[0.9%] z-10 h-[1.8%] w-[13%] -translate-x-1/2 rounded-full bg-black;
+    background-image: radial-gradient(circle at 84% 50%, #2b3350 0 9%, transparent 10%);
+  }
+
+  /* As abas ficam no centro do espaço livre ao lado do tablet. */
+  .duo--tablet .scene-dock {
+    padding-left: 4%;
+  }
+
+  .phone--card {
+    @apply pointer-events-none absolute -bottom-3 -right-2 z-10 transition-transform duration-500 ease-expo;
+    width: 23.5%;
+  }
+
+  .tcard:hover .phone--card {
+    transform: translateY(-4px);
+  }
+
+  /* As barrinhas de progresso do card param antes do celular. */
+  [data-pairs] .tcard__progress,
+  .tcard__media:has(+ .phone--card) .tcard__progress {
+    right: 25%;
+  }
+
+  /* Palco em pé: celular da vez no centro, vizinhos menores dos lados. */
+  .stage-v {
+    @apply relative aspect-[4/5] w-full select-none overflow-hidden sm:aspect-[4/3];
+    max-height: max(26rem, calc(100svh - 13rem)); /* cabe na tela junto com a barra e a faixa de cenas */
+    background: radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 75%), theme('colors.ink.950');
+  }
+
+  .stage-v .phone {
+    @apply absolute left-1/2 top-1/2 transition duration-700 ease-expo;
+    height: 92%;
+    transform: translate(calc(-50% + var(--drag, 0px)), -50%);
+    -webkit-touch-callout: none;
+  }
+
+  .stage-v .phone__screen {
+    @apply h-full;
+  }
+
+  .stage-v .phone[data-pos='on'] {
+    @apply z-20 cursor-zoom-in;
+  }
+
+  .stage-v .phone:not([data-pos='on']) {
+    @apply z-10 cursor-pointer opacity-55 hover:opacity-90;
+    transform: translate(calc(-50% + var(--x, 0%) + var(--drag, 0px)), -50%) scale(0.76);
+  }
+
+  .stage-v.is-dragging .phone { transition: none; }
+
+  .stage-v .phone[data-pos='prev'] { --x: -98%; }
+  .stage-v .phone[data-pos='next'] { --x: 98%; }
+
+  .stage-v .phone[data-pos='off'] {
+    @apply pointer-events-none z-0 opacity-0;
+  }
+
+  /* Arrastar para trocar de cena (stage.js). O arrasto de lado é nosso; o de cima para baixo rola a página. */
+  .stage-v.is-swipe,
+  .is-swipe .monitor__screen,
+  .is-swipe .phone {
+    @apply select-none;
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+  }
+
+  .is-dragging,
+  .is-dragging button {
+    cursor: grabbing;
+  }
+
+  /* Monitor e celular da frente: a tela da vez sai com o gesto (--slide) e a vizinha entra pelo outro lado (--side). */
+  .is-sliding :is(.monitor__screen, .phone__screen) :is(img, .ga-loop) {
+    transition: none;
+  }
+
+  .is-sliding.is-settling :is(.monitor__screen, .phone__screen) :is(img, .ga-loop) {
+    transition: transform 0.3s ease-out;
+  }
+
+  .is-sliding :is(.monitor__screen, .phone:not(.is-still) .phone__screen) :is(img.is-active, .is-active + .ga-loop) {
+    transform: translateX(calc(var(--slide, 0) * 100%));
+  }
+
+  .is-sliding :is(.monitor__screen, .phone__screen) img.is-near {
+    opacity: 1;
+    transform: translateX(calc((var(--side, 0) + var(--slide, 0)) * 100%));
+  }
+
+  /* Escolha de orientação (listagem e página do template) ------------- */
+
+  .orient-switch {
+    @apply inline-flex shrink-0 items-center gap-0.5 rounded-full border border-white/10 bg-ink-900 p-1;
+  }
+
+  .orient-switch button {
+    @apply inline-flex h-9 items-center gap-2 rounded-full px-3 font-sans text-[13px] normal-case tracking-normal text-ink-300 transition hover:text-white sm:px-4;
+  }
+
+  .orient-switch button[aria-pressed='true'] {
+    @apply bg-white text-ink-950;
+  }
+
+  .monitor__bar .orient-switch {
+    @apply -my-1 border-0 bg-white/[0.06];
+  }
+
+  .monitor__bar .orient-switch button {
+    @apply h-8 px-3 text-xs sm:h-7;
+  }
+
+  /* No celular a barra só comporta os ícones; o nome continua para leitores de tela. */
+  .monitor__bar .orient-switch button span {
+    @apply max-sm:sr-only;
+  }
+
+  /* Página do template: cada painel diz em quais opções aparece (data-orient-panel="both h"). */
+  [data-orient='both'] [data-orient-panel]:not([data-orient-panel~='both']),
+  [data-orient='h'] [data-orient-panel]:not([data-orient-panel~='h']),
+  [data-orient='v'] [data-orient-panel]:not([data-orient-panel~='v']) {
+    display: none;
+  }
+
+  [data-orient='both'] .scenes-v {
+    @apply mt-14;
+  }
+
+  /* Só a horizontal: o monitor ocupa a largura toda, sem o celular na frente. */
+  [data-orient='h'] .duo--phone {
+    padding-right: 0;
+  }
+
+  [data-orient='h'] .phone--front {
+    display: none;
+  }
 
   /* Barra de busca dos templates ------------------------------------- */
 
@@ -608,6 +827,24 @@
   .tcard__title {
     @apply font-display text-2xl font-semibold tracking-tight text-white;
     font-variation-settings: 'wdth' 85;
+  }
+
+  /* Card em pé: só a versão vertical, em mais colunas. */
+  .tcards-v {
+    @apply grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5;
+  }
+
+  .tcard--v .tcard__media {
+    @apply aspect-[9/16];
+  }
+
+  .tcard--v .tcard__title {
+    @apply text-xl;
+  }
+
+  .tcard--v .tcard__text,
+  .tcard--v .tcard__go {
+    display: none;
   }
 
   /* Botão de favorito ------------------------------------------------- */

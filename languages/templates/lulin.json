@@ -4,6 +4,7 @@
     "excerpt": "Free animated OBS overlay pack with a retro tech vibe, a tribute to the Brazilian channel Tecnologia e Classe: a Windows 98 desktop, embossed gray windows, WordArt titles and the assistant wizard waving his wand. Includes starting soon, gameplay, BRB and ending screens, Twitch chat, alerts and panels.",
     "content": "<p class='lead'>Looks like you got here early! A Windows 98 desktop with icons and a taskbar, embossed gray windows, WordArt titles, Comic Sans and an assistant wizard with a gray beard and a red hat and robe covered in stars.</p>\n<p>Lulin is a complete scene collection for OBS Studio, a tribute to the Brazilian channel Tecnologia e Classe. Every screen shares the same desktop, so switching between <strong>Starting</strong>, <strong>Game</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong> happens without a single cut. The Start button has a red star and the taskbar clock is real.</p>\n<p>In the alerts, the wizard pops up in a yellow balloon like the Office 97 assistant: the name comes in WordArt, red stars light up, sparkles fly from the wand (and it rains money on donations) and the “Valeu!” (“Thanks!”) and “Mais uma!” (“One more!”) buttons show up. The Twitch chat comes in a messenger window in the “so-and-so says:” style.</p>\n<p>The installer asks for <strong>your name and your username on each network</strong> and fills everything in. Afterwards, you can change the desktop (classic teal, Windows 95 sky or a starfield screensaver) in <code>config.js</code>.</p>\n<p><small>Fan and humor theme, with no connection to Microsoft or the channel it pays tribute to. It uses no official logos or artwork: the wizard, icons and windows are drawn in code.</small></p>",
     "features": [
+      "Vertical version (1080×1920) for TikTok, Shorts and Reels: 7 portrait scenes in their own collection",
       "Windows 98 desktop with icons, taskbar and a real clock",
       "Animated assistant wizard who blinks and waves his wand",
       "Three backgrounds: classic teal, Windows 95 sky or a starfield screensaver",
@@ -23,11 +24,12 @@
       "Twitch account for live chat (optional)"
     ],
     "install": [
-      "Extract the ZIP to a permanent folder, like Documents\\OBS Themes\\Lulizard.",
-      "Close OBS and double-click INSTALAR.bat.",
-      "Enter your name and your usernames on each network (Enter skips the ones you don't use).",
+      "Extract the downloaded ZIP: right-click → Extract All…",
+      "Close OBS and double-click INSTALAR.exe. If Windows shows a warning, use INSTALAR.bat: it installs from the terminal, right in the extracted folder.",
+      "Choose the folder where the template will live, fill in your name and socials and click Instalar.",
       "Open OBS and choose Scene Collection → Lulizard.",
-      "In the Jogo (Game) scene, pick your webcam in the Câmera source."
+      "In the Jogo (Game) scene, pick your webcam in the Câmera source.",
+      "For a vertical stream, choose Profile → getAlive Vertical and Scene Collection → Lulizard Vertical."
     ],
     "scenes": [
       { "title": "Starting", "desc": "Before the stream: a countdown window and the wizard giving tips in the corner." },
@@ -43,6 +45,7 @@
     "excerpt": "Pack de overlays animados gratis para OBS con aire de tecnología retro, en homenaje al canal brasileño Tecnologia e Classe: escritorio de Windows 98, ventanas grises en relieve, títulos en WordArt y el mago asistente agitando la varita. Incluye pantallas de inicio, juego, pausa y final, chat de Twitch, alertas y paneles.",
     "content": "<p class='lead'>¡Parece que llegaste temprano! Escritorio de Windows 98 con íconos y barra de tareas, ventanas grises en relieve, títulos en WordArt, Comic Sans y un mago asistente de barba canosa, con sombrero y manto rojos llenos de estrellas.</p>\n<p>Lulin es una colección de escenas completa para OBS Studio, en homenaje al canal brasileño Tecnologia e Classe. Todas las pantallas comparten el mismo escritorio, así que el paso entre <strong>Empezando</strong>, <strong>Juego</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong> ocurre sin ningún corte. El botón Inicio tiene una estrella roja y el reloj de la barra de tareas es de verdad.</p>\n<p>En las alertas, el mago aparece en un globo amarillo como el asistente de Office 97: el nombre llega en WordArt, se encienden las estrellas rojas, salen chispitas de la varita (y llueve dinero en las donaciones) y aparecen los botones “Valeu!” (“¡Gracias!”) y “Mais uma!” (“¡Otra más!”). El chat de Twitch entra en una ventana de mensajería al estilo “fulano dice:”.</p>\n<p>El instalador pregunta <strong>tu nombre y tu usuario en cada red</strong> y lo deja todo listo. Después puedes cambiar el escritorio (verde azulado clásico, cielo de Windows 95 o protector de pantalla de estrellas) en <code>config.js</code>.</p>\n<p><small>Tema de fan y de humor, sin relación con Microsoft ni con el canal homenajeado. No usa logos ni artes oficiales: el mago, los íconos y las ventanas están dibujados con código.</small></p>",
     "features": [
+      "Versión vertical (1080×1920) para TikTok, Shorts y Reels: 7 escenas en vertical, en su propia colección",
       "Escritorio de Windows 98 con íconos, barra de tareas y reloj de verdad",
       "Mago asistente animado que parpadea y agita la varita",
       "Tres fondos: verde azulado clásico, cielo de Windows 95 o protector de pantalla de estrellas",
@@ -62,11 +65,12 @@
       "Cuenta de Twitch para el chat en vivo (opcional)"
     ],
     "install": [
-      "Extrae el ZIP en una carpeta fija, como Documentos\\Temas OBS\\Lulizard.",
-      "Cierra OBS y haz doble clic en INSTALAR.bat.",
-      "Responde tu nombre y tus usuarios en las redes (Enter salta las que no usas).",
+      "Extrae el ZIP descargado: clic derecho → Extraer todo…",
+      "Cierra OBS y haz doble clic en INSTALAR.exe. Si Windows muestra un aviso, usa INSTALAR.bat: instala desde la terminal, en la misma carpeta extraída.",
+      "Elige la carpeta donde quedará la plantilla, escribe tu nombre y tus redes y haz clic en Instalar.",
       "Abre OBS y elige Colección de escenas → Lulizard.",
-      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera."
+      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera.",
+      "Para un directo en vertical, elige Perfil → getAlive Vertical y Colección de escenas → Lulizard Vertical."
     ],
     "scenes": [
       { "title": "Empezando", "desc": "Antes del stream: ventana de cuenta regresiva y el mago dando consejos en la esquina." },

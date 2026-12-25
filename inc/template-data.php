@@ -9,6 +9,21 @@ function ga_lines( $text ): array {
 	return array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $text ) ) ) );
 }
 
+/**
+ * As cenas da versão vertical são as mesmas em todos os templates: [arquivo em previews/vertical, título, descrição, par].
+ * "par" é a posição da cena horizontal que aparece junto dela (o celular na frente do monitor).
+ * Título e descrição passam por ga_t(), então a tradução fica no dicionário do tema.
+ */
+const GA_VERTICAL_SCENES = [
+	[ '1-comecando', 'Começando', 'Antes da live: contagem regressiva e suas redes na tela em pé.', 0 ],
+	[ '2-captura-horizontal', 'Captura horizontal', 'Jogo ou vídeo deitado: webcam e captura em 16:9, uma em cima da outra, e o chat embaixo.', 1 ],
+	[ '3-captura-vertical', 'Captura vertical', 'Jogo em pé: webcam em 16:9 no alto, a captura no resto da tela e o chat por cima dela.', 3 ],
+	[ '4-conversa-horizontal', 'Conversa horizontal', 'Bate-papo com a webcam em 16:9 no alto e o chat grande embaixo.', 2 ],
+	[ '5-conversa-vertical', 'Conversa vertical', 'Bate-papo com a webcam mais alta e o chat embaixo.', 2 ],
+	[ '6-ja-volto', 'Já volto', 'Pausas: cronômetro de ausência e o chat na tela.', 4 ],
+	[ '7-encerrando', 'Encerrando', 'Fim da live: agradecimento e a agenda da próxima.', 5 ],
+];
+
 function ga_template( $post = null ): array {
 	$post = get_post( $post );
 	if ( ! $post ) {
@@ -37,6 +52,19 @@ function ga_template( $post = null ): array {
 		}
 	}
 
+	// Versão vertical (vazio nos templates que não têm).
+	$vertical = array_values( array_filter( (array) get_post_meta( $id, '_ga_scenes_v', true ), fn( $s ) => ! empty( $s['title'] ) && ! empty( $s['image'] ) ) );
+	foreach ( $vertical as &$scene ) {
+		$scene = [
+			'title' => ga_t( $scene['title'] ),
+			'desc'  => ga_t( $scene['desc'] ?? '' ),
+			'image' => (int) $scene['image'],
+			'src'   => wp_get_attachment_image_url( (int) $scene['image'], 'full' ),
+			'pair'  => (int) ( $scene['pair'] ?? 0 ),
+		];
+	}
+	unset( $scene );
+
 	return [
 		'id'           => $id,
 		'title'        => get_the_title( $post ),
@@ -50,6 +78,7 @@ function ga_template( $post = null ): array {
 		'requirements' => $i18n['requirements'] ?? ga_lines( get_post_meta( $id, '_ga_requirements', true ) ),
 		'install'      => $i18n['install'] ?? ga_lines( get_post_meta( $id, '_ga_install', true ) ),
 		'scenes'       => $scenes,
+		'vertical'     => $vertical,
 		'accent'       => sanitize_hex_color( get_post_meta( $id, '_ga_accent', true ) ) ?: '#7c3aff',
 		'featured'     => (bool) get_post_meta( $id, '_ga_featured', true ),
 		'downloads'    => (int) get_post_meta( $id, '_ga_downloads', true ),
@@ -78,6 +107,33 @@ function ga_template_images( array $t ): array {
 }
 
 /**
+ * Para cada imagem horizontal do card ou do palco, a posição da cena vertical que aparece junto (0 se não tiver par).
+ *
+ * @param int[] $images IDs de anexo, na ordem em que aparecem.
+ * @return int[]
+ */
+function ga_template_pairs( array $t, array $images ): array {
+	$scene_of = array_flip( array_reverse( array_column( $t['scenes'], 'image' ), true ) );
+	return array_map( function ( $image ) use ( $t, $scene_of ) {
+		$found = array_search( $scene_of[ $image ] ?? 0, array_column( $t['vertical'], 'pair' ), true );
+		return $found ?: 0;
+	}, array_values( $images ) );
+}
+
+/** Template feito só para a live em pé (ex.: live de vendas): tem cenas verticais e nenhuma horizontal. */
+function ga_vertical_only( array $t ): bool {
+	return $t['vertical'] && ! $t['scenes'];
+}
+
+/** Resolução para mostrar: com a versão vertical, as duas. */
+function ga_template_resolution( array $t ): string {
+	if ( ga_vertical_only( $t ) ) {
+		return '1080×1920';
+	}
+	return $t['vertical'] ? $t['resolution'] . ' + 1080×1920' : $t['resolution'];
+}
+
+/**
  * Largura exibida de cada layout, para o atributo sizes do srcset.
  * O card também é usado no React (TemplateCard.jsx): mantenha os dois iguais.
  */
@@ -88,6 +144,12 @@ const GA_IMAGE_SIZES = [
 	'card'  => '(min-width: 1280px) 432px, (min-width: 768px) 50vw, 100vw',
 	'auth'  => '(min-width: 1850px) 720px, (min-width: 1024px) 39vw, 1px',
 	'row'   => '(min-width: 640px) 160px, 100vw',
+	// Cenas verticais: celular na frente do monitor, celular na frente do card, palco em pé e grade de cenas.
+	'phone'      => '(min-width: 1440px) 200px, 23vw',
+	'tablet'     => '(min-width: 1440px) 260px, (min-width: 1024px) 18vw, 32vw',
+	'phone-card' => '(min-width: 1280px) 110px, (min-width: 768px) 13vw, 25vw',
+	'stage-v'    => '(min-width: 1024px) 320px, 60vw',
+	'scene-v'    => '(min-width: 1440px) 320px, (min-width: 1024px) 23vw, 46vw',
 ];
 
 /**
@@ -118,7 +180,8 @@ function ga_loop_video( string $url ): string {
  * Dados enxutos para os componentes React (listagem e favoritos).
  */
 function ga_template_card_data( $post ): array {
-	$t = ga_template( $post );
+	$t      = ga_template( $post );
+	$images = ga_template_images( $t );
 	return [
 		'id'        => $t['id'],
 		'title'     => $t['title'],
@@ -127,7 +190,12 @@ function ga_template_card_data( $post ): array {
 		'images'    => array_map( fn( $img ) => [
 			'src'    => wp_get_attachment_image_url( $img, 'ga-card' ),
 			'srcset' => wp_get_attachment_image_srcset( $img, 'ga-card' ) ?: '',
-		], ga_template_images( $t ) ),
+		], $images ),
+		'vertical'  => array_map( fn( $s ) => [
+			'src'    => wp_get_attachment_image_url( $s['image'], 'ga-v' ),
+			'srcset' => wp_get_attachment_image_srcset( $s['image'], 'ga-v' ) ?: '',
+		], $t['vertical'] ),
+		'pairs'     => $t['vertical'] ? ga_template_pairs( $t, $images ) : [],
 		'styles'    => $t['styles'],
 		'scenes'    => count( $t['scenes'] ),
 		'platforms' => $t['platforms'],

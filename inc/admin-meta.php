@@ -28,6 +28,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 add_action( 'add_meta_boxes_ga_template', function () {
 	add_meta_box( 'ga_details', 'Detalhes do template', 'ga_metabox_details', 'ga_template', 'normal', 'high' );
 	add_meta_box( 'ga_scenes', 'Cenas', 'ga_metabox_scenes', 'ga_template', 'normal', 'high' );
+	add_meta_box( 'ga_scenes_v', 'Cenas verticais', 'ga_metabox_scenes', 'ga_template', 'normal', 'high', [ 'vertical' => true ] );
 	add_meta_box( 'ga_file', 'Arquivo para download', 'ga_metabox_file', 'ga_template', 'side', 'high' );
 	add_meta_box( 'ga_sale', 'Venda (premium)', 'ga_metabox_sale', 'ga_template', 'side', 'default' );
 } );
@@ -83,21 +84,29 @@ function ga_metabox_details( WP_Post $post ): void {
 	<?php
 }
 
-function ga_metabox_scenes( WP_Post $post ): void {
-	$scenes = array_values( (array) get_post_meta( $post->ID, '_ga_scenes', true ) );
+/** Cenas horizontais ou, com $box['args']['vertical'], as verticais (que têm também a cena horizontal que aparece junto). */
+function ga_metabox_scenes( WP_Post $post, array $box = [] ): void {
+	$name   = empty( $box['args']['vertical'] ) ? 'ga_scenes' : 'ga_scenes_v';
+	$scenes = array_values( array_filter( (array) get_post_meta( $post->ID, "_{$name}", true ), 'is_array' ) );
 	?>
-	<p class="description">Cada cena aparece na galeria e na lista de cenas da página do template. Arraste para reordenar.</p>
+	<div class="ga-scenes-box">
+	<?php if ( 'ga_scenes' === $name ) : ?>
+		<p class="description">Cada cena aparece na galeria e na lista de cenas da página do template. Arraste para reordenar.</p>
+	<?php else : ?>
+		<p class="description">Prévias em 1080×1920, mostradas no celular na frente do monitor. Vazio: o template aparece só na horizontal.</p>
+	<?php endif; ?>
 	<ol class="ga-scenes" data-next="<?php echo esc_attr( count( $scenes ) ); ?>">
 		<?php foreach ( $scenes as $i => $scene ) : ?>
-			<?php ga_scene_row( $i, $scene ); ?>
+			<?php ga_scene_row( $i, $scene, $name ); ?>
 		<?php endforeach; ?>
 	</ol>
-	<script type="text/html" id="tmpl-ga-scene"><?php ga_scene_row( '__i__', [] ); ?></script>
+	<script type="text/html" class="tmpl-ga-scene"><?php ga_scene_row( '__i__', [], $name ); ?></script>
 	<p><button type="button" class="button ga-scene-add">+ Adicionar cena</button></p>
+	</div>
 	<?php
 }
 
-function ga_scene_row( $i, array $scene ): void {
+function ga_scene_row( $i, array $scene, string $name = 'ga_scenes' ): void {
 	$image = (int) ( $scene['image'] ?? 0 );
 	$thumb = $image ? wp_get_attachment_image_url( $image, 'thumbnail' ) : '';
 	?>
@@ -106,10 +115,13 @@ function ga_scene_row( $i, array $scene ): void {
 		<button type="button" class="ga-scene__image" title="Escolher imagem">
 			<?php if ( $thumb ) : ?><img src="<?php echo esc_url( $thumb ); ?>" alt=""><?php else : ?><span>Imagem</span><?php endif; ?>
 		</button>
-		<input type="hidden" name="ga_scenes[<?php echo esc_attr( $i ); ?>][image]" value="<?php echo esc_attr( $image ?: '' ); ?>" class="ga-scene__image-id">
+		<input type="hidden" name="<?php echo esc_attr( "{$name}[{$i}][image]" ); ?>" value="<?php echo esc_attr( $image ?: '' ); ?>" class="ga-scene__image-id">
 		<div class="ga-scene__text">
-			<input type="text" name="ga_scenes[<?php echo esc_attr( $i ); ?>][title]" value="<?php echo esc_attr( $scene['title'] ?? '' ); ?>" placeholder="Nome da cena (ex.: Começando)">
-			<textarea name="ga_scenes[<?php echo esc_attr( $i ); ?>][desc]" rows="2" placeholder="Para que serve esta cena"><?php echo esc_textarea( $scene['desc'] ?? '' ); ?></textarea>
+			<input type="text" name="<?php echo esc_attr( "{$name}[{$i}][title]" ); ?>" value="<?php echo esc_attr( $scene['title'] ?? '' ); ?>" placeholder="Nome da cena (ex.: Começando)">
+			<textarea name="<?php echo esc_attr( "{$name}[{$i}][desc]" ); ?>" rows="2" placeholder="Para que serve esta cena"><?php echo esc_textarea( $scene['desc'] ?? '' ); ?></textarea>
+			<?php if ( 'ga_scenes_v' === $name ) : ?>
+				<label>Aparece junto com a cena horizontal nº <input type="number" min="1" class="small-text" style="width:5em" name="<?php echo esc_attr( "{$name}[{$i}][pair]" ); ?>" value="<?php echo esc_attr( (int) ( $scene['pair'] ?? 0 ) + 1 ); ?>"></label>
+			<?php endif; ?>
 		</div>
 		<button type="button" class="ga-scene__remove button-link" aria-label="Remover cena"><span class="dashicons dashicons-trash"></span></button>
 	</li>
@@ -187,19 +199,21 @@ add_action( 'save_post_ga_template', function ( int $post_id ) {
 	$platforms = array_values( array_intersect( $allowed, array_map( 'sanitize_key', (array) wp_unslash( $_POST['ga_platforms'] ?? [] ) ) ) );
 	update_post_meta( $post_id, '_ga_platforms', $platforms );
 
-	$scenes = [];
-	foreach ( (array) wp_unslash( $_POST['ga_scenes'] ?? [] ) as $scene ) {
-		$title = sanitize_text_field( $scene['title'] ?? '' );
-		if ( '' === $title ) {
-			continue;
+	foreach ( [ 'ga_scenes', 'ga_scenes_v' ] as $name ) {
+		$scenes = [];
+		foreach ( (array) wp_unslash( $_POST[ $name ] ?? [] ) as $scene ) {
+			$title = sanitize_text_field( $scene['title'] ?? '' );
+			if ( '' === $title ) {
+				continue;
+			}
+			$scenes[] = [
+				'title' => $title,
+				'desc'  => sanitize_textarea_field( $scene['desc'] ?? '' ),
+				'image' => absint( $scene['image'] ?? 0 ),
+			] + ( 'ga_scenes_v' === $name ? [ 'pair' => max( 0, absint( $scene['pair'] ?? 1 ) - 1 ) ] : [] );
 		}
-		$scenes[] = [
-			'title' => $title,
-			'desc'  => sanitize_textarea_field( $scene['desc'] ?? '' ),
-			'image' => absint( $scene['image'] ?? 0 ),
-		];
+		update_post_meta( $post_id, "_{$name}", wp_slash( $scenes ) );
 	}
-	update_post_meta( $post_id, '_ga_scenes', wp_slash( $scenes ) );
 
 	if ( ! empty( $_FILES['ga_file_upload']['name'] ) ) {
 		$result = ga_store_template_file( $post_id, $_FILES['ga_file_upload'] );

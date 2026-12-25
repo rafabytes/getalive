@@ -1,9 +1,9 @@
 {
   "slug": "liquid",
   "title": "Liquid",
-  "source": "B:/obs-templates/liquid",
-  "tagline": "Vidro líquido: cápsulas translúcidas com brilho nas bordas e manchas de cor se movendo devagar, com bolhas subindo.",
-  "excerpt": "Overlays completos para live no estilo vidro líquido: cápsulas e janelas translúcidas com brilho nas bordas, um celular de vidro para o chat, tipografia limpa e um fundo de cores em movimento com bolhas de vidro. Inclui chat e painéis para a Twitch.",
+  "source": "A:/projetos/getalive/obs-templates/liquid",
+  "tagline": "Vidro líquido: cápsulas translúcidas com brilho nas bordas e manchas de cor se movendo devagar.",
+  "excerpt": "Overlays completos para live no estilo vidro líquido: cápsulas e janelas translúcidas com brilho nas bordas, um celular de vidro para o chat, tipografia limpa e um fundo de cores em movimento. Inclui chat e painéis para a Twitch.",
   "version": "1.0",
   "resolution": "1920×1080",
   "obs_version": "30",
@@ -11,9 +11,10 @@
   "featured": true,
   "styles": ["Minimalista", "Moderno", "Vidro"],
   "platforms": ["twitch", "youtube", "kick"],
-  "content": "<p class=\"lead\">Tudo de vidro: cápsulas e janelas translúcidas com brilho nas bordas, tipografia limpa e um fundo de manchas de cor que se movem devagar, com bolhas de vidro subindo.</p>\n<p>O Liquid é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte. É um visual neutro, que combina com qualquer tipo de live.</p>\n<p>O chat aparece em balões num celular de vidro. Os alertas surgem numa cápsula de vidro no alto da tela: o nome em letras grandes, as estrelas acendendo (1 para seguidor, até 5 para raid), bolinhas de vidro espalhando e uma vinheta curta de sintetizador. Como o vidro é feito só com CSS, ele funciona por cima de qualquer coisa, inclusive do jogo.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar a cor do fundo (aurora, coral ou grafite) no <code>config.js</code>.</p>",
+  "content": "<p class=\"lead\">Tudo de vidro: cápsulas e janelas translúcidas com brilho nas bordas, tipografia limpa e um fundo de manchas de cor que se movem devagar.</p>\n<p>O Liquid é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte. É um visual neutro, que combina com qualquer tipo de live.</p>\n<p>O chat aparece em balões num celular de vidro. Os alertas surgem numa cápsula de vidro no alto da tela: o nome em letras grandes, as estrelas acendendo (1 para seguidor, até 5 para raid), bolinhas de vidro espalhando e uma vinheta curta de sintetizador. Como o vidro é feito só com CSS, ele funciona por cima de qualquer coisa, inclusive do jogo.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar a cor do fundo (aurora, coral ou grafite) no <code>config.js</code>.</p>",
   "features": [
-    "Fundo animado: manchas de cor em movimento e bolhas de vidro subindo",
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
+    "Fundo animado: manchas de cor em movimento",
     "Três fundos: aurora (azul e roxo), coral (rosa e laranja) ou grafite (cinza neutro)",
     "Instalador que pergunta seu nome e suas redes e já preenche tudo",
     "Contagem regressiva que recomeça sempre que a cena entra no ar, com frases girando",
@@ -31,11 +32,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Liquid.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Liquid.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Liquid Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: contagem regressiva num cartão de vidro e frases girando no canto." },

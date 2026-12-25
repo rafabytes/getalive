@@ -476,6 +476,12 @@ function ga_js_strings(): array {
 		// TemplateExplorer e TemplateCard
 		'Destaques',
 		'Populares',
+		'As duas',
+		'Horizontal',
+		'Vertical',
+		'Orientação das telas',
+		'vertical',
+		'verticais',
 		'Buscar templates',
 		'Buscar por nome, estilo ou plataforma',
 		'Limpar busca',

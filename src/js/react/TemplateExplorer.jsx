@@ -2,11 +2,18 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon';
 import TemplateCard from './TemplateCard';
 import { __, _n, locale } from '../lib/i18n';
+import { readOrientation, saveOrientation } from '../lib/orientation';
 
 const SORTS = [
   { key: 'order', label: __('Destaques') },
   { key: 'popular', label: __('Populares') },
   { key: 'az', label: 'A–Z' },
+];
+
+const VIEWS = [
+  { key: 'both', label: __('As duas'), icon: 'duo' },
+  { key: 'h', label: __('Horizontal'), icon: 'monitor' },
+  { key: 'v', label: __('Vertical'), icon: 'phone' },
 ];
 
 /** Busca sem acento e sem diferenciar maiúsculas. */
@@ -24,6 +31,7 @@ export default function TemplateExplorer({ items: initial = [], styles = [], sty
   const [style, setStyle] = useState(initialStyle);
   const [sort, setSort] = useState('order');
   const [onlyFavs, setOnlyFavs] = useState(false);
+  const [view, setView] = useState(readOrientation);
   const deferredQuery = useDeferredValue(query);
   const searchRef = useRef(null);
 
@@ -51,6 +59,7 @@ export default function TemplateExplorer({ items: initial = [], styles = [], sty
     const list = items.filter((it) => {
       if (style && !it.styles.some((s) => s.slug === style)) return false;
       if (onlyFavs && !it.favorite) return false;
+      if (view === 'v' && !it.vertical?.length) return false;
       if (!q) return true;
       return normalize([it.title, it.tagline, ...it.styles.map((s) => s.name), ...it.platforms].join(' ')).includes(q);
     });
@@ -60,11 +69,11 @@ export default function TemplateExplorer({ items: initial = [], styles = [], sty
       az: (a, b) => a.title.localeCompare(b.title, locale),
     };
     return [...list].sort(sorters[sort]);
-  }, [items, deferredQuery, style, sort, onlyFavs]);
+  }, [items, deferredQuery, style, sort, onlyFavs, view]);
 
   const favCount = items.filter((it) => it.favorite).length;
   const filtered = Boolean(query || style || onlyFavs);
-  const resultKey = `${deferredQuery}|${style}|${sort}|${onlyFavs}`;
+  const resultKey = `${deferredQuery}|${style}|${sort}|${onlyFavs}|${view}`;
 
   const clear = () => {
     setQuery('');
@@ -142,7 +151,8 @@ export default function TemplateExplorer({ items: initial = [], styles = [], sty
         </div>
       )}
 
-      <p className="mb-8 font-mono text-xs uppercase tracking-[0.16em] text-ink-500" aria-live="polite">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+      <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-500" aria-live="polite">
         {results.length} {_n('template', 'templates', results.length)}
         {filtered && (
           <button type="button" onClick={clear} className="ml-3 text-ink-300 underline underline-offset-4 hover:text-white">
@@ -150,13 +160,32 @@ export default function TemplateExplorer({ items: initial = [], styles = [], sty
           </button>
         )}
       </p>
+        {items.some((it) => it.vertical?.length > 0) && (
+          <div className="orient-switch" role="group" aria-label={__('Orientação das telas')}>
+            {VIEWS.map((v) => (
+              <button
+                key={v.key}
+                type="button"
+                aria-pressed={view === v.key}
+                onClick={() => {
+                  setView(v.key);
+                  saveOrientation(v.key);
+                }}
+              >
+                <Icon name={v.icon} className="size-4" />
+                {v.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
       {results.length > 0 ? (
-        <div key={resultKey} className="grid gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
+        <div key={resultKey} className={view === 'v' ? 'tcards-v' : 'grid gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-3'}>
           {results.map((item, i) => (
-            <TemplateCard key={item.id} item={item} index={i} loginUrl={loginUrl} />
+            <TemplateCard key={item.id} item={item} index={i} loginUrl={loginUrl} view={view} />
           ))}
-          {!filtered && <SoonCard href={request} />}
+          {!filtered && <SoonCard href={request} tall={view === 'v'} />}
         </div>
       ) : (
         <div className="auth-form-enter flex flex-col items-center rounded-[2rem] border border-dashed border-white/15 px-6 py-24 text-center">
@@ -186,9 +215,9 @@ export default function TemplateExplorer({ items: initial = [], styles = [], sty
   );
 }
 
-function SoonCard({ href }) {
+function SoonCard({ href, tall }) {
   return (
-    <a href={href} className="tcard group auth-form-enter">
+    <a href={href} className={`tcard group auth-form-enter${tall ? ' tcard--v' : ''}`}>
       <span className="tcard__media flex flex-col items-center justify-center gap-4 border border-dashed border-white/15 !bg-transparent text-center transition duration-500 group-hover:border-lime/60">
         <span className="inline-flex size-14 items-center justify-center rounded-full border border-white/15 transition duration-500 ease-expo group-hover:rotate-90 group-hover:border-lime group-hover:bg-lime group-hover:text-ink-950">
           <Icon name="plus" className="size-6" />
@@ -197,7 +226,7 @@ function SoonCard({ href }) {
       </span>
       <span className="mt-5 block">
         <span className="tcard__title block">{__('Pode ser o seu')}</span>
-        <span className="mt-1.5 block text-ink-400">{__('Novos templates saem a partir dos pedidos. Conte a sua ideia.')}</span>
+        <span className="tcard__text mt-1.5 block text-ink-400">{__('Novos templates saem a partir dos pedidos. Conte a sua ideia.')}</span>
       </span>
     </a>
   );

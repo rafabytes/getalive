@@ -1,10 +1,11 @@
 {
   "en": {
-    "tagline": "Liquid glass: translucent capsules with glowing edges and slow-moving color blobs, with bubbles rising.",
-    "excerpt": "Free animated OBS overlay pack in a liquid glass style: translucent capsules and windows with glowing edges, a glass phone for the chat, clean typography and a background of moving colors with glass bubbles. Includes starting soon, gameplay, BRB and ending screens, Twitch chat, alerts and panels.",
-    "content": "<p class='lead'>All glass: translucent capsules and windows with glowing edges, clean typography and a background of slow-moving color blobs, with glass bubbles rising.</p>\n<p>Liquid is a complete scene collection for OBS Studio. Every screen shares the same animated background, so switching between <strong>Starting</strong>, <strong>Game</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong> happens without a single cut. It's a neutral look that fits any kind of stream.</p>\n<p>The chat shows up in bubbles on a glass phone. Alerts appear in a glass capsule at the top of the screen: the name in big letters, stars lighting up (1 for a follow, up to 5 for a raid), little glass beads scattering and a short synth jingle. Since the glass is made with CSS only, it works on top of anything, including your game.</p>\n<p>The installer asks for <strong>your name and your username on each network</strong> and fills everything in. Afterwards, you can change the background color (aurora, coral or graphite) in <code>config.js</code>.</p>",
+    "tagline": "Liquid glass: translucent capsules with glowing edges and slow-moving color blobs.",
+    "excerpt": "Free animated OBS overlay pack in a liquid glass style: translucent capsules and windows with glowing edges, a glass phone for the chat, clean typography and a background of moving colors. Includes starting soon, gameplay, BRB and ending screens, Twitch chat, alerts and panels.",
+    "content": "<p class='lead'>All glass: translucent capsules and windows with glowing edges, clean typography and a background of slow-moving color blobs.</p>\n<p>Liquid is a complete scene collection for OBS Studio. Every screen shares the same animated background, so switching between <strong>Starting</strong>, <strong>Game</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong> happens without a single cut. It's a neutral look that fits any kind of stream.</p>\n<p>The chat shows up in bubbles on a glass phone. Alerts appear in a glass capsule at the top of the screen: the name in big letters, stars lighting up (1 for a follow, up to 5 for a raid), little glass beads scattering and a short synth jingle. Since the glass is made with CSS only, it works on top of anything, including your game.</p>\n<p>The installer asks for <strong>your name and your username on each network</strong> and fills everything in. Afterwards, you can change the background color (aurora, coral or graphite) in <code>config.js</code>.</p>",
     "features": [
-      "Animated background: moving color blobs and rising glass bubbles",
+      "Vertical version (1080×1920) for TikTok, Shorts and Reels: 7 portrait scenes in their own collection",
+      "Animated background: moving color blobs",
       "Three backgrounds: aurora (blue and purple), coral (pink and orange) or graphite (neutral gray)",
       "Installer that asks for your name and socials and fills everything in",
       "Countdown that restarts whenever the scene goes live, with rotating phrases",
@@ -22,11 +23,12 @@
       "Twitch account for live chat (optional)"
     ],
     "install": [
-      "Extract the ZIP to a permanent folder, like Documents\\OBS Themes\\Liquid.",
-      "Close OBS and double-click INSTALAR.bat.",
-      "Enter your name and your usernames on each network (Enter skips the ones you don't use).",
+      "Extract the downloaded ZIP: right-click → Extract All…",
+      "Close OBS and double-click INSTALAR.exe. If Windows shows a warning, use INSTALAR.bat: it installs from the terminal, right in the extracted folder.",
+      "Choose the folder where the template will live, fill in your name and socials and click Instalar.",
       "Open OBS and choose Scene Collection → Liquid.",
-      "In the Jogo (Game) scene, pick your webcam in the Câmera source."
+      "In the Jogo (Game) scene, pick your webcam in the Câmera source.",
+      "For a vertical stream, choose Profile → getAlive Vertical and Scene Collection → Liquid Vertical."
     ],
     "scenes": [
       { "title": "Starting", "desc": "Before the stream: a countdown on a glass card and rotating phrases in the corner." },
@@ -38,11 +40,12 @@
     ]
   },
   "es": {
-    "tagline": "Vidrio líquido: cápsulas translúcidas con brillo en los bordes y manchas de color moviéndose despacio, con burbujas subiendo.",
-    "excerpt": "Pack de overlays animados gratis para OBS con estilo de vidrio líquido: cápsulas y ventanas translúcidas con brillo en los bordes, un celular de vidrio para el chat, tipografía limpia y un fondo de colores en movimiento con burbujas de vidrio. Incluye pantallas de inicio, juego, pausa y final, chat de Twitch, alertas y paneles.",
-    "content": "<p class='lead'>Todo de vidrio: cápsulas y ventanas translúcidas con brillo en los bordes, tipografía limpia y un fondo de manchas de color que se mueven despacio, con burbujas de vidrio subiendo.</p>\n<p>Liquid es una colección de escenas completa para OBS Studio. Todas las pantallas comparten el mismo fondo animado, así que el paso entre <strong>Empezando</strong>, <strong>Juego</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong> ocurre sin ningún corte. Es un estilo neutro que combina con cualquier tipo de stream.</p>\n<p>El chat aparece en globos en un celular de vidrio. Las alertas surgen en una cápsula de vidrio en lo alto de la pantalla: el nombre en letras grandes, las estrellas encendiéndose (1 para un seguidor, hasta 5 para un raid), bolitas de vidrio esparciéndose y una cortinilla corta de sintetizador. Como el vidrio está hecho solo con CSS, funciona encima de cualquier cosa, incluso del juego.</p>\n<p>El instalador pregunta <strong>tu nombre y tu usuario en cada red</strong> y lo deja todo listo. Después puedes cambiar el color del fondo (aurora, coral o grafito) en <code>config.js</code>.</p>",
+    "tagline": "Vidrio líquido: cápsulas translúcidas con brillo en los bordes y manchas de color moviéndose despacio.",
+    "excerpt": "Pack de overlays animados gratis para OBS con estilo de vidrio líquido: cápsulas y ventanas translúcidas con brillo en los bordes, un celular de vidrio para el chat, tipografía limpia y un fondo de colores en movimiento. Incluye pantallas de inicio, juego, pausa y final, chat de Twitch, alertas y paneles.",
+    "content": "<p class='lead'>Todo de vidrio: cápsulas y ventanas translúcidas con brillo en los bordes, tipografía limpia y un fondo de manchas de color que se mueven despacio.</p>\n<p>Liquid es una colección de escenas completa para OBS Studio. Todas las pantallas comparten el mismo fondo animado, así que el paso entre <strong>Empezando</strong>, <strong>Juego</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong> ocurre sin ningún corte. Es un estilo neutro que combina con cualquier tipo de stream.</p>\n<p>El chat aparece en globos en un celular de vidrio. Las alertas surgen en una cápsula de vidrio en lo alto de la pantalla: el nombre en letras grandes, las estrellas encendiéndose (1 para un seguidor, hasta 5 para un raid), bolitas de vidrio esparciéndose y una cortinilla corta de sintetizador. Como el vidrio está hecho solo con CSS, funciona encima de cualquier cosa, incluso del juego.</p>\n<p>El instalador pregunta <strong>tu nombre y tu usuario en cada red</strong> y lo deja todo listo. Después puedes cambiar el color del fondo (aurora, coral o grafito) en <code>config.js</code>.</p>",
     "features": [
-      "Fondo animado: manchas de color en movimiento y burbujas de vidrio subiendo",
+      "Versión vertical (1080×1920) para TikTok, Shorts y Reels: 7 escenas en vertical, en su propia colección",
+      "Fondo animado: manchas de color en movimiento",
       "Tres fondos: aurora (azul y morado), coral (rosa y naranja) o grafito (gris neutro)",
       "Instalador que pregunta tu nombre y tus redes y lo deja todo listo",
       "Cuenta regresiva que se reinicia cada vez que la escena sale al aire, con frases rotando",
@@ -60,11 +63,12 @@
       "Cuenta de Twitch para el chat en vivo (opcional)"
     ],
     "install": [
-      "Extrae el ZIP en una carpeta fija, como Documentos\\Temas OBS\\Liquid.",
-      "Cierra OBS y haz doble clic en INSTALAR.bat.",
-      "Responde tu nombre y tus usuarios en las redes (Enter salta las que no usas).",
+      "Extrae el ZIP descargado: clic derecho → Extraer todo…",
+      "Cierra OBS y haz doble clic en INSTALAR.exe. Si Windows muestra un aviso, usa INSTALAR.bat: instala desde la terminal, en la misma carpeta extraída.",
+      "Elige la carpeta donde quedará la plantilla, escribe tu nombre y tus redes y haz clic en Instalar.",
       "Abre OBS y elige Colección de escenas → Liquid.",
-      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera."
+      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera.",
+      "Para un directo en vertical, elige Perfil → getAlive Vertical y Colección de escenas → Liquid Vertical."
     ],
     "scenes": [
       { "title": "Empezando", "desc": "Antes del stream: cuenta regresiva en una tarjeta de vidrio y frases rotando en la esquina." },

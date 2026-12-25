@@ -1,9 +1,9 @@
 {
   "slug": "aero",
   "title": "Aero",
-  "source": "B:/obs-templates/aero",
-  "tagline": "Frutiger Aero no melhor estilo Windows Vista: céu de aurora, bolhas de vidro e linhas de luz deslizando.",
-  "excerpt": "Overlays completos para live no estilo Frutiger Aero / Windows Vista, com céu de aurora animado, estrelas, bolhas e painéis de vidro. Inclui chat, alertas com chime e painéis para a Twitch.",
+  "source": "A:/projetos/getalive/obs-templates/aero",
+  "tagline": "Frutiger Aero no melhor estilo Windows Vista: céu de aurora e linhas de luz deslizando.",
+  "excerpt": "Overlays completos para live no estilo Frutiger Aero / Windows Vista, com céu de aurora animado, estrelas e painéis de vidro. Inclui chat, alertas com chime e painéis para a Twitch.",
   "version": "1.0",
   "resolution": "1920×1080",
   "obs_version": "30",
@@ -11,9 +11,10 @@
   "featured": true,
   "styles": ["Frutiger Aero", "Retrô"],
   "platforms": ["twitch", "youtube", "kick"],
-  "content": "<p class=\"lead\">A nostalgia do Windows Vista na sua live: céu de aurora em azul-petróleo, estrelas piscando, bolhas de vidro flutuando e linhas de luz que cruzam a tela devagar.</p>\n<p>O Aero é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo céu animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte no cenário.</p>\n<p>Molduras, contagem e redes ficam em painéis de vidro com reflexo, do jeitinho que a Microsoft fazia em 2007. Os alertas chegam com um chime suave gerado na hora e o chat da Twitch entra direto na tela, sem login, escondendo bots e comandos.</p>\n<p>Tudo é personalizado num único arquivo, o <code>config.js</code>: seu nome, suas redes, os textos de cada tela, a agenda, a meta de seguidores e os minutos da contagem regressiva.</p>",
+  "content": "<p class=\"lead\">A nostalgia do Windows Vista na sua live: céu de aurora em azul-petróleo, estrelas piscando e linhas de luz que cruzam a tela devagar.</p>\n<p>O Aero é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo céu animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte no cenário.</p>\n<p>Molduras, contagem e redes ficam em painéis de vidro com reflexo, do jeitinho que a Microsoft fazia em 2007. Os alertas chegam com um chime suave gerado na hora e o chat da Twitch entra direto na tela, sem login, escondendo bots e comandos.</p>\n<p>Tudo é personalizado num único arquivo, o <code>config.js</code>: seu nome, suas redes, os textos de cada tela, a agenda, a meta de seguidores e os minutos da contagem regressiva.</p>",
   "features": [
-    "Céu de aurora animado com estrelas, bolhas de vidro e linhas de luz",
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
+    "Céu de aurora animado com estrelas e linhas de luz",
     "Painéis de vidro com reflexo no estilo Windows Vista",
     "Contagem regressiva que recomeça sempre que a cena entra no ar",
     "Cronômetro de \"ausente há\" na cena Já volto",
@@ -22,7 +23,7 @@
     "Integração com StreamElements ou URL de alertas de outro serviço",
     "Barra de meta de seguidores e barra com suas redes",
     "8 painéis para a Twitch e banner offline no mesmo estilo",
-    "Modo econômico: menos FPS, fundo parado ou bolhas desligadas"
+    "Modo econômico: menos FPS, fundo parado ou efeitos desligados"
   ],
   "requirements": [
     "Windows 10 ou 11",
@@ -31,11 +32,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Aero.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Aero.",
     "Na cena Jogo, escolha sua webcam na fonte Câmera.",
-    "Edite overlays\\config.js com seu nome, suas redes e o canal da Twitch."
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Aero Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: contagem regressiva que recomeça sempre que você entra nessa cena." },

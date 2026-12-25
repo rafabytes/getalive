@@ -9,6 +9,10 @@ const STEP = 1200;
 
 function initCard(media) {
   const images = [...media.querySelectorAll('img')];
+  // Celular na frente do card: mostra a cena vertical que faz par com a horizontal.
+  const duo = media.closest('[data-pairs]');
+  const pairs = duo ? JSON.parse(duo.dataset.pairs) : [];
+  const phone = duo ? [...duo.querySelectorAll('.phone img')] : [];
   const bars = [...media.querySelectorAll('.tcard__progress span')];
   if (images.length < 2) return () => {};
 
@@ -18,6 +22,7 @@ function initCard(media) {
   const show = (i) => {
     index = i % images.length;
     images.forEach((img, n) => img.classList.toggle('is-active', n === index));
+    phone.forEach((img, n) => img.classList.toggle('is-active', n === (pairs[index] || 0)));
     bars.forEach((bar, n) => {
       bar.classList.toggle('is-done', n < index);
       bar.classList.remove('is-active');
@@ -30,7 +35,7 @@ function initCard(media) {
 
   const enter = () => {
     // Pré-carrega as próximas cenas na primeira passada do mouse.
-    images.forEach((img) => (img.loading = 'eager'));
+    [...images, ...phone].forEach((img) => (img.loading = 'eager'));
     show(0);
     clearInterval(timer);
     timer = setInterval(() => show(index + 1), STEP);

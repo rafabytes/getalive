@@ -11,7 +11,7 @@ $index  = (int) ( $args['index'] ?? 0 );
 ?>
 <article class="tcard group" style="--card-accent: <?php echo esc_attr( $t['accent'] ); ?>; --delay: <?php echo esc_attr( ( $index % 3 ) * 0.08 ); ?>s" data-reveal>
 	<span class="tcard__glow" aria-hidden="true"></span>
-	<div class="relative">
+	<div class="relative"<?php echo $t['vertical'] ? ' data-pairs="' . esc_attr( wp_json_encode( ga_template_pairs( $t, $images ) ) ) . '"' : ''; ?>>
 		<a href="<?php echo esc_url( $t['url'] ); ?>" class="tcard__media block" data-card-cycle tabindex="-1" aria-hidden="true">
 			<?php foreach ( $images as $i => $image ) : ?>
 				<?php echo ga_image( $image, 'ga-card', 'card', [ 'loading' => $i ? 'lazy' : 'eager', 'decoding' => 'async', 'class' => 0 === $i ? 'is-active' : '' ] ); ?>
@@ -21,6 +21,11 @@ $index  = (int) ( $args['index'] ?? 0 );
 				<span class="tcard__progress"><?php echo str_repeat( '<span></span>', count( $images ) ); ?></span>
 			<?php endif; ?>
 		</a>
+		<?php
+		if ( $t['vertical'] ) {
+			get_template_part( 'template-parts/phone', null, [ 'images' => array_column( $t['vertical'], 'image' ), 'layout' => 'phone-card', 'class' => 'phone--card' ] );
+		}
+		?>
 		<div class="absolute left-3 top-3 flex gap-1.5">
 			<span class="tag tag--live"><span class="size-1.5 rounded-full bg-white"></span>Live</span>
 			<?php if ( ga_premium_enabled() && $t['premium'] ) : ?>
@@ -43,7 +48,12 @@ $index  = (int) ( $args['index'] ?? 0 );
 		</span>
 	</div>
 	<div class="mt-4 flex flex-wrap gap-1.5">
-		<span class="tag"><?php echo esc_html( ga_plural( count( $t['scenes'] ), 'cena', 'cenas' ) ); ?></span>
+		<?php if ( ! ga_vertical_only( $t ) ) : ?>
+			<span class="tag"><?php echo esc_html( ga_plural( count( $t['scenes'] ), 'cena', 'cenas' ) ); ?></span>
+		<?php endif; ?>
+		<?php if ( $t['vertical'] ) : ?>
+			<span class="tag"><?php echo ga_icon( 'phone', 'size-3' ); ?> <?php echo esc_html( ga_plural( count( $t['vertical'] ), 'vertical', 'verticais' ) ); ?></span>
+		<?php endif; ?>
 		<?php foreach ( $t['styles'] as $style ) : ?>
 			<span class="tag"><?php echo esc_html( $style['name'] ); ?></span>
 		<?php endforeach; ?>

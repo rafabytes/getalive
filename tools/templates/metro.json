@@ -1,7 +1,7 @@
 {
   "slug": "metro",
   "title": "Metro",
-  "source": "B:/obs-templates/metro",
+  "source": "A:/projetos/getalive/obs-templates/metro",
   "tagline": "Design plano do Windows Phone: fundo preto, uma cor de destaque e uma parede de blocos vivos que viram sozinhos.",
   "excerpt": "Overlays completos para live no design plano do Windows Phone: fundo preto, cor de destaque sólida, blocos vivos virando, títulos finos em letra minúscula e notificações que caem do alto. Inclui chat e painéis para a Twitch.",
   "version": "1.0",
@@ -13,6 +13,7 @@
   "platforms": ["twitch", "youtube", "kick"],
   "content": "<p class=\"lead\">De volta ao Windows Phone: fundo preto, uma cor de destaque sólida, uma parede de blocos vivos que viram sozinhos para mostrar frases no verso e títulos finos em letra minúscula.</p>\n<p>O Metro é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo fundo animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte. É um visual neutro, que combina com qualquer tipo de live.</p>\n<p>O chat fica num Windows Phone na tela, em balões quadrados com \"rabinho\". Os alertas caem do alto como uma notificação: uma faixa inteira na cor de destaque com o nome em letras finas e grandes, as estrelas acendendo (1 para seguidor, até 5 para raid), quadradinhos voando e uma vinheta curta de sintetizador.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar a cor de destaque (cobalto, lima, magenta ou laranja) no <code>config.js</code>.</p>\n<p><small>Tema inspirado num estilo de interface, sem ligação com a Microsoft e sem logos ou artes oficiais.</small></p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Fundo animado: parede de blocos vivos que viram e um título de panorama passando devagar",
     "Quatro cores de destaque: cobalto, lima, magenta ou laranja",
     "Instalador que pergunta seu nome e suas redes e já preenche tudo",
@@ -31,11 +32,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Metro.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Metro.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Metro Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: contagem regressiva num bloco colorido e frases girando no canto." },

@@ -4,6 +4,7 @@
     "excerpt": "Free animated OBS overlay pack for a classic, whimsical Christmas, so you can go all out like Mamãe Noel Pabllo Vittar in her iconic holiday set: a painted European village with half-timbered houses, bakery windows, a giant pine tree with twinkling lights, a gold-leaf sleigh and falling snow. Includes starting soon, gameplay, BRB and ending screens, Twitch chat, sleigh-bell alerts and panels.",
     "content": "<p class='lead'>I said Jingle Bell, I said Jingle Bell: nice to meet you, I’m the Noel template! Mamãe Noel Pabllo Vittar already showed us in her iconic <a href='https://x.com/arqueervopop/status/1739308540127228405' target='_blank' rel='noopener'>Christmas set</a>: at the end of the year, you go all out live. And for that, a classic, whimsical Christmas: a village styled like a vintage cookie tin, a navy sky with gold-leaf stars and titles in golden calligraphy.</p>\n<p>Jingle Bell is a complete scene collection for OBS Studio. Every screen shares the same animated background, so switching between <strong>Starting</strong>, <strong>Game</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong> happens without a single cut.</p>\n<p>In the background, a painted European village: half-timbered and brick houses, a clock tower with a lit face, bakery windows full of sweets, wreaths, iron lamps and a huge pine tree with glass baubles and twinkling lights. Every now and then, a gold-leaf sleigh crosses the sky. The webcam sits in a <strong>golden antique portrait frame</strong> and the chat in a <strong>navy tin box</strong> with little stars. Alerts drop in hanging from golden chains, with glass baubles lighting up (1 for a follow, up to 5 for a raid) and a sleigh bell playing a music box tune.</p>\n<p>The installer asks for <strong>your name and your username on each network</strong> and fills everything in. In <code>config.js</code>, you can change the <strong>sky color</strong> (navy, wine or green, like tins in different colors) and the text on each screen.</p>",
     "features": [
+      "Vertical version (1080×1920) for TikTok, Shorts and Reels: 7 portrait scenes in their own collection",
       "Animated painted Christmas village background: half-timbered houses, bakeries, a clock tower and a giant pine tree with twinkling lights",
       "A gold-leaf sleigh crossing the sky and snow that never stops falling",
       "Three sky colors, like cookie tins: navy, wine or green",
@@ -24,11 +25,12 @@
       "Twitch account for live chat (optional)"
     ],
     "install": [
-      "Extract the ZIP to a permanent folder, like Documents\\OBS Themes\\Noel.",
-      "Close OBS and double-click INSTALAR.bat.",
-      "Enter your name and your usernames on each network (Enter skips the ones you don't use).",
+      "Extract the downloaded ZIP: right-click → Extract All…",
+      "Close OBS and double-click INSTALAR.exe. If Windows shows a warning, use INSTALAR.bat: it installs from the terminal, right in the extracted folder.",
+      "Choose the folder where the template will live, fill in your name and socials and click Instalar.",
       "Open OBS and choose Scene Collection → Noel.",
-      "In the Jogo (Game) scene, pick your webcam in the Câmera source."
+      "In the Jogo (Game) scene, pick your webcam in the Câmera source.",
+      "For a vertical stream, choose Profile → getAlive Vertical and Scene Collection → Noel Vertical."
     ],
     "scenes": [
       { "title": "Starting", "desc": "Before the stream: a poster with a countdown, a spinning glass peppermint candy and \"tips\" in the corner." },
@@ -44,6 +46,7 @@
     "excerpt": "Pack de overlays animados gratis para OBS con una Navidad clásica y whimsical, para lanzarte como la Mamãe Noel Pabllo Vittar en su icónico set navideño: un pueblo europeo pintado con casas de entramado, escaparates de pastelería, un pino gigante con lucecitas, un trineo de pan de oro y nieve cayendo. Incluye pantallas de inicio, juego, pausa y final, chat de Twitch, alertas con cascabel de trineo y paneles.",
     "content": "<p class='lead'>Dije Jingle Bell, dije Jingle Bell: ¡un placer, plantilla Noel! La Mamãe Noel Pabllo Vittar ya lo enseñó en su icónico <a href='https://x.com/arqueervopop/status/1739308540127228405' target='_blank' rel='noopener'>set navideño</a>: a fin de año, hay que lanzarse en vivo. Y para eso, una Navidad clásica y whimsical: un pueblo con aire de lata de galletas antigua, un cielo azul marino con estrellas de pan de oro y títulos en caligrafía dorada.</p>\n<p>Jingle Bell es una colección de escenas completa para OBS Studio. Todas las pantallas comparten el mismo fondo animado, así que el paso entre <strong>Empezando</strong>, <strong>Juego</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong> ocurre sin ningún corte.</p>\n<p>En el fondo, un pueblo europeo pintado: casas de entramado y ladrillo, una torre con el reloj encendido, escaparates de pastelería llenos de dulces, guirnaldas, faroles y un pino enorme con bolas de cristal y lucecitas parpadeando. De vez en cuando, un trineo de pan de oro cruza el cielo. La webcam va en un <strong>marco dorado de retrato antiguo</strong> y el chat en una <strong>caja de lata azul marino</strong> con estrellitas. Las alertas bajan colgadas de cadenas doradas, con bolas de cristal encendiéndose (1 para seguidor, hasta 5 para raid) y un cascabel de trineo con melodía de cajita de música.</p>\n<p>El instalador pregunta <strong>tu nombre y tus usuarios en cada red</strong> y deja todo listo. En <code>config.js</code> puedes cambiar el <strong>color del cielo</strong> (azul marino, vino o verde, como latas de distintos colores) y los textos de cada pantalla.</p>",
     "features": [
+      "Versión vertical (1080×1920) para TikTok, Shorts y Reels: 7 escenas en vertical, en su propia colección",
       "Fondo animado de pueblo navideño pintado: casas de entramado, pastelerías, torre con reloj y un pino gigante con lucecitas parpadeando",
       "Un trineo de pan de oro cruzando el cielo y nieve que no deja de caer",
       "Tres colores de cielo, como las latas de galletas: azul marino, vino o verde",
@@ -64,11 +67,12 @@
       "Cuenta de Twitch para el chat en vivo (opcional)"
     ],
     "install": [
-      "Extrae el ZIP en una carpeta fija, como Documentos\\Temas OBS\\Noel.",
-      "Cierra OBS y haz doble clic en INSTALAR.bat.",
-      "Responde tu nombre y tus usuarios en las redes (Enter salta las que no usas).",
+      "Extrae el ZIP descargado: clic derecho → Extraer todo…",
+      "Cierra OBS y haz doble clic en INSTALAR.exe. Si Windows muestra un aviso, usa INSTALAR.bat: instala desde la terminal, en la misma carpeta extraída.",
+      "Elige la carpeta donde quedará la plantilla, escribe tu nombre y tus redes y haz clic en Instalar.",
       "Abre OBS y elige Colección de escenas → Noel.",
-      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera."
+      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera.",
+      "Para un directo en vertical, elige Perfil → getAlive Vertical y Colección de escenas → Noel Vertical."
     ],
     "scenes": [
       { "title": "Empezando", "desc": "Antes del stream: un cartel con cuenta regresiva, un caramelo de menta de cristal girando y \"consejos\" en la esquina." },

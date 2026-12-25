@@ -39,6 +39,7 @@ foreach ( [
 	'admin',
 	'email',
 	'communication',
+	'newsletter',
 	'stats',
 	'analytics',
 	'dashboard',

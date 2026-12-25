@@ -43,6 +43,10 @@ if ( get_stylesheet() !== basename( dirname( __DIR__ ) ) ) {
 }
 ga_install();
 
+// Uma importação por vez: duas juntas escolhem o mesmo nome de arquivo em uploads e uma grava por cima da outra.
+$ga_lock = fopen( get_temp_dir() . 'getalive-import.lock', 'c' );
+flock( $ga_lock, LOCK_EX );
+
 $src = rtrim( str_replace( '\\', '/', $m['source'] ), '/' );
 if ( ! is_dir( $src ) ) {
 	fwrite( STDERR, "Pasta do template não encontrada: {$src}\n" );
@@ -143,6 +147,25 @@ foreach ( $m['scenes'] ?? [] as $scene ) {
 	$scenes[] = [ 'title' => $scene['title'], 'desc' => $scene['desc'] ?? '', 'image' => $image ];
 }
 update_post_meta( $post_id, '_ga_scenes', $scenes );
+
+// Cenas verticais: sem "scenes_vertical" no manifesto, usa as padrão (GA_VERTICAL_SCENES) que existirem em previews/vertical.
+$vertical = $m['scenes_vertical'] ?? array_map(
+	fn( $s ) => [ 'image' => "previews/vertical/{$s[0]}.jpg", 'title' => $s[1], 'desc' => $s[2], 'pair' => $s[3] ],
+	GA_VERTICAL_SCENES
+);
+$scenes_v = [];
+foreach ( $vertical as $scene ) {
+	$image = is_file( "$src/{$scene['image']}" ) ? ga_import_image( "$src/{$scene['image']}", $post_id, "{$m['title']}: {$scene['title']} (vertical)" ) : 0;
+	if ( $image ) {
+		$scenes_v[] = [ 'title' => $scene['title'], 'desc' => $scene['desc'] ?? '', 'image' => $image, 'pair' => (int) ( $scene['pair'] ?? 0 ) ];
+	}
+}
+if ( $scenes_v ) {
+	update_post_meta( $post_id, '_ga_scenes_v', $scenes_v );
+} else {
+	delete_post_meta( $post_id, '_ga_scenes_v' );
+}
+echo '  cenas: ' . count( $scenes ) . ' horizontais, ' . count( $scenes_v ) . " verticais\n";
 
 // Capa
 if ( ! empty( $m['thumbnail'] ) && is_file( "$src/{$m['thumbnail']}" ) ) {

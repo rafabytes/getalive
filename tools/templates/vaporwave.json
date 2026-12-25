@@ -1,7 +1,7 @@
 {
   "slug": "vaporwave",
   "title": "Vaporwave",
-  "source": "B:/obs-templates/vaporwave",
+  "source": "A:/projetos/getalive/obs-templates/vaporwave",
   "tagline": "Synthwave em pixel art: cidade neon que desliza em camadas e chão quadriculado vindo na sua direção.",
   "excerpt": "Overlays completos para live no estilo vaporwave/synthwave em pixel art, com cidade neon animada, chat, alertas com jingle 8-bit e painéis para a Twitch.",
   "version": "1.0",
@@ -13,6 +13,7 @@
   "platforms": ["twitch", "youtube", "kick"],
   "content": "<p class=\"lead\">Uma cidade neon em pixel art que nunca dorme: três camadas de prédios deslizando em velocidades diferentes, janelas piscando, carros voadores e o chão quadriculado rosa vindo na sua direção.</p>\n<p>O Vaporwave é uma coleção de cenas completa para o OBS Studio. Todas as telas compartilham o mesmo fundo animado, então a transição entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte no cenário.</p>\n<p>Os alertas aparecem num cartão de pixel com explosão de quadradinhos e tocam um jingle 8-bit gerado na hora. O chat da Twitch entra direto na tela, sem login, escondendo bots e comandos. E o pacote ainda traz oito painéis para a Twitch e um banner offline no mesmo estilo.</p>\n<p>Tudo é personalizado num único arquivo, o <code>config.js</code>: seu nome, suas redes, os textos de cada tela, a agenda, a meta de seguidores e os minutos da contagem regressiva.</p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Cidade em pixel art animada em três camadas, gerada no próprio OBS",
     "Contagem regressiva que recomeça sempre que a cena entra no ar",
     "Cronômetro de \"ausente há\" na cena Já volto",
@@ -31,11 +32,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Vapo.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Vapo.",
     "Na cena Jogo, escolha sua webcam na fonte Câmera.",
-    "Edite overlays\\config.js com seu nome, suas redes e o canal da Twitch."
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Vapo Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: contagem regressiva que recomeça sempre que você entra nessa cena." },

@@ -1,7 +1,7 @@
 {
   "slug": "rococo",
   "title": "Rococo",
-  "source": "B:/obs-templates/rococo",
+  "source": "A:/projetos/getalive/obs-templates/rococo",
   "tagline": "Salão de baile rococó: parede de damasco, molduras de ouro entalhado e pétalas de rosa caindo devagar.",
   "excerpt": "Overlays completos para live no estilo rococó, com damasco, molduras de ouro, cetim rosa, poeira dourada e pétalas animadas. Inclui chat, alertas com selo de cera e som de cravo, e painéis para a Twitch.",
   "version": "1.0",
@@ -13,6 +13,7 @@
   "platforms": ["twitch", "youtube", "kick"],
   "content": "<p class=\"lead\">Uma noite de gala em plena live: parede de damasco, molduras de ouro entalhado, cetim rosa, feixes de luz de janela, poeira dourada e pétalas de rosa caindo devagar.</p>\n<p>O Rococo é uma coleção de cenas completa para o OBS Studio. Todas as telas dividem o mesmo salão animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem corte no cenário.</p>\n<p>Os alertas chegam num cartão de veludo com moldura de ouro, um selo de cera carimbado na hora, chuva de ouro e pétalas, ao som de uma frase curta de cravo. O chat da Twitch entra direto na tela, sem login, em cartões de pergaminho. Todos os ornamentos são desenhados por código, nítidos em qualquer resolução.</p>\n<p>A instalação ficou ainda mais simples: o instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para ajustar textos, agenda, meta e até a cor da parede (vinho, rosa ou sálvia) no <code>config.js</code>.</p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Salão animado com damasco, molduras douradas, luz de janela, poeira dourada e pétalas",
     "Instalador que pergunta seu nome e suas redes e já preenche tudo",
     "Três cores de parede: vinho, rosa ou sálvia",
@@ -33,11 +34,12 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Rococo.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Rococo.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Rococo Vertical."
   ],
   "scenes": [
     { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: contagem regressiva que recomeça sempre que você entra nessa cena." },

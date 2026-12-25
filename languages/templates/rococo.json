@@ -4,6 +4,7 @@
     "excerpt": "Free animated OBS overlay pack in the rococo style, with damask, gold frames, pink satin, golden dust and animated petals. Includes starting soon, gameplay, BRB and ending screens, Twitch chat, alerts and panels.",
     "content": "<p class='lead'>A gala night, live on stream: damask walls, carved gold frames, pink satin, beams of window light, golden dust and rose petals slowly falling.</p>\n<p>Rococo is a complete scene collection for OBS Studio. Every screen shares the same animated ballroom, so switching between <strong>Starting</strong>, <strong>Game</strong>, <strong>Just Chatting</strong>, <strong>React</strong>, <strong>Be Right Back</strong> and <strong>Ending</strong> happens without a cut in the scenery.</p>\n<p>Alerts arrive on a velvet card with a gold frame, a wax seal stamped on the spot and a shower of gold and petals, to a short harpsichord phrase. The Twitch chat goes straight on screen, no login needed, on parchment cards. Every ornament is drawn in code, crisp at any resolution.</p>\n<p>Installing got even simpler: the installer asks for <strong>your name and your username on each network</strong> and fills everything in. Afterwards, you can tweak the text, schedule, goal and even the wall color (wine, pink or sage) in <code>config.js</code>.</p>",
     "features": [
+      "Vertical version (1080×1920) for TikTok, Shorts and Reels: 7 portrait scenes in their own collection",
       "Animated ballroom with damask, gold frames, window light, golden dust and petals",
       "Installer that asks for your name and socials and fills everything in",
       "Three wall colors: wine, pink or sage",
@@ -24,11 +25,12 @@
       "Twitch account for live chat (optional)"
     ],
     "install": [
-      "Extract the ZIP to a permanent folder, like Documents\\OBS Themes\\Rococo.",
-      "Close OBS and double-click INSTALAR.bat.",
-      "Enter your name and your usernames on each network (Enter skips the ones you don't use).",
+      "Extract the downloaded ZIP: right-click → Extract All…",
+      "Close OBS and double-click INSTALAR.exe. If Windows shows a warning, use INSTALAR.bat: it installs from the terminal, right in the extracted folder.",
+      "Choose the folder where the template will live, fill in your name and socials and click Instalar.",
       "Open OBS and choose Scene Collection → Rococo.",
-      "In the Jogo (Game) scene, pick your webcam in the Câmera source."
+      "In the Jogo (Game) scene, pick your webcam in the Câmera source.",
+      "For a vertical stream, choose Profile → getAlive Vertical and Scene Collection → Rococo Vertical."
     ],
     "scenes": [
       { "title": "Starting", "desc": "Before the stream: a countdown that restarts every time you switch to this scene." },
@@ -44,6 +46,7 @@
     "excerpt": "Pack de overlays animados gratis para OBS al estilo rococó, con damasco, marcos de oro, satén rosa, polvo dorado y pétalos animados. Incluye pantallas de inicio, juego, pausa y final, chat de Twitch, alertas y paneles.",
     "content": "<p class='lead'>Una noche de gala en pleno stream: pared de damasco, marcos de oro tallado, satén rosa, haces de luz de ventana, polvo dorado y pétalos de rosa cayendo despacio.</p>\n<p>Rococo es una colección de escenas completa para OBS Studio. Todas las pantallas comparten el mismo salón animado, así que el paso entre <strong>Empezando</strong>, <strong>Juego</strong>, <strong>Charla</strong>, <strong>React</strong>, <strong>Vuelvo enseguida</strong> y <strong>Terminando</strong> ocurre sin corte en el escenario.</p>\n<p>Las alertas llegan en una tarjeta de terciopelo con marco de oro, un sello de cera estampado al momento y una lluvia de oro y pétalos, al son de una frase corta de clavecín. El chat de Twitch entra directo en pantalla, sin iniciar sesión, en tarjetas de pergamino. Todos los adornos están dibujados con código, nítidos en cualquier resolución.</p>\n<p>La instalación es aún más simple: el instalador pregunta <strong>tu nombre y tu usuario en cada red</strong> y lo deja todo listo. Después puedes ajustar textos, horario, meta y hasta el color de la pared (vino, rosa o salvia) en <code>config.js</code>.</p>",
     "features": [
+      "Versión vertical (1080×1920) para TikTok, Shorts y Reels: 7 escenas en vertical, en su propia colección",
       "Salón animado con damasco, marcos dorados, luz de ventana, polvo dorado y pétalos",
       "Instalador que pregunta tu nombre y tus redes y lo deja todo listo",
       "Tres colores de pared: vino, rosa o salvia",
@@ -64,11 +67,12 @@
       "Cuenta de Twitch para el chat en vivo (opcional)"
     ],
     "install": [
-      "Extrae el ZIP en una carpeta fija, como Documentos\\Temas OBS\\Rococo.",
-      "Cierra OBS y haz doble clic en INSTALAR.bat.",
-      "Responde tu nombre y tus usuarios en las redes (Enter salta las que no usas).",
+      "Extrae el ZIP descargado: clic derecho → Extraer todo…",
+      "Cierra OBS y haz doble clic en INSTALAR.exe. Si Windows muestra un aviso, usa INSTALAR.bat: instala desde la terminal, en la misma carpeta extraída.",
+      "Elige la carpeta donde quedará la plantilla, escribe tu nombre y tus redes y haz clic en Instalar.",
       "Abre OBS y elige Colección de escenas → Rococo.",
-      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera."
+      "En la escena Jogo (Juego), elige tu webcam en la fuente Câmera.",
+      "Para un directo en vertical, elige Perfil → getAlive Vertical y Colección de escenas → Rococo Vertical."
     ],
     "scenes": [
       { "title": "Empezando", "desc": "Antes del stream: cuenta regresiva que se reinicia cada vez que entras en esta escena." },

@@ -3,14 +3,16 @@
   $(function () {
     $('.ga-color').wpColorPicker();
 
-    var $list = $('.ga-scenes');
-    if (!$list.length) return;
+    // Uma lista para as cenas horizontais e outra para as verticais.
+    $('.ga-scenes-box').each(function () {
+    var $box = $(this);
+    var $list = $box.find('.ga-scenes');
 
     $list.sortable({ handle: '.ga-scene__handle', axis: 'y' });
 
-    $('.ga-scene-add').on('click', function () {
+    $box.find('.ga-scene-add').on('click', function () {
       var i = parseInt($list.attr('data-next'), 10) || 0;
-      var html = $('#tmpl-ga-scene').html().replace(/__i__/g, i);
+      var html = $box.find('.tmpl-ga-scene').html().replace(/__i__/g, i);
       $list.attr('data-next', i + 1).append(html);
       $list.children().last().find('input[type=text]').trigger('focus');
     });
@@ -30,6 +32,7 @@
         $row.find('.ga-scene__image').html('<img src="' + url + '" alt="">');
       });
       frame.open();
+    });
     });
   });
 })(jQuery);

@@ -1,7 +1,7 @@
 {
   "slug": "vice",
   "title": "Vice",
-  "source": "B:/obs-templates/vice",
+  "source": "A:/projetos/getalive/obs-templates/vice",
   "tagline": "Fim de tarde em Vice Beach: o skyline de Vice City do outro lado da baía, hotéis art déco com neon e palmeiras balançando na areia.",
   "excerpt": "Overlays completos para live inspirados no visual já divulgado de GTA 6: Vice Beach no pôr do sol, skyline de vidro de Vice City, ponte com carros, lancha na baía, hotéis art déco com letreiros de neon e alertas no estilo \"missão cumprida\" com estrelas de procurado. Inclui chat e painéis para a Twitch.",
   "version": "2.0",
@@ -9,18 +9,11 @@
   "obs_version": "30",
   "accent": "#ff4fa3",
   "featured": true,
-  "styles": [
-    "Games",
-    "Neon",
-    "Tropical"
-  ],
-  "platforms": [
-    "twitch",
-    "youtube",
-    "kick"
-  ],
+  "styles": ["Games", "Neon", "Tropical"],
+  "platforms": ["twitch", "youtube", "kick"],
   "content": "<p class=\"lead\">Bem-vindo a Leonida: fim de tarde em Vice Beach, com o skyline de vidro de Vice City do outro lado da baía, o sol se pondo entre os arranha-céus e os guindastes, carros cruzando a ponte, uma lancha deixando esteira na água e hotéis art déco em tons pastel com letreiros de neon no calçadão.</p>\n<p>O Vice é uma coleção de cenas completa para o OBS Studio, inspirada no visual já divulgado de GTA 6. Todas as telas dividem o mesmo cenário animado, então a passagem entre <strong>Começando</strong>, <strong>Jogo</strong>, <strong>Conversa</strong>, <strong>React</strong>, <strong>Já volto</strong> e <strong>Encerrando</strong> acontece sem nenhum corte. Os textos passeiam por Vice City, Port Gellhorn, Ambrosia, Grassrise e as Leonida Keys.</p>\n<p>Na cena Jogo, a webcam fica no lugar do minimapa e a meta vira a barra de vida. Os alertas chegam no estilo \"missão cumprida\": o nome aparece grande no degradê, as estrelas de procurado acendem (1 para seguidor, até 5 para raid), sai confete de neon e toca uma vinheta de sintetizador.</p>\n<p>O instalador pergunta <strong>seu nome e seus usuários em cada rede</strong> e já deixa tudo preenchido. Depois, dá para trocar o céu (pôr do sol, Vice City em neon à noite ou praia de dia) no <code>config.js</code>.</p>\n<p><small>Tema feito por fã, sem ligação com a Rockstar Games ou a Take-Two. Não usa logos, fontes nem artes oficiais: a cidade, as palmeiras e os ornamentos são desenhados por código.</small></p>",
   "features": [
+    "Versão vertical (1080×1920) para TikTok, Shorts e Reels: 7 cenas em pé, numa coleção só delas",
     "Cenário animado: skyline de Vice City, ponte com carros, lancha, hotéis art déco com neon, ondas na areia, palmeiras, pelicanos e avião",
     "Três céus: pôr do sol em Vice Beach, Vice City em neon à noite ou praia de dia",
     "Instalador que pergunta seu nome e suas redes e já preenche tudo",
@@ -40,43 +33,20 @@
     "Conta na Twitch para o chat ao vivo (opcional)"
   ],
   "install": [
-    "Extraia o ZIP numa pasta fixa, como Documentos\\Temas OBS\\Vice.",
-    "Feche o OBS e dê dois cliques em INSTALAR.bat.",
-    "Responda seu nome e seus usuários nas redes (Enter pula as que você não usa).",
+    "Extraia o ZIP baixado: botão direito → Extrair tudo…",
+    "Feche o OBS e dê dois cliques em INSTALAR.exe. Se o Windows mostrar um aviso, use o INSTALAR.bat: ele instala pelo terminal, na própria pasta extraída.",
+    "Escolha a pasta em que o template vai ficar, preencha seu nome e suas redes e clique em Instalar.",
     "Abra o OBS e escolha Coleção de cenas → Vice.",
-    "Na cena Jogo, escolha sua webcam na fonte Câmera."
+    "Na cena Jogo, escolha sua webcam na fonte Câmera.",
+    "Para a live em pé, escolha Perfil → getAlive Vertical e Coleção de cenas → Vice Vertical."
   ],
   "scenes": [
-    {
-      "title": "Começando",
-      "image": "previews/1-comecando.jpg",
-      "desc": "Antes da live: tela de carregamento com contagem regressiva e dicas girando no canto."
-    },
-    {
-      "title": "Jogo",
-      "image": "previews/2-jogo.jpg",
-      "desc": "Jogo em tela cheia, webcam no lugar do minimapa com a meta como barra de vida, e suas redes."
-    },
-    {
-      "title": "Conversa",
-      "image": "previews/3-conversa.jpg",
-      "desc": "Bate-papo: webcam grande e o chat num celular ao lado."
-    },
-    {
-      "title": "React",
-      "image": "previews/4-react.jpg",
-      "desc": "Vídeo grande, webcam e celular com o chat ao lado, e suas redes e a meta embaixo."
-    },
-    {
-      "title": "Já volto",
-      "image": "previews/5-ja-volto.jpg",
-      "desc": "Pausas: cronômetro de \"ausente há\" que ganha uma estrela de procurado a cada 2 minutos, e o chat."
-    },
-    {
-      "title": "Encerrando",
-      "image": "previews/6-encerrando.jpg",
-      "desc": "Fim da live: agradecimento e a agenda da próxima."
-    }
+    { "title": "Começando", "image": "previews/1-comecando.jpg", "desc": "Antes da live: tela de carregamento com contagem regressiva e dicas girando no canto." },
+    { "title": "Jogo", "image": "previews/2-jogo.jpg", "desc": "Jogo em tela cheia, webcam no lugar do minimapa com a meta como barra de vida, e suas redes." },
+    { "title": "Conversa", "image": "previews/3-conversa.jpg", "desc": "Bate-papo: webcam grande e o chat num celular ao lado." },
+    { "title": "React", "image": "previews/4-react.jpg", "desc": "Vídeo grande, webcam e celular com o chat ao lado, e suas redes e a meta embaixo." },
+    { "title": "Já volto", "image": "previews/5-ja-volto.jpg", "desc": "Pausas: cronômetro de \"ausente há\" que ganha uma estrela de procurado a cada 2 minutos, e o chat." },
+    { "title": "Encerrando", "image": "previews/6-encerrando.jpg", "desc": "Fim da live: agradecimento e a agenda da próxima." }
   ],
   "thumbnail": "previews/1-comecando.jpg",
   "zip": "dist/*.zip"
